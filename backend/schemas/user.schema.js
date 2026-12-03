@@ -27,6 +27,13 @@ export const userRegisterSchema = z.object({
   password,
 });
 
+export const toInsertSchema = z.object({
+  email,
+  firstName,
+  lastName,
+  password: z.string(),
+});
+
 export const publicUserSchema = z.object({
   id: z.number(),
   email,
