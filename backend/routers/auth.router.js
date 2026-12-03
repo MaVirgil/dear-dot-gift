@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { validateBody } from './middleware/validateBody.js';
+import { userRegisterSchema } from '../schemas/user.schema.js';
 import authService from '../services/auth.service.js';
 const router = Router();
 
@@ -10,7 +12,7 @@ router.post('/api/auth/logout', (req, res) => {
   res.send({ data: 'logout hit' });
 });
 
-router.post('/api/auth/register', async (req, res) => {
+router.post('/api/auth/register', validateBody(userRegisterSchema), async (req, res) => {
   res.send({ data: 'register hit' });
 });
 
