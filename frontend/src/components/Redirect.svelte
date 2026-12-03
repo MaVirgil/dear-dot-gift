@@ -4,7 +4,11 @@
   const { to } = $props();
 
   onMount(() => {
-    navigate(to, { replace: true });
+    // setTimeout() fixes the navigate call running before the routing listens to route changes.
+    // Can be removed when auth store is implemented
+    setTimeout(() => {
+      navigate(to, { replace: true });
+    }, 0);
   });
 
 </script>
