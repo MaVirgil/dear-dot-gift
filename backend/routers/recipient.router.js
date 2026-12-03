@@ -24,14 +24,14 @@ router.delete('/api/recipients/:id', (req, res) => {
   res.send({ data: `Delete recipient by id: ${recipientId}` });
 });
 
-router.get('/api/recipients:/id/occasions', (req, res) => {
+router.get('/api/recipients/:id/occasions', (req, res) => {
   const recipientId = Number(req.params.id);
   res.send({
     data: `GET all gift-ocassions for recipient with id: ${recipientId}`,
   });
 });
 
-router.post('/api/recipients:/id/occasions', (req, res) => {
+router.post('/api/recipients/:id/occasions', (req, res) => {
   const recipientId = Number(req.params.id);
   res.send({
     data: `POST all gift-ocassions for recipient with id: ${recipientId}`,

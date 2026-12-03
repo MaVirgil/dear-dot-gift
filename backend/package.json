@@ -1,10 +1,12 @@
 {
-  "name": "curacal-backend",
+  "name": "dear-backend",
   "type": "module",
   "scripts": {
+    "start": "node app.js",
     "dev": "node --watch app.js"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.3.0"
   }
 }
