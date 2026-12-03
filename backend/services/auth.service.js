@@ -1,20 +1,32 @@
+import { toInsertSchema } from "../schemas/user.schema.js";
+import crypto from "../lib/crypto.js";
+import usersService from "./users.service.js";
+
 /*********************
  * EXPOSED FUNCTIONS *
  *********************/
 
 async function register(user) {
-  const validationErrors = validateRegister(user);
+  const validationErrors = await validateRegister(user);
 
-  if (validationErrors) {
-    return { user: null, errors: validationErrors };
+  if (validationErrors.length > 0) {
+    return { user: null, error: validationErrors };
   }
 
-  // TODO: generate bcrypt salted + hashed password
+  const passwordHash = await crypto.hashPassword(user.password);
 
-  // TODO: insert into repository
+  const result = toInsertSchema.safeParse({
+    passwordHash,
+    ...user,
+  });
 
-  // TODO: return created user object
-  return { user: null, errors: null };
+  if (result.error) {
+    return { user: null, error: result.error };
+  }
+
+  const inserted = await usersService.add(result.data);
+
+  return { user: inserted, error: null };
 }
 
 async function login(email, password) {
@@ -39,12 +51,6 @@ async function login(email, password) {
 
 async function validateRegister(user) {
   const validationErrors = [];
-
-  if (!user) {
-    throw new Error(
-      'validateRegister(): user argument was undefined or missing',
-    );
-  }
 
   return validationErrors;
 }
