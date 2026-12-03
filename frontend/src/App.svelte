@@ -12,6 +12,10 @@
     <FrontPage />
   </Route>
 
+  <Route path='/test'>
+    <h1>test</h1>
+  </Route>
+
   <ProtectedRoute path='/protected' redirectTo='/'>
     <h1>Protected route</h1>
   </ProtectedRoute>
