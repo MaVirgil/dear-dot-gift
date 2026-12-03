@@ -1,8 +1,9 @@
 import './config/env.js'
 import express from 'express';
 import path from 'node:path';
-import recipientRouter from './routers/recipient.router.js';
 import config from './config/config.js';
+import recipientsRouter from './routers/recipients.router.js';
+import authRouter from './routers/auth.router.js';
 
 const PORT = config.PORT;
 const DIST_PATH = path.resolve(import.meta.dirname, '../frontend/dist');
@@ -13,7 +14,8 @@ app.disable('x-powered-by');
 app.use(express.json());
 app.use(express.static(DIST_PATH));
 
-app.use(recipientRouter);
+app.use(recipientsRouter);
+app.use(authRouter);
 
 app.get('/api/health', (req, res) => res.send({ data: 'OK' }));
 
