@@ -5,7 +5,7 @@ export function validateBody(schema) {
     const result = schema.safeParse(req.body);
 
     if (!result.success) {
-      return res.status(400).send({ errors: { schemaErrors: z.flattenError(result.error).fieldErrors }});
+      return res.status(400).send({ error: { schemaErrors: z.flattenError(result.error).fieldErrors }});
     }
 
     req.body = result.data;
