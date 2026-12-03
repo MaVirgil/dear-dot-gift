@@ -1,35 +1,56 @@
 export default {
   INVALID_JSON: () => ({
-    error: 'invalid_json',
-    description: 'JSON body could not be parsed',
+    body: {
+      error: 'invalid_json',
+      description: 'JSON body could not be parsed',
+    },
+    httpCode: 400,
   }),
   VALIDATION_FAILED: (fields) => ({
-    error: 'validation_failed',
-    description:
-      'body was rejected because it did not meet schema requirements',
-    fields,
+    body: {
+      error: 'validation_failed',
+      description:
+        'body was rejected because it did not meet schema requirements',
+      fields,
+    },
+    httpCode: 400,
   }),
   EMAIL_TAKEN: () => ({
-    error: 'email_taken',
-    description: 'that email is already in use by another account',
-    fields: {
-      email: ['is already taken'],
+    body: {
+      error: 'email_taken',
+      description: 'that email is already in use by another account',
+      fields: {
+        email: ['is already taken'],
+      },
     },
+    httpCode: 400,
   }),
   INVALID_CREDENTIALS: () => ({
-    error: 'invalid_credentials',
-    description: 'incorrect username or password',
+    body: {
+      error: 'invalid_credentials',
+      description: 'incorrect email or password',
+    },
+    httpCode: 401,
   }),
   UNAUTHORIZED: () => ({
-    error: 'unauthorized',
-    description: 'you must be logged in',
+    body: {
+      error: 'unauthorized',
+      description: 'you must be logged in',
+    },
+    httpCode: 401,
   }),
   NOT_FOUND: (path) => ({
-    error: 'not_found',
-    description: `${path} not found`,
+    body: {
+      error: 'not_found',
+      description: `${path} not found`,
+    },
+    httpCode: 404,
   }),
-  INTERNAL_ERROR: () => ({
-    error: 'internal_server_error',
-    description: 'something went wrong, please try again later',
+  INTERNAL_SERVER_ERROR: () => ({
+    body: {
+      error: 'internal_server_error',
+      description: 'something went wrong, please try again later',
+    },
+    httpCode: 500,
   }),
 };
