@@ -50,6 +50,8 @@ async function login(email, password) {
  ************************/
 
 async function validateRegister(user) {
+
+  // TODO: check if user with given email already exists
   const validationErrors = [];
 
   return validationErrors;
