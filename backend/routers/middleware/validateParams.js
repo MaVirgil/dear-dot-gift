@@ -14,7 +14,7 @@ export default function validateParams(schema) {
       return res.status(httpCode).send(body);
     }
 
-    req.body = result.data;
+    req.params = result.data;
     next();
   }
 }
