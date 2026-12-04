@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import validateBody from './middleware/validateBody.js';
-import { userRegisterSchema, publicUserSchema, loginUserSchema } from '../schemas/user.schema.js';
+import { userRegisterSchema, userPublicSchema, userLoginSchema } from '../schemas/user.schema.js';
 import errors from '../lib/errors.js';
 import authService from '../services/auth.service.js';
 const router = Router();
 
-router.post('/api/auth/login', validateBody(loginUserSchema), async (req, res) => {
+router.post('/api/auth/login', validateBody(userLoginSchema), async (req, res) => {
   const creds = req.body;
 
   const { user, error } = await authService.login(creds.email, creds.password);
@@ -15,7 +15,7 @@ router.post('/api/auth/login', validateBody(loginUserSchema), async (req, res) =
     return res.status(httpCode).send(body);
   }
 
-  const result = publicUserSchema.safeParse(user);
+  const result = userPublicSchema.safeParse(user);
 
   if (result.error) {
     console.log('an error occured when creating public user:', result.error);
@@ -45,7 +45,7 @@ router.post('/api/auth/register', validateBody(userRegisterSchema), async (req, 
     return res.status(httpCode).send(body);
   }
 
-  const result = publicUserSchema.safeParse(user);
+  const result = userPublicSchema.safeParse(user);
 
   if (result.error) {
     console.log("an error occured when creating public user:", result.error);

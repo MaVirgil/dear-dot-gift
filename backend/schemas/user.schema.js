@@ -34,14 +34,14 @@ export const userToInsertSchema = z.object({
   passwordHash: z.string(),
 });
 
-export const publicUserSchema = z.object({
+export const userPublicSchema = z.object({
   id: z.number(),
   email,
   firstName,
   lastName,
 });
 
-export const loginUserSchema = z.object({
+export const userLoginSchema = z.object({
   email: z.string('is required').trim().toLowerCase(),
   password: z.string('is required'),
 });
