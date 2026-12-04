@@ -19,7 +19,7 @@ router.patch(
   requireAuth(),
   validateParams(idParamSchema),
   (req, res) => {
-    const recipientId = Number(req.params.id);
+    const recipientId = req.params.id;
     res.send({ data: `Edit recipient by id: ${recipientId}` });
   },
 );
@@ -29,7 +29,7 @@ router.delete(
   requireAuth(),
   validateParams(idParamSchema),
   (req, res) => {
-    const recipientId = Number(req.params.id);
+    const recipientId = req.params.id;
     res.send({ data: `Delete recipient by id: ${recipientId}` });
   },
 );
