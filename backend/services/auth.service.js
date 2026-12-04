@@ -1,4 +1,4 @@
-import { toInsertSchema } from "../schemas/user.schema.js";
+import { userToInsertSchema } from "../schemas/user.schema.js";
 import crypto from "../lib/crypto.js";
 import usersService from "./users.service.js";
 
@@ -14,7 +14,7 @@ async function register(user) {
 
   const passwordHash = await crypto.hashPassword(user.password);
 
-  const result = toInsertSchema.safeParse({
+  const result = userToInsertSchema.safeParse({
     passwordHash,
     ...user,
   });
