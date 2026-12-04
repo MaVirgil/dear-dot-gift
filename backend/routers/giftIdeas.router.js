@@ -21,18 +21,18 @@ router.patch(
   requireAuth(),
   validateParams(idParamSchema),
   (req, res) => {
-    const ideaId = request.params.id;
+    const ideaId = req.params.id;
     res.send({ data: `Edit gift-idea with id: ${ideaId}` });
   },
 );
 
 router.delete(
-  '/api/gift-idea/:id',
+  '/api/gift-ideas/:id',
   requireAuth(),
   validateParams(idParamSchema),
   (req, res) => {
     const ideaId = req.params.id;
-    res.send({ data: `Delete occasion with id: ${ideaId}` });
+    res.send({ data: `Delete gift-idea with id: ${ideaId}` });
   },
 );
 
