@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import validateBody from './middleware/validateBody.js';
+import { validateBody } from './middleware/requestValidation.js';
 import { userRegisterSchema, userPublicSchema, userLoginSchema } from '../schemas/user.schema.js';
 import errors from '../lib/errors.js';
 import authService from '../services/auth.service.js';
