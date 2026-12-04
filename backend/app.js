@@ -2,26 +2,32 @@ import './config/env.js'
 import express from 'express';
 import path from 'node:path';
 import config from './config/config.js';
-import recipientsRouter from './routers/recipients.router.js';
 import authRouter from './routers/auth.router.js';
-
-const PORT = config.PORT;
-const DIST_PATH = path.resolve(import.meta.dirname, '../frontend/dist');
+import dataRouter from './routers/data.router.js';
+import recipientsRouter from './routers/recipients.router.js';
+import occasionsRouter from './routers/occasions.router.js';
+import giftIdeasRouter from './routers/giftIdeas.router.js';
 
 const app = express();
-
 app.disable('x-powered-by');
-app.use(express.json());
-app.use(express.static(DIST_PATH));
 
-app.use(recipientsRouter);
-app.use(authRouter);
+const DIST_PATH = path.resolve(import.meta.dirname, '../frontend/dist');
+
+app.use(
+  express.json(),
+  express.static(DIST_PATH),
+  authRouter,
+  dataRouter,
+  recipientsRouter,
+  occasionsRouter,
+  giftIdeasRouter,
+);
 
 app.get('/api/health', (req, res) => res.send({ data: 'OK' }));
 
 /********************************
  * FALLBACKS FOR UNKNOWN ROUTES *
- ********************************/
+********************************/
 
 // any request to a non-existing API-route should not return index.html
 app.use('/api', (req, res) =>
@@ -36,6 +42,7 @@ app.get('/{*splat}', (req, res) => {
   res.sendFile(DIST_PATH + '/index.html');
 });
 
+const PORT = config.PORT;
 app.listen(PORT, () => {
   console.log('App listening on port', PORT);
 });
