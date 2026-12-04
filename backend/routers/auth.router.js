@@ -1,12 +1,29 @@
 import { Router } from 'express';
 import { validateBody } from './middleware/validateBody.js';
-import { userRegisterSchema, publicUserSchema } from '../schemas/user.schema.js';
+import { userRegisterSchema, publicUserSchema, loginUserSchema } from '../schemas/user.schema.js';
 import errors from '../lib/errors.js';
 import authService from '../services/auth.service.js';
 const router = Router();
 
-router.post('/api/auth/login', async (req, res) => {
-  res.send({ data: 'login hit' });
+router.post('/api/auth/login', validateBody(loginUserSchema), async (req, res) => {
+  const creds = req.body;
+
+  const { user, error } = await authService.login(creds.email, creds.password);
+
+  if (error) {
+    const { httpCode, body } = errors.INVALID_CREDENTIALS();
+    return res.status(httpCode).send(body);
+  }
+
+  const result = publicUserSchema.safeParse(user);
+
+  if (result.error) {
+    console.log('an error occured when creating public user:', result.error);
+    const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+    return res.status(httpCode).send(body);
+  }
+
+  res.send({ data: { user: result.data }});
 });
 
 router.post('/api/auth/logout', (req, res) => {
@@ -16,6 +33,11 @@ router.post('/api/auth/logout', (req, res) => {
 router.post('/api/auth/register', validateBody(userRegisterSchema), async (req, res) => {
   const userToInsert = req.body;
   const { user, error } = await authService.register(userToInsert);
+
+  if (error === 'email_taken') {
+    const { httpCode, body } = errors.EMAIL_TAKEN();
+    return res.status(httpCode).send(body);
+  }
 
   if (error) {
     console.log('an error occured when creating public user:', error);
@@ -37,6 +59,7 @@ router.post('/api/auth/register', validateBody(userRegisterSchema), async (req, 
 });
 
 router.get('/api/auth/me', (req, res) => {
+  // TODO: read session once implemented
   res.send({ data: 'me hit' });
 });
 

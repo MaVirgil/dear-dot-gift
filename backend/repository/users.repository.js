@@ -2,10 +2,11 @@
 
 const userList = [
   {
+    id: 1,
     email: 'admin@example.org',
     firstName: 'John',
     lastName: 'Doe',
-    passwordHash: 'abc',
+    passwordHash: '$2b$14$shkhZxcvMEH6PaXbnkz.l.NSMly1xE3g71ze9dO6GVqNv/GHE63OW',
   }
 ]
 
@@ -15,9 +16,25 @@ async function add(user) {
 
   user.id = nextId;
 
+  userList.push(user);
+
   return user;
+}
+
+async function getByEmail(email) {
+  const found = userList.find((user) => user.email === email);
+
+  return found;
+}
+
+async function getById(id) {
+  const found = userList.find((user) => user.id === id);
+
+  return found;
 }
 
 export default {
   add,
+  getByEmail,
+  getById,
 }
