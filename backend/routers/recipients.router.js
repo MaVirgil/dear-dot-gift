@@ -1,20 +1,31 @@
 import { Router } from 'express';
 import validateBody from './middleware/validateBody.js';
-import { recipientSubmitSchema } from '../schemas/recipient.schema.js';
+import validateParams from './middleware/validateParams.js';
+import requireAuth from './middleware/requireAuth.js';
+import { recipientSubmitSchema, idParamSchema } from '../schemas/recipient.schema.js';
 const router = Router();
 
 router.get('/api/recipients', (req, res) => {
   res.send({ data: 'GET recipients' });
 });
 
-router.get('/api/recipients/:id', (req, res) => {
-  const recipientId = Number(req.params.id);
-  res.send({ data: `GET recipient by id: ${recipientId}` });
-});
+router.get(
+  '/api/recipients/:id',
+  requireAuth(),
+  validateParams(idParamSchema),
+  (req, res) => {
+    const recipientId = Number(req.params.id);
+    res.send({ data: `GET recipient by id: ${recipientId}` });
+  },
+);
 
-router.post('/api/recipients', validateBody(recipientSubmitSchema), (req, res) => {
-  res.send({ data: 'Create a recipient' });
-});
+router.post(
+  '/api/recipients',
+  validateBody(recipientSubmitSchema),
+  (req, res) => {
+    res.send({ data: 'Create a recipient' });
+  },
+);
 
 router.patch('/api/recipients/:id', (req, res) => {
   const recipientId = Number(req.params.id);

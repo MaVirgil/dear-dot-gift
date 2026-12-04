@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import errors from '../../lib/errors.js';
 
-export function validateParams(schema) {
+export default function validateParams(schema) {
   // TODO: add global error handling on malformed JSON body
   return (req, res, next) => {
     const result = schema.safeParse(req.params);
