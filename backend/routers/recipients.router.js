@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import validateBody from './middleware/validateBody.js';
+import { recipientSubmitSchema } from '../schemas/recipient.schema.js';
 const router = Router();
 
 router.get('/api/recipients', (req, res) => {
@@ -10,7 +12,7 @@ router.get('/api/recipients/:id', (req, res) => {
   res.send({ data: `GET recipient by id: ${recipientId}` });
 });
 
-router.post('/api/recipients', (req, res) => {
+router.post('/api/recipients', validateBody(recipientSubmitSchema), (req, res) => {
   res.send({ data: 'Create a recipient' });
 });
 
