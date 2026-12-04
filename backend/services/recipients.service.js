@@ -6,13 +6,13 @@ async function add(recipient) {
   return inserted;
 }
 
-async function getAllByUserId(id) {
-  const found = await recipientsRepository.getAllByUserId(id);
+async function getCompleteByUserId(id) {
+  const found = await recipientsRepository.getCompleteByUserId(id);
 
-  return found;
+  return { recipients: found, error: null };
 }
 
-async function getById(id) {
+async function getByIdForUser(id, userId) {
   const found = await recipientsRepository.getById(id);
 
   return found;
@@ -20,6 +20,6 @@ async function getById(id) {
 
 export default {
   add,
-  getAllByUserId,
-  getById,
+  getCompleteByUserId,
+  getByIdForUser,
 }
