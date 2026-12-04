@@ -10,7 +10,7 @@ const router = Router();
   requests during normal user flow, and is a defensible solution here
 */
 router.get('/api/data', requireAuth(), (req, res) => {
-  
+  res.send({ data: 'OK' });
 });
 
 export default router;
