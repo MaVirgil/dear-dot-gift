@@ -6,11 +6,10 @@ export default {
     },
     httpCode: 400,
   }),
-  VALIDATION_FAILED: (source = 'content', fields) => ({
+  VALIDATION_FAILED: (fields, source = 'content') => ({
     body: {
       error: 'validation_failed',
-      description:
-        `request was rejected because ${source} did not meet schema requirements`,
+      description: `request was rejected because ${source} did not meet schema requirements`,
       fields,
     },
     httpCode: 400,

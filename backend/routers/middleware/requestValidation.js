@@ -8,8 +8,8 @@ export function validateParams(schema) {
 
     if (!result.success) {
       const { httpCode, body } = errors.VALIDATION_FAILED(
-        'params',
         z.flattenError(result.error).fieldErrors,
+        'params',
       );
       return res.status(httpCode).send(body);
     }
@@ -26,8 +26,8 @@ export function validateBody(schema) {
 
     if (!result.success) {
       const { httpCode, body } = errors.VALIDATION_FAILED(
-        'body',
         z.flattenError(result.error).fieldErrors,
+        'body',
       );
       return res.status(httpCode).send(body);
     }
