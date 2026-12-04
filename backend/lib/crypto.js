@@ -1,9 +1,9 @@
 import bcrypt from 'bcryptjs';
 
-const salt = bcrypt.genSaltSync(14);
+const SALT_ROUNDS = 14
 
 async function hashPassword(password) {
-  return await bcrypt.hash(password, salt);
+  return await bcrypt.hash(password, SALT_ROUNDS);
 }
 
 async function comparePassword(password, hash) {
