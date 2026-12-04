@@ -31,7 +31,7 @@ export const toInsertSchema = z.object({
   email,
   firstName,
   lastName,
-  password: z.string(),
+  passwordHash: z.string(),
 });
 
 export const publicUserSchema = z.object({
@@ -39,4 +39,9 @@ export const publicUserSchema = z.object({
   email,
   firstName,
   lastName,
+});
+
+export const loginUserSchema = z.object({
+  email: z.string('is required').trim().toLowerCase(),
+  password: z.string('is required'),
 });
