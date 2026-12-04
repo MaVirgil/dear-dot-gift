@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { validateBody, validateParams } from './middleware/requestValidation.js';
 import requireAuth from './middleware/requireAuth.js';
-import { recipientSubmitSchema, idParamSchema } from '../schemas/recipient.schema.js';
+import { recipientSubmitSchema } from '../schemas/recipient.schema.js';
+import { idParamSchema } from '../schemas/requestParams.schema.js';
 const router = Router();
 
 router.post(
