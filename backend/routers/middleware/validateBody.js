@@ -8,6 +8,7 @@ export default function validateBody(schema) {
 
     if (!result.success) {
       const { httpCode, body } = errors.VALIDATION_FAILED(
+        'body',
         z.flattenError(result.error).fieldErrors,
       );
       return res.status(httpCode).send(body);
