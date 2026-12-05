@@ -29,7 +29,7 @@ router.post(
       return res.status(httpCode).send(body);
     }
 
-    res.send({ data: created });
+    res.status(201).send({ data: created });
 });
 
 router.patch(
