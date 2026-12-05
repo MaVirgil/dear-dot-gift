@@ -1,6 +1,6 @@
 import userDataRepository from "../repository/userData.repository.js";
 import idGenerator from '../lib/idGenerator.js';
-import { recipientDbSchema, userDataDbSchema } from "../schemas/userData.schema.js";
+import { userDataDbSchema } from "../schemas/userData.schema.js";
 
 /*********************
  * EXPOSED FUNCTIONS *
@@ -9,19 +9,17 @@ import { recipientDbSchema, userDataDbSchema } from "../schemas/userData.schema.
 async function add(recipient, userId) {
 
   try {
-    const recipientValidated = recipientDbSchema.parse(
-      prepareSubmittedRecipient(recipient)
-    );
+    const recipientFull = prepareSubmittedRecipient(recipient)
 
     const userData = await userDataRepository.get(userId);
 
-    userData.recipients.push(recipientValidated);
+    userData.recipients.push(recipientFull);
 
     const userDataValidated = userDataDbSchema.parse(userData);
 
     await userDataRepository.save(userDataValidated, userId);
 
-    return { created: recipientValidated, error: null };
+    return { created: recipientFull, error: null };
   } catch (error) {
     return { created: null, error };
   }
@@ -36,27 +34,20 @@ async function getCompleteByUserId(id) {
   }
 }
 
-async function getByIdForUser(id, userId) {
-  const found = await recipientsRepository.getById(id);
-
-  return found;
-}
-
 /********************
  * HELPER FUNCTIONS *
  ********************/
 
 function prepareSubmittedRecipient(recipient) {
   return {
+    ...recipient,
     id: idGenerator.generate(),
     occasions: [],
     giftIdeas: [],
-    ...recipient,
   }
 }
 
 export default {
   add,
   getCompleteByUserId,
-  getByIdForUser,
 }
