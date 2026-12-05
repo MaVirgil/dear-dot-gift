@@ -1,21 +1,19 @@
-import { userData } from '../database/tempData.js';
+import { userMap } from '../database/tempData.js';
 
 async function get(userId) {
-  const result = userData.get(userId);
+  const result = userMap.get(userId);
 
   if (!result) {
-    return { userData: null, error: 'not_found' };
+    throw new Error('Something went wrong when fetching from the database');
   }
 
   const data = JSON.parse(result);
 
-  return { userData: data, error: null };
+  return data;
 }
 
 async function save(userData, userId) {
-  const inserted = userData.set(userId, JSON.stringify(userData));
-
-  return null;
+  userMap.set(userId, JSON.stringify(userData));
 }
 
 export default {

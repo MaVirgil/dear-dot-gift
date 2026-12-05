@@ -1,4 +1,4 @@
-export const userData = new Map();
+export const userMap = new Map();
 
 const userOneTestData = {
   recipients: [
@@ -32,4 +32,4 @@ const userOneTestData = {
   ],
 };
 
-userData.set(1, JSON.stringify(userOneTestData));
+userMap.set(1, JSON.stringify(userOneTestData));

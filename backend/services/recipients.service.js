@@ -1,25 +1,59 @@
 import userDataRepository from "../repository/userData.repository.js";
+import idGenerator from '../lib/idGenerator.js';
+import { recipientDbSchema, userDataDbSchema } from "../schemas/userData.schema.js";
+import { ca } from "zod/v4/locales";
 
-async function add(recipient) {
-  const inserted = await recipientsRepository.add(recipient);
+/*********************
+ * EXPOSED FUNCTIONS *
+ *********************/
 
-  return inserted;
+async function add(recipient, userId) {
+
+  try {
+    const recipientValidated = recipientDbSchema.parse(
+      prepareSubmittedRecipient(recipient)
+    );
+
+    const userData = await userDataRepository.get(userId);
+
+    userData.recipients.push(recipientValidated);
+
+    const userDataValidated = userDataDbSchema.parse(userData);
+
+    userDataRepository.save(userDataValidated, userId);
+
+    return { created: userDataValidated, error: null };
+  } catch (error) {
+    return { created: null, error };
+  }
 }
 
 async function getCompleteByUserId(id) {
-  const { userData, error } = await userDataRepository.get(id);
-
-  if (error) {
+  try {
+    const userData = await userDataRepository.get(id);    
+    return { recipients: userData, error: null };
+  } catch (error) {
     return { recipients: null, error };
   }
-
-  return { recipients: userData, error: null };
 }
 
 async function getByIdForUser(id, userId) {
   const found = await recipientsRepository.getById(id);
 
   return found;
+}
+
+/********************
+ * HELPER FUNCTIONS *
+ ********************/
+
+function prepareSubmittedRecipient(recipient) {
+  return {
+    id: idGenerator.generate(),
+    occasions: [],
+    giftIdeas: [],
+    ...recipient,
+  }
 }
 
 export default {

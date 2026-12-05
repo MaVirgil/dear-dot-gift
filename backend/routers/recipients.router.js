@@ -28,8 +28,10 @@ router.post(
   '/api/recipients',
   requireAuth(),
   validateBody(recipientSubmitSchema),
-  (req, res) => {
-    res.send({ data: 'Create a recipient' });
+  async (req, res) => {
+    const { created, error} = await recipientsService.add(req.body, req.userId);
+
+    res.send({ data: created });
   },
 );
 
