@@ -19,6 +19,7 @@ router.get('/api/recipients', requireAuth(), async (req, res) => {
   const { recipients, error } = await recipientsService.getCompleteByUserId(req.userId);
 
   if (error) {
+    console.log('GET /api/recipients: an error occured:', error);
     const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
     return res.status(httpCode).send(body);
   }
