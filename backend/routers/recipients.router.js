@@ -58,9 +58,23 @@ router.delete(
   '/api/recipients/:id',
   requireAuth(),
   validateParams(idParamSchema),
-  (req, res) => {
+  async (req, res) => {
     const recipientId = req.params.id;
-    res.send({ data: `Delete recipient by id: ${recipientId}` });
+
+    const { deleted, error } = await recipientsService.remove(recipientId, req.userId);
+
+    if (error === 'not_found') {
+      const { httpCode, body } = errors.NOT_FOUND('recipient');
+      return res.status(httpCode).send(body);
+    }
+
+    if (error) {
+      console.log('DELETE /api/recipients/:id: an error occured:', error);
+      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+      return res.status(httpCode).send(body);
+    }
+
+    res.status(204).send();
   },
 );
 

@@ -6,22 +6,47 @@ import { userDataDbSchema } from "../schemas/userData.schema.js";
  * EXPOSED FUNCTIONS *
  *********************/
 
-async function add(recipient, userId) {
 
+async function add(recipient, userId) {
+  
   try {
     const recipientFull = prepareSubmittedRecipient(recipient)
-
+    
     const userData = await userDataRepository.get(userId);
-
+    
     userData.recipients.push(recipientFull);
+    
+    const userDataValidated = userDataDbSchema.parse(userData);
+    
+    await userDataRepository.save(userDataValidated, userId);
+    
+    return { created: recipientFull, error: null };
+  } catch (error) {
+    return { created: null, error };
+  }
+}
+
+async function remove(id, userId) {
+  try {
+    const userData = await userDataRepository.get(userId);
+    
+    const recipientIndex = userData.recipients.findIndex(
+      (recipient) => recipient.id === id,
+    );
+
+    if (recipientIndex === -1) {
+      return { deleted: null, error: 'not_found' };
+    }
+
+    const deleted = userData.recipients.splice(recipientIndex, 1);
 
     const userDataValidated = userDataDbSchema.parse(userData);
 
     await userDataRepository.save(userDataValidated, userId);
 
-    return { created: recipientFull, error: null };
+    return { deleted, error: null };
   } catch (error) {
-    return { created: null, error };
+    return { deleted: null, error }
   }
 }
 
@@ -33,6 +58,7 @@ async function getCompleteByUserId(id) {
     return { recipients: null, error };
   }
 }
+
 
 /********************
  * HELPER FUNCTIONS *
@@ -49,5 +75,6 @@ function prepareSubmittedRecipient(recipient) {
 
 export default {
   add,
+  remove,
   getCompleteByUserId,
 }
