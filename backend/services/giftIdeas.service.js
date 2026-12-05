@@ -49,7 +49,6 @@ function prepareSubmittedGiftIdea(giftIdea) {
   return {
     ...giftIdea,
     id: idGenerator.generate(),
-    given: false,
   }
 }
 

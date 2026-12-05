@@ -19,6 +19,7 @@ export const giftIdeaSubmitSchema = z.strictObject({
   note,
   link,
   occasionIds,
+  given: given.default(false),
 });
 
 export const giftIdeaDbSchema = z.strictObject({
