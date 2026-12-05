@@ -1,7 +1,10 @@
 import usersRepository from '../repository/users.repository.js';
+import userDataRepository from '../repository/userData.repository.js';
 
 async function add(user) {
   const inserted = await usersRepository.add(user);
+
+  await userDataRepository.save({ recipients: [] }, inserted.id);
 
   return inserted;
 }

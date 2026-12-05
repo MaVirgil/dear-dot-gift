@@ -12,20 +12,20 @@ async function register(user) {
     return { user: null, error: 'email_taken'}
   }
 
-  const passwordHash = await crypto.hashPassword(user.password);
+  try {
+    const passwordHash = await crypto.hashPassword(user.password);
 
-  const result = userToInsertSchema.safeParse({
-    passwordHash,
-    ...user,
-  });
+    const userVerified = userToInsertSchema.parse({
+      passwordHash,
+      ...user,
+    });
 
-  if (result.error) {
-    return { user: null, error: result.error };
+    const inserted = await usersService.add(userVerified);
+
+    return { user: inserted, error: null };
+  } catch (error) {
+    return { user: null, error: error };
   }
-
-  const inserted = await usersService.add(result.data);
-
-  return { user: inserted, error: null };
 }
 
 async function login(email, password) {
