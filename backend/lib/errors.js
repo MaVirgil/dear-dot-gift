@@ -14,6 +14,14 @@ export default {
     },
     httpCode: 400,
   }),
+  INVALID_REFERENCE: (fields) => ({
+    body: {
+      error: 'invalid_reference',
+      description: `request was rejected because it references one or more IDs that were not found`,
+      fields,
+    },
+    httpCode: 400,
+  }),
   EMAIL_TAKEN: () => ({
     body: {
       error: 'email_taken',

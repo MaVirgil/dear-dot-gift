@@ -7,18 +7,33 @@ const recurring = z.boolean('must be true or false');
 const note = z.string('must be text').trim().exactOptional();
 const given = z.boolean('must be true or false');
 const link = z.httpUrl().exactOptional();
+const occasionIds = z
+  .array(id, 'must be a list')
+  .refine(
+    (arr) => new Set(arr).size === arr.length,
+    'must not contain duplicates',
+  );
 
-export const recipientSubmitSchema = z.object({
+export const giftIdeaSubmitSchema = z.strictObject({
   name,
+  note,
+  link,
+  occasionIds,
 });
 
 export const giftIdeaDbSchema = z.strictObject({
   id,
-  occasionIds: z.array(id, 'must be a list'),
+  occasionIds,
   name,
   note,
   link,
   given,
+});
+
+export const occasionSubmitSchema = z.object({
+  name,
+  date,
+  recurring,
 });
 
 export const occasionDbSchema = z.strictObject({
@@ -26,6 +41,10 @@ export const occasionDbSchema = z.strictObject({
   name,
   date,
   recurring,
+});
+
+export const recipientSubmitSchema = z.object({
+  name,
 });
 
 export const recipientDbSchema = z.strictObject({

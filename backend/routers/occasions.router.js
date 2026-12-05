@@ -1,7 +1,10 @@
 import { Router } from 'express';
 import requireAuth from './middleware/requireAuth.js';
+import errors from '../lib/errors.js';
 import { validateBody, validateParams } from './middleware/requestValidation.js';
+import { occasionSubmitSchema } from '../schemas/userData.schema.js';
 import { idParamSchema } from '../schemas/requestParams.schema.js';
+import occasionsService from '../services/occasions.service.js';
 
 const router = Router();
 
@@ -9,11 +12,24 @@ router.post(
   '/api/recipients/:id/occasions',
   requireAuth(),
   validateParams(idParamSchema),
-  (req, res) => {
+  validateBody(occasionSubmitSchema),
+  async (req, res) => {
     const recipientId = req.params.id;
-    res.send({
-      data: `POST ocassion for recipient with id: ${recipientId}`,
-    });
+
+    const { created, error } = await occasionsService.add(req.body, recipientId, req.userId);
+
+    if (error === 'not_found') {
+      const { httpCode, body } = errors.NOT_FOUND('recipient');
+      return res.status(httpCode).send(body);
+    }
+  
+    if (error) {
+      console.log('POST /api/recipients: an error occured:', error);
+      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+      return res.status(httpCode).send(body);
+    }
+
+    res.send({ data: created });
 });
 
 router.patch(
