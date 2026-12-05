@@ -1,5 +1,9 @@
 import { userMap } from '../database/tempData.js';
 
+async function createRow(userId) {
+  userMap.set(userId, JSON.stringify({ recipients: [] }));
+}
+
 async function get(userId) {
   const result = userMap.get(userId);
 
@@ -19,4 +23,5 @@ async function save(userData, userId) {
 export default {
   get,
   save,
+  createRow,
 };

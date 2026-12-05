@@ -23,7 +23,7 @@ async function register(user) {
 
     const inserted = await usersService.add(userVerified);
 
-    await userDataRepository.save({ recipients: [] }, inserted.id);
+    await userDataRepository.createRow(inserted.id);
 
     return { user: inserted, error: null };
   } catch (error) {
