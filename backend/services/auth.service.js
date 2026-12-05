@@ -1,6 +1,7 @@
 import { userToInsertSchema } from "../schemas/user.schema.js";
 import crypto from "../lib/crypto.js";
 import usersService from "./users.service.js";
+import userDataRepository from '../repository/userData.repository.js';
 
 /*********************
  * EXPOSED FUNCTIONS *
@@ -21,6 +22,8 @@ async function register(user) {
     });
 
     const inserted = await usersService.add(userVerified);
+
+    await userDataRepository.save({ recipients: [] }, inserted.id);
 
     return { user: inserted, error: null };
   } catch (error) {
