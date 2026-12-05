@@ -7,9 +7,13 @@ async function add(recipient) {
 }
 
 async function getCompleteByUserId(id) {
-  const found = await recipientsRepository.getCompleteByUserId(id);
+  const { userData, error } = await userDataRepository.get(id);
 
-  return { recipients: found, error: null };
+  if (error) {
+    return { recipients: null, error };
+  }
+
+  return { recipients: userData, error: null };
 }
 
 async function getByIdForUser(id, userId) {
