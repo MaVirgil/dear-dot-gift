@@ -2,8 +2,10 @@ import { Router } from 'express';
 import { validateBody, validateParams } from './middleware/requestValidation.js';
 import { recipientSubmitSchema } from '../schemas/userData.schema.js';
 import { idParamSchema } from '../schemas/requestParams.schema.js';
+import errors from '../lib/errors.js';
 import requireAuth from './middleware/requireAuth.js';
 import recipientsService from '../services/recipients.service.js';
+
 const router = Router();
 
 /*
@@ -30,6 +32,12 @@ router.post(
   validateBody(recipientSubmitSchema),
   async (req, res) => {
     const { created, error} = await recipientsService.add(req.body, req.userId);
+
+    if (error) {
+      console.log('POST /api/recipients: an error occured:', error);
+      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+      return res.status(httpCode).send(body);
+    }
 
     res.send({ data: created });
   },
