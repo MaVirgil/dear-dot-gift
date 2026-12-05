@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { validateBody, validateParams } from './middleware/requestValidation.js';
-import { recipientSubmitSchema } from '../schemas/recipient.schema.js';
+import { recipientSubmitSchema } from '../schemas/userData.schema.js';
 import { idParamSchema } from '../schemas/requestParams.schema.js';
 import requireAuth from './middleware/requireAuth.js';
 import recipientsService from '../services/recipients.service.js';

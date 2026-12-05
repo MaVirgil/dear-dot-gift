@@ -1,4 +1,4 @@
-import recipientsRepository from '../repository/recipients.repository.js';
+import userDataRepository from "../repository/userData.repository.js";
 
 async function add(recipient) {
   const inserted = await recipientsRepository.add(recipient);
