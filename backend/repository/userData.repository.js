@@ -1,7 +1,10 @@
 import { userMap } from '../database/tempData.js';
+import { userDataDbSchema } from '../schemas/userData.schema.js';
 
 async function createRow(userId) {
-  userMap.set(userId, JSON.stringify({ recipients: [] }));
+  const emptyUserData = userDataDbSchema.parse({ recipients: [] });
+
+  userMap.set(userId, JSON.stringify(emptyUserData));
 }
 
 async function get(userId) {
