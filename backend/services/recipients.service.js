@@ -21,7 +21,7 @@ async function add(recipient, userId) {
 
     await userDataRepository.save(userDataValidated, userId);
 
-    return { created: userDataValidated, error: null };
+    return { created: recipientValidated, error: null };
   } catch (error) {
     return { created: null, error };
   }
