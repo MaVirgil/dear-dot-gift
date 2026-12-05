@@ -20,7 +20,7 @@ async function add(recipient, userId) {
 
     const userDataValidated = userDataDbSchema.parse(userData);
 
-    userDataRepository.save(userDataValidated, userId);
+    await userDataRepository.save(userDataValidated, userId);
 
     return { created: userDataValidated, error: null };
   } catch (error) {
