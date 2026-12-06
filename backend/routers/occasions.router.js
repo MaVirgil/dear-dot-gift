@@ -45,9 +45,23 @@ router.delete(
   '/api/occasions/:id',
   requireAuth(),
   validateParams(idParamSchema),
-  (req, res) => {
+  async (req, res) => {
     const occasionId = req.params.id;
-    res.send({ data: `Delete occasion with id: ${occasionId}` });
+
+    const { deleted, error } = await occasionsService.remove(occasionId, req.userId);
+
+    if (error === 'not_found') {
+      const { httpCode, body } = errors.NOT_FOUND('occasion');
+      return res.status(httpCode).send(body);
+    }
+
+    if (error) {
+      console.log('DELETE /api/recipients/:id: an error occured:', error);
+      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+      return res.status(httpCode).send(body);
+    }
+
+    res.status(204).send();
 });
 
 export default router;

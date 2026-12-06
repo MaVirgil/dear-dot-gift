@@ -32,6 +32,41 @@ async function add(occasion, recipientId, userId) {
   }
 }
 
+async function remove(id, userId) {
+  try {
+    const userData = await userDataRepository.get(userId);
+    
+    const targetRecipient = userData.recipients.find(
+      (recipient) => recipient.occasions.some(
+        (occasion) => occasion.id === id
+      ),
+    );
+
+    const occasionIndex = targetRecipient?.occasions?.findIndex(
+      (occasion) => occasion.id === id
+    );
+
+    if (occasionIndex === undefined || occasionIndex === -1) {
+      return { deleted: null, error: 'not_found'};
+    }
+    
+    const deleted = targetRecipient.occasions.splice(occasionIndex, 1);
+
+    // cleanup reference to id in occasions
+    targetRecipient.giftIdeas.forEach((giftIdea) => {
+      giftIdea.occasionIds = giftIdea.occasionIds.filter(occasionId => occasionId !== id);
+    });
+
+    const userDataValidated = userDataDbSchema.parse(userData);
+
+    await userDataRepository.save(userDataValidated, userId);
+
+    return { deleted, error: null };
+  } catch (error) {
+    return { deleted: null, error }
+  }
+}
+
 /********************
  * HELPER FUNCTIONS *
  ********************/
@@ -45,4 +80,5 @@ function prepareSubmittedOccasion(occasion) {
 
 export default {
   add,
+  remove,
 }
