@@ -6,6 +6,7 @@ import authRouter from './routers/auth.router.js';
 import recipientsRouter from './routers/recipients.router.js';
 import occasionsRouter from './routers/occasions.router.js';
 import giftIdeasRouter from './routers/giftIdeas.router.js';
+import { errorHandler } from './routers/middleware/errorHandler.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -41,6 +42,8 @@ app.use('/api', (req, res) =>
 app.get('/{*splat}', (req, res) => {
   res.sendFile(DIST_PATH + '/index.html');
 });
+
+app.use(errorHandler());
 
 const PORT = config.PORT;
 app.listen(PORT, () => {

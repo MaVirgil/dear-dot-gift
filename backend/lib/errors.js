@@ -1,8 +1,8 @@
 export default {
-  INVALID_JSON: () => ({
+  REQUEST_PARSE_FAILURE: (message) => ({
     body: {
-      error: 'invalid_json',
-      description: 'JSON body could not be parsed',
+      error: 'request_parse_failure',
+      description: `request could not be parsed: ${message}`,
     },
     httpCode: 400,
   }),
