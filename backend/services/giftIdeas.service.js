@@ -76,14 +76,14 @@ async function remove(id, userId) {
   const targetRecipient = userData.recipients.find((recipient) =>
     recipient.giftIdeas.some((giftIdea) => giftIdea.id === id),
   );
+  
+  if (!targetRecipient) {
+    return { deleted: null, error: 'not_found' };
+  }
 
   const giftIdeaIndex = targetRecipient?.giftIdeas?.findIndex(
     (giftIdea) => giftIdea.id === id,
   );
-
-  if (giftIdeaIndex === undefined || giftIdeaIndex === -1) {
-    return { deleted: null, error: 'not_found' };
-  }
 
   const deleted = targetRecipient.giftIdeas.splice(giftIdeaIndex, 1);
   const userDataValidated = userDataDbSchema.parse(userData);

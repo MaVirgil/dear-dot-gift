@@ -62,7 +62,7 @@ async function remove(id, userId) {
     return { deleted: null, error: 'not_found' };
   }
 
-  const occasionIndex = targetRecipient?.occasions?.findIndex(
+  const occasionIndex = targetRecipient.occasions.findIndex(
     (occasion) => occasion.id === id,
   );
 
