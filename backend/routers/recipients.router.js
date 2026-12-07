@@ -8,21 +8,6 @@ import recipientsService from '../services/recipients.service.js';
 
 const router = Router();
 
-/*
-  Fetches a list of full recipient objects with nested occasions and gift-ideas.
-  since each user is expected to have a very limited amount of data
-  associated with them, it is all fetched on the client at app mount,
-  as such there really is no need for GET routes for each individual model in the system
-*/
-router.get('/api/recipients', requireAuth(), async (req, res) => {
-
-  const { recipients, error } = await recipientsService.getCompleteByUserId(
-    req.userId,
-  );
-
-  res.send({ data: recipients });
-});
-
 router.post(
   '/api/recipients',
   requireAuth(),

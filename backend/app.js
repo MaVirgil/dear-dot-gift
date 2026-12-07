@@ -3,6 +3,7 @@ import express from 'express';
 import path from 'node:path';
 import config from './config/config.js';
 import authRouter from './routers/auth.router.js';
+import userDataRouter from './routers/userData.router.js';
 import recipientsRouter from './routers/recipients.router.js';
 import occasionsRouter from './routers/occasions.router.js';
 import giftIdeasRouter from './routers/giftIdeas.router.js';
@@ -17,6 +18,7 @@ app.use(
   express.json(),
   express.static(DIST_PATH),
   authRouter,
+  userDataRouter,
   recipientsRouter,
   occasionsRouter,
   giftIdeasRouter,
