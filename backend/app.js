@@ -1,4 +1,5 @@
 import './config/env.js'
+import errors from './lib/errors.js';
 import express from 'express';
 import path from 'node:path';
 import config from './config/config.js';
@@ -31,12 +32,10 @@ app.get('/api/health', (req, res) => res.send({ data: 'OK' }));
 ********************************/
 
 // any request to a non-existing API-route should return JSON error
-app.use('/api', (req, res) =>
-  res.status(404).send({
-    error: 'not_found',
-    description: `'${req.method} /api${req.path}' is not a valid route`,
-  }),
-);
+app.use('/api', (req, res) => {
+  const { httpCode, body } = errors.NOT_FOUND(`route: '${req.method} /api${req.path}'`)
+  res.status(httpCode).send(body);
+});
 
 // serve index.html on any request to a non-API route
 app.get('/{*splat}', (req, res) => {
