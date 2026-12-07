@@ -6,6 +6,13 @@ export default {
     },
     httpCode: 400,
   }),
+  BAD_REQUEST: (message, code) => ({
+    body: {
+      error: 'bad_request',
+      description: `request could not be processed: ${message}`,
+    },
+    httpCode: code
+  }),
   INVALID_REQUEST: (details, source = 'content') => ({
     body: {
       error: 'invalid_request',
