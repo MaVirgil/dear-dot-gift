@@ -11,7 +11,7 @@ export function errorHandler() {
       return res.status(httpCode).send(body);
     }
     
-    console.log('an unexpected error occured:', err);
+    console.log(`${req.method} ${req.path}:`, err);
     const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
     res.status(httpCode).send(body);
   }

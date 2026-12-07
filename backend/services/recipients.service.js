@@ -26,62 +26,44 @@ async function add(recipient, userId) {
 }
 
 async function edit(updatedFields, id, userId) {
-  try {
-    const userData = await userDataRepository.get(userId);
+  const userData = await userDataRepository.get(userId);
+  const target = userData.recipients.find((recipient) => recipient.id === id);
 
-    const target = userData.recipients.find(
-      (recipient) => recipient.id === id
-    );
-
-    if (!target) {
-      return { edited: null, error: 'not_found' };
-    }
-    
-    Object.entries(updatedFields).forEach(([key, value]) => {
-      target[key] = value;
-    });
-
-    const userDataValidated = userDataDbSchema.parse(userData);
-
-    await userDataRepository.save(userDataValidated, userId);
-
-    return { edited: target, error: null };
-  } catch (error) {
-    return { edited: null, error };
+  if (!target) {
+    return { edited: null, error: 'not_found' };
   }
+
+  Object.entries(updatedFields).forEach(([key, value]) => {
+    target[key] = value;
+  });
+
+  const userDataValidated = userDataDbSchema.parse(userData);
+  await userDataRepository.save(userDataValidated, userId);
+
+  return { edited: target, error: null };
 }
 
 async function remove(id, userId) {
-  try {
-    const userData = await userDataRepository.get(userId);
-    
-    const recipientIndex = userData.recipients.findIndex(
-      (recipient) => recipient.id === id,
-    );
+  const userData = await userDataRepository.get(userId);
 
-    if (recipientIndex === -1) {
-      return { deleted: null, error: 'not_found' };
-    }
+  const recipientIndex = userData.recipients.findIndex(
+    (recipient) => recipient.id === id,
+  );
 
-    const deleted = userData.recipients.splice(recipientIndex, 1);
-
-    const userDataValidated = userDataDbSchema.parse(userData);
-
-    await userDataRepository.save(userDataValidated, userId);
-
-    return { deleted, error: null };
-  } catch (error) {
-    return { deleted: null, error }
+  if (recipientIndex === -1) {
+    return { deleted: null, error: 'not_found' };
   }
+
+  const deleted = userData.recipients.splice(recipientIndex, 1);
+  const userDataValidated = userDataDbSchema.parse(userData);
+  await userDataRepository.save(userDataValidated, userId);
+
+  return { deleted, error: null };
 }
 
 async function getCompleteByUserId(id) {
-  try {
-    const userData = await userDataRepository.get(id);    
-    return { recipients: userData, error: null };
-  } catch (error) {
-    return { recipients: null, error };
-  }
+  const userData = await userDataRepository.get(id);
+  return { recipients: userData, error: null };
 }
 
 

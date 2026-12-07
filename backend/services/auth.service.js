@@ -13,22 +13,18 @@ async function register(user) {
     return { user: null, error: 'email_taken'}
   }
 
-  try {
-    const passwordHash = await crypto.hashPassword(user.password);
+  const passwordHash = await crypto.hashPassword(user.password);
 
-    const userVerified = userToInsertSchema.parse({
-      passwordHash,
-      ...user,
-    });
+  const userVerified = userToInsertSchema.parse({
+    passwordHash,
+    ...user,
+  });
 
-    const inserted = await usersService.add(userVerified);
+  const inserted = await usersService.add(userVerified);
 
-    await userDataRepository.createRow(inserted.id);
+  await userDataRepository.createRow(inserted.id);
 
-    return { user: inserted, error: null };
-  } catch (error) {
-    return { user: null, error: error };
-  }
+  return { user: inserted, error: null };
 }
 
 async function login(email, password) {

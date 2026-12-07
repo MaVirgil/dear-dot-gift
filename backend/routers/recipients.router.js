@@ -16,13 +16,9 @@ const router = Router();
 */
 router.get('/api/recipients', requireAuth(), async (req, res) => {
 
-  const { recipients, error } = await recipientsService.getCompleteByUserId(req.userId);
-
-  if (error) {
-    console.log('GET /api/recipients: an error occured:', error);
-    const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
-    return res.status(httpCode).send(body);
-  }
+  const { recipients, error } = await recipientsService.getCompleteByUserId(
+    req.userId,
+  );
 
   res.send({ data: recipients });
 });
@@ -32,13 +28,10 @@ router.post(
   requireAuth(),
   validateBody(recipientSubmitSchema),
   async (req, res) => {
-    const { created, error} = await recipientsService.add(req.body, req.userId);
-
-    if (error) {
-      console.log('POST /api/recipients: an error occured:', error);
-      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
-      return res.status(httpCode).send(body);
-    }
+    const { created, error} = await recipientsService.add(
+      req.body,
+      req.userId
+    );
 
     res.status(201).send({ data: created });
   },
@@ -52,16 +45,13 @@ router.patch(
   async (req, res) => {
     const recipientId = req.params.id;
 
-    const { edited, error } = await recipientsService.edit(req.body, recipientId, req.userId);
+    const { edited, error } = await recipientsService.edit(
+      req.body, recipientId,
+      req.userId
+    );
     
     if (error === 'not_found') {
       const { httpCode, body } = errors.NOT_FOUND('recipient');
-      return res.status(httpCode).send(body);
-    }
-
-    if (error) {
-      console.log('PATCH /api/recipients/{id}: an error occured:', error);
-      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
       return res.status(httpCode).send(body);
     }
 
@@ -76,16 +66,13 @@ router.delete(
   async (req, res) => {
     const recipientId = req.params.id;
 
-    const { deleted, error } = await recipientsService.remove(recipientId, req.userId);
+    const { deleted, error } = await recipientsService.remove(
+      recipientId,
+      req.userId
+    );
 
     if (error === 'not_found') {
       const { httpCode, body } = errors.NOT_FOUND('recipient');
-      return res.status(httpCode).send(body);
-    }
-
-    if (error) {
-      console.log('DELETE /api/recipients/{id}: an error occured:', error);
-      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
       return res.status(httpCode).send(body);
     }
 

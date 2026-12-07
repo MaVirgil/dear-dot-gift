@@ -51,8 +51,12 @@ router.patch(
   validateBody(giftIdeaPatchSchema),
   async (req, res) => {
     const giftIdeaId = req.params.id;
-    
-    const { edited, error } = await giftIdeasService.edit(req.body, giftIdeaId, req.userId);
+
+    const { edited, error } = await giftIdeasService.edit(
+      req.body,
+      giftIdeaId,
+      req.userId,
+    );
 
     if (error === 'not_found') {
       const { httpCode, body } = errors.NOT_FOUND('gift-idea');
@@ -63,12 +67,6 @@ router.patch(
       const { httpCode, body } = errors.INVALID_REFERENCE({
         occasionIds: ['contains unknown occasion ids'],
       });
-      return res.status(httpCode).send(body);
-    }
-
-    if (error) {
-      console.log('PATCH /api/gift-ideas/{id}: an error occured:', error);
-      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
       return res.status(httpCode).send(body);
     }
 
@@ -90,12 +88,6 @@ router.delete(
 
     if (error === 'not_found') {
       const { httpCode, body } = errors.NOT_FOUND('gift-idea');
-      return res.status(httpCode).send(body);
-    }
-
-    if (error) {
-      console.log('DELETE /api/gift-ideas/{id}: an error occured:', error);
-      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
       return res.status(httpCode).send(body);
     }
 
