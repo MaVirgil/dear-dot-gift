@@ -7,16 +7,26 @@ export function validateParams(schema) {
     const result = schema.safeParse(req.params);
 
     if (!result.success) {
-      const { httpCode, body } = errors.VALIDATION_FAILED(
-        z.flattenError(result.error).fieldErrors,
-        'params',
-      );
-      return res.status(httpCode).send(body);
+      const flatError = z.flattenError(result.error);
+
+      if (flatError.formErrors.length > 0) {
+        const { httpCode, body } = errors.INVALID_REQUEST(
+          z.flattenError(result.error).formErrors,
+          'request parameters',
+        );
+        return res.status(httpCode).send(body);
+      } else {
+        const { httpCode, body } = errors.VALIDATION_FAILED(
+          z.flattenError(result.error).fieldErrors,
+          'request parameters',
+        );
+        return res.status(httpCode).send(body);
+      }
     }
 
     req.params = result.data;
     next();
-  }
+  };
 }
 
 export function validateBody(schema) {
@@ -25,14 +35,25 @@ export function validateBody(schema) {
     const result = schema.safeParse(req.body);
 
     if (!result.success) {
-      const { httpCode, body } = errors.VALIDATION_FAILED(
-        z.flattenError(result.error).fieldErrors,
-        'body',
-      );
-      return res.status(httpCode).send(body);
+      const flatError = z.flattenError(result.error);
+      console.log(z.flattenError(result.error));
+
+      if (flatError.formErrors.length > 0) {
+        const { httpCode, body } = errors.INVALID_REQUEST(
+          z.flattenError(result.error).formErrors,
+          'body',
+        );
+        return res.status(httpCode).send(body);
+      } else {
+        const { httpCode, body } = errors.VALIDATION_FAILED(
+          z.flattenError(result.error).fieldErrors,
+          'body',
+        );
+        return res.status(httpCode).send(body);
+      }
     }
 
     req.body = result.data;
     next();
-  }
+  };
 }
