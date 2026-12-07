@@ -34,7 +34,7 @@ app.get('/api/health', (req, res) => res.send({ data: 'OK' }));
 app.use('/api', (req, res) =>
   res.status(404).send({
     error: 'not_found',
-    description: `'${req.method} ${req.path}' is not a valid route`,
+    description: `'${req.method} /api${req.path}' is not a valid route`,
   }),
 );
 
