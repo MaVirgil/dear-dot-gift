@@ -8,21 +8,15 @@ import { userDataDbSchema } from "../schemas/userData.schema.js";
 
 
 async function add(recipient, userId) {
-  try {
-    const recipientFull = prepareSubmittedRecipient(recipient)
-    
-    const userData = await userDataRepository.get(userId);
-    
-    userData.recipients.push(recipientFull);
-    
-    const userDataValidated = userDataDbSchema.parse(userData);
-    
-    await userDataRepository.save(userDataValidated, userId);
-    
-    return { created: recipientFull, error: null };
-  } catch (error) {
-    return { created: null, error };
-  }
+  const recipientFull = prepareSubmittedRecipient(recipient);
+
+  const userData = await userDataRepository.get(userId);
+  userData.recipients.push(recipientFull);
+  
+  const userDataValidated = userDataDbSchema.parse(userData);
+  await userDataRepository.save(userDataValidated, userId);
+
+  return { created: recipientFull, error: null };
 }
 
 async function edit(updatedFields, id, userId) {
