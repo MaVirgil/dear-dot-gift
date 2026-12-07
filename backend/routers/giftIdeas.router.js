@@ -34,15 +34,10 @@ router.post(
       const { httpCode, body } = errors.NOT_FOUND('recipient');
       return res.status(httpCode).send(body);
     }
-  
-    if (error) {
-      console.log('POST /api/recipients/:id/gift-ideas: an error occured:', error);
-      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
-      return res.status(httpCode).send(body);
-    }
 
     res.status(201).send({ data: created });
-});
+  }
+);
 
 router.patch(
   '/api/gift-ideas/:id',
