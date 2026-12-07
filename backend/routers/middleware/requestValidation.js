@@ -2,58 +2,45 @@ import { z } from 'zod';
 import errors from '../../lib/errors.js';
 
 export function validateParams(schema) {
-  // TODO: add global error handling on malformed JSON body
-  return (req, res, next) => {
-    const result = schema.safeParse(req.params);
-
-    if (!result.success) {
-      const flatError = z.flattenError(result.error);
-
-      if (flatError.formErrors.length > 0) {
-        const { httpCode, body } = errors.INVALID_REQUEST(
-          z.flattenError(result.error).formErrors,
-          'request parameters',
-        );
-        return res.status(httpCode).send(body);
-      } else {
-        const { httpCode, body } = errors.VALIDATION_FAILED(
-          z.flattenError(result.error).fieldErrors,
-          'request parameters',
-        );
-        return res.status(httpCode).send(body);
-      }
-    }
-
-    req.params = result.data;
-    next();
-  };
+  return getValidationFunc('params', schema);
 }
 
 export function validateBody(schema) {
-  // TODO: add global error handling on malformed JSON body
+  return getValidationFunc('body', schema);
+}
+
+function getValidationFunc(type, schema) {
+
+  if (type !== 'params' && type !== 'body') {
+    throw new Error(
+      'getValidationFunc(): argument "type" must have a value of "params" or "body"',
+    );
+  }
+  
   return (req, res, next) => {
-    const result = schema.safeParse(req.body);
+    const errorSourceDescription = type === 'params' ? 'request parameters' : 'body';
+
+    const result = schema.safeParse(req[type]);
 
     if (!result.success) {
       const flatError = z.flattenError(result.error);
-      console.log(z.flattenError(result.error));
 
       if (flatError.formErrors.length > 0) {
         const { httpCode, body } = errors.INVALID_REQUEST(
-          z.flattenError(result.error).formErrors,
-          'body',
+          flatError.formErrors,
+          errorSourceDescription,
         );
         return res.status(httpCode).send(body);
       } else {
         const { httpCode, body } = errors.VALIDATION_FAILED(
-          z.flattenError(result.error).fieldErrors,
-          'body',
+          flatError.fieldErrors,
+          errorSourceDescription,
         );
         return res.status(httpCode).send(body);
       }
     }
 
-    req.body = result.data;
+    req[type] = result.data;
     next();
   };
 }

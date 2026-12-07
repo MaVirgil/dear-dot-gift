@@ -18,15 +18,15 @@ export default {
     body: {
       error: 'validation_failed',
       description: `request was rejected because ${source} did not meet schema requirements`,
-      details: fields,
+      fields,
     },
     httpCode: 400,
   }),
-  INVALID_REFERENCE: (details) => ({
+  INVALID_REFERENCE: (fields) => ({
     body: {
       error: 'invalid_reference',
       description: `request was rejected because it references one or more IDs that were not found`,
-      details,
+      fields,
     },
     httpCode: 400,
   }),
@@ -34,7 +34,7 @@ export default {
     body: {
       error: 'email_taken',
       description: 'that email is already in use by another account',
-      details: {
+      fields: {
         email: ['is already taken'],
       },
     },
