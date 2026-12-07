@@ -25,12 +25,12 @@ async function add(recipient, userId) {
   }
 }
 
-async function edit(updatedFields, recipientId, userId) {
+async function edit(updatedFields, id, userId) {
   try {
     const userData = await userDataRepository.get(userId);
 
     const target = userData.recipients.find(
-      (recipient) => recipient.id === recipientId
+      (recipient) => recipient.id === id
     );
 
     if (!target) {

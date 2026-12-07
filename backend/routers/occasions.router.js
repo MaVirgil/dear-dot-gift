@@ -2,7 +2,7 @@ import { Router } from 'express';
 import requireAuth from './middleware/requireAuth.js';
 import errors from '../lib/errors.js';
 import { validateBody, validateParams } from './middleware/requestValidation.js';
-import { occasionSubmitSchema } from '../schemas/userData.schema.js';
+import { occasionSubmitSchema, occasionPatchSchema } from '../schemas/userData.schema.js';
 import { idParamSchema } from '../schemas/requestParams.schema.js';
 import occasionsService from '../services/occasions.service.js';
 
@@ -36,9 +36,24 @@ router.patch(
   '/api/occasions/:id',
   requireAuth(),
   validateParams(idParamSchema),
-  (req, res) => {
+  validateBody(occasionPatchSchema),
+  async (req, res) => {
     const occasionId = req.params.id;
-    res.send({ data: `Edit occasion with id: ${occasionId}` });
+
+    const { edited, error } = await occasionsService.edit(req.body, occasionId, req.userId);
+    
+    if (error === 'not_found') {
+      const { httpCode, body } = errors.NOT_FOUND('occasion');
+      return res.status(httpCode).send(body);
+    }
+
+    if (error) {
+      console.log('PATCH /api/occasions/{id}: an error occured:', error);
+      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+      return res.status(httpCode).send(body);
+    }
+
+    res.send({ data: edited });
 });
 
 router.delete(

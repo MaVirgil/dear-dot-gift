@@ -32,6 +32,36 @@ async function add(occasion, recipientId, userId) {
   }
 }
 
+async function edit(updatedFields, id, userId) {
+  try {
+    const userData = await userDataRepository.get(userId);
+
+    const targetRecipient = userData.recipients.find((recipient) =>
+      recipient.occasions.some((occasion) => occasion.id === id),
+    );
+
+    if (!targetRecipient) {
+      return { edited: null, error: 'not_found' };
+    }
+
+    const target = targetRecipient.occasions.find(
+      (occasion) => occasion.id === id
+    );
+
+    Object.entries(updatedFields).forEach(([key, value]) => {
+      target[key] = value;
+    });
+
+    const userDataValidated = userDataDbSchema.parse(userData);
+
+    await userDataRepository.save(userDataValidated, userId);
+
+    return { edited: target, error: null };
+  } catch (error) {
+    return { edited: null, error };
+  }
+}
+
 async function remove(id, userId) {
   try {
     const userData = await userDataRepository.get(userId);
@@ -42,14 +72,14 @@ async function remove(id, userId) {
       ),
     );
 
+    if (!targetRecipient) {
+      return { deleted: null, error: 'not_found'};
+    }
+
     const occasionIndex = targetRecipient?.occasions?.findIndex(
       (occasion) => occasion.id === id
     );
 
-    if (occasionIndex === undefined || occasionIndex === -1) {
-      return { deleted: null, error: 'not_found'};
-    }
-    
     const deleted = targetRecipient.occasions.splice(occasionIndex, 1);
 
     // cleanup reference to id in giftIdeas
@@ -80,5 +110,6 @@ function prepareSubmittedOccasion(occasion) {
 
 export default {
   add,
+  edit,
   remove,
 }
