@@ -16,7 +16,10 @@ router.post(
   async (req, res) => {
     const recipientId = req.params.id;
 
-    const { created, error } = await giftIdeasService.add(req.body, recipientId, req.userId);
+    const { created, error } = await giftIdeasService.add(
+      req.body, recipientId,
+      req.userId
+    );
     
     if (error === 'invalid_reference') {
       const { httpCode, body } = errors.INVALID_REFERENCE({
@@ -55,9 +58,26 @@ router.delete(
   '/api/gift-ideas/:id',
   requireAuth(),
   validateParams(idParamSchema),
-  (req, res) => {
-    const ideaId = req.params.id;
-    res.send({ data: `Delete gift-idea with id: ${ideaId}` });
+  async (req, res) => {
+    const giftIdeaId = req.params.id;
+
+    const { deleted, error } = await giftIdeasService.remove(
+      giftIdeaId,
+      req.userId
+    );
+
+    if (error === 'not_found') {
+      const { httpCode, body } = errors.NOT_FOUND('occasion');
+      return res.status(httpCode).send(body);
+    }
+
+    if (error) {
+      console.log('DELETE /api/gift-ideas/{id}: an error occured:', error);
+      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+      return res.status(httpCode).send(body);
+    }
+
+    res.status(204).send();
   },
 );
 

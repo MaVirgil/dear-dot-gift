@@ -41,6 +41,36 @@ async function add(giftIdea, recipientId, userId) {
   }
 }
 
+async function remove(id, userId) {
+ try {
+    const userData = await userDataRepository.get(userId);
+    
+    const targetRecipient = userData.recipients.find(
+      (recipient) => recipient.giftIdeas.some(
+        (giftIdea) => giftIdea.id === id
+      ),
+    );
+
+    const giftIdeaIndex = targetRecipient?.giftIdeas?.findIndex(
+      (giftIdea) => giftIdea.id === id
+    );
+
+    if (giftIdeaIndex === undefined || giftIdeaIndex === -1) {
+      return { deleted: null, error: 'not_found'};
+    }
+    
+    const deleted = targetRecipient.giftIdeas.splice(giftIdeaIndex, 1);
+
+    const userDataValidated = userDataDbSchema.parse(userData);
+
+    await userDataRepository.save(userDataValidated, userId);
+
+    return { deleted, error: null };
+  } catch (error) {
+    return { deleted: null, error }
+  }
+}
+
 /********************
  * HELPER FUNCTIONS *
  ********************/
@@ -54,4 +84,5 @@ function prepareSubmittedGiftIdea(giftIdea) {
 
 export default {
   add,
+  remove,
 }
