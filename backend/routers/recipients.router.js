@@ -13,7 +13,7 @@ router.post(
   requireAuth(),
   validateBody(recipientSubmitSchema),
   async (req, res) => {
-    const { created, error: _e} = await recipientsService.add(
+    const { created } = await recipientsService.add(
       req.body,
       req.userId
     );
@@ -51,7 +51,7 @@ router.delete(
   async (req, res) => {
     const recipientId = req.params.id;
 
-    const { deleted: _d, error } = await recipientsService.remove(
+    const { error } = await recipientsService.remove(
       recipientId,
       req.userId,
     );

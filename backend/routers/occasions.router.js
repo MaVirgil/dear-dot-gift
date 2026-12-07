@@ -61,7 +61,7 @@ router.delete(
   async (req, res) => {
     const occasionId = req.params.id;
 
-    const { deleted: _d, error } = await occasionsService.remove(
+    const { error } = await occasionsService.remove(
       occasionId,
       req.userId,
     );
