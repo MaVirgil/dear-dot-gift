@@ -8,7 +8,7 @@ export function errorHandler() {
 
     if (err.expose) {
 
-      if (err.type === 'entity.parse.failure') {
+      if (err.type === 'entity.parse.failed') {
         const { httpCode, body } = errors.REQUEST_PARSE_FAILURE(err.message);
         return res.status(httpCode).send(body);
       } else {
