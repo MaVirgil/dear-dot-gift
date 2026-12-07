@@ -36,8 +36,7 @@ router.post(
       return res.status(httpCode).send(body);
     }
 
-    const result = userPublicSchema.parse(user);
-    const publicUser = result.data;
+    const publicUser = userPublicSchema.parse(user);
     res.send({ data: { created: publicUser } });
   },
 );
