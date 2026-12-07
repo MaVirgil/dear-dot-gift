@@ -18,8 +18,8 @@ router.post(
       return res.status(httpCode).send(body);
     }
 
-    const result = userPublicSchema.parse(user);
-    res.send({ data: { user: result.data }});
+    const publicUser = userPublicSchema.parse(user);
+    res.send({ data: { user: publicUser }});
   }
 );
 
