@@ -52,7 +52,7 @@ async function remove(id, userId) {
     
     const deleted = targetRecipient.occasions.splice(occasionIndex, 1);
 
-    // cleanup reference to id in occasions
+    // cleanup reference to id in giftIdeas
     targetRecipient.giftIdeas.forEach((giftIdea) => {
       giftIdea.occasionIds = giftIdea.occasionIds.filter(occasionId => occasionId !== id);
     });

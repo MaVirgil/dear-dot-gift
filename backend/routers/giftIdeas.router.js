@@ -67,7 +67,7 @@ router.delete(
     );
 
     if (error === 'not_found') {
-      const { httpCode, body } = errors.NOT_FOUND('occasion');
+      const { httpCode, body } = errors.NOT_FOUND('gift-idea');
       return res.status(httpCode).send(body);
     }
 
