@@ -42,7 +42,7 @@ router.post(
 );
 
 router.post('/api/auth/logout', (req, res) => {
-  res.send({ data: 'logout hit' });
+  res.status(201).send({ data: 'logout hit' });
 });
 
 router.get('/api/auth/me', (req, res) => {
