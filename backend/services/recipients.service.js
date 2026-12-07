@@ -12,7 +12,7 @@ async function add(recipient, userId) {
 
   const userData = await userDataRepository.get(userId);
   userData.recipients.push(recipientFull);
-  
+
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
@@ -55,12 +55,6 @@ async function remove(id, userId) {
   return { deleted, error: null };
 }
 
-async function getCompleteByUserId(id) {
-  const userData = await userDataRepository.get(id);
-  return { recipients: userData, error: null };
-}
-
-
 /********************
  * HELPER FUNCTIONS *
  ********************/
@@ -78,5 +72,4 @@ export default {
   add,
   edit,
   remove,
-  getCompleteByUserId,
 }
