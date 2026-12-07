@@ -37,12 +37,12 @@ router.post(
     }
 
     const publicUser = userPublicSchema.parse(data);
-    res.send({ data: { created: publicUser } });
+    res.status(201).send({ data: { created: publicUser } });
   },
 );
 
 router.post('/api/auth/logout', (req, res) => {
-  res.status(201).send({ data: 'logout hit' });
+  res.send({ data: 'logout hit' });
 });
 
 router.get('/api/auth/me', (req, res) => {
