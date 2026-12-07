@@ -8,7 +8,6 @@ import { userDataDbSchema } from "../schemas/userData.schema.js";
 
 
 async function add(recipient, userId) {
-  
   try {
     const recipientFull = prepareSubmittedRecipient(recipient)
     
@@ -23,6 +22,32 @@ async function add(recipient, userId) {
     return { created: recipientFull, error: null };
   } catch (error) {
     return { created: null, error };
+  }
+}
+
+async function edit(updatedFields, recipientId, userId) {
+  try {
+    const userData = await userDataRepository.get(userId);
+
+    const target = userData.recipients.find(
+      (recipient) => recipient.id === recipientId
+    );
+
+    if (!target) {
+      return { edited: null, error: 'not_found' };
+    }
+    
+    Object.entries(updatedFields).forEach(([key, value]) => {
+      target[key] = value;
+    });
+
+    const userDataValidated = userDataDbSchema.parse(userData);
+
+    await userDataRepository.save(userDataValidated, userId);
+
+    return { edited: target, error: null };
+  } catch (error) {
+    return { edited: null, error };
   }
 }
 
@@ -75,6 +100,7 @@ function prepareSubmittedRecipient(recipient) {
 
 export default {
   add,
+  edit,
   remove,
   getCompleteByUserId,
 }
