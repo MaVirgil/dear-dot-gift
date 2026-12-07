@@ -56,7 +56,7 @@ router.delete(
     }
 
     if (error) {
-      console.log('DELETE /api/recipients/:id: an error occured:', error);
+      console.log('DELETE /api/recipients/{id}: an error occured:', error);
       const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
       return res.status(httpCode).send(body);
     }
