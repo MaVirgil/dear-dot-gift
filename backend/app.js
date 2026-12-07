@@ -30,9 +30,7 @@ app.get('/api/health', (req, res) => res.send({ data: 'OK' }));
  * FALLBACKS FOR UNKNOWN ROUTES *
 ********************************/
 
-// TODO: add global error handling on malformed JSON body
-
-// any request to a non-existing API-route should not return index.html
+// any request to a non-existing API-route should return JSON error
 app.use('/api', (req, res) =>
   res.status(404).send({
     error: 'not_found',
