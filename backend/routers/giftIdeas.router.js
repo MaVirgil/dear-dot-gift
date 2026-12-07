@@ -76,7 +76,7 @@ router.delete(
   async (req, res) => {
     const giftIdeaId = req.params.id;
 
-    const { deleted, error } = await giftIdeasService.remove(
+    const { deleted: _d, error } = await giftIdeasService.remove(
       giftIdeaId,
       req.userId
     );
