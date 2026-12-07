@@ -16,7 +16,7 @@ async function add(recipient, userId) {
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { created: recipientFull, error: null };
+  return { data: recipientFull, error: null };
 }
 
 async function edit(updatedFields, id, userId) {
@@ -24,7 +24,7 @@ async function edit(updatedFields, id, userId) {
   const target = userData.recipients.find((recipient) => recipient.id === id);
 
   if (!target) {
-    return { edited: null, error: 'not_found' };
+    return { data: null, error: 'not_found' };
   }
 
   Object.entries(updatedFields).forEach(([key, value]) => {
@@ -34,7 +34,7 @@ async function edit(updatedFields, id, userId) {
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { edited: target, error: null };
+  return { data: target, error: null };
 }
 
 async function remove(id, userId) {
@@ -45,14 +45,14 @@ async function remove(id, userId) {
   );
 
   if (recipientIndex === -1) {
-    return { deleted: null, error: 'not_found' };
+    return { data: null, error: 'not_found' };
   }
 
   const deleted = userData.recipients.splice(recipientIndex, 1);
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { deleted, error: null };
+  return { data: deleted, error: null };
 }
 
 /********************

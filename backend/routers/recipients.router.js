@@ -13,12 +13,12 @@ router.post(
   requireAuth(),
   validateBody(recipientSubmitSchema),
   async (req, res) => {
-    const { created } = await recipientsService.add(
+    const { data } = await recipientsService.add(
       req.body,
       req.userId
     );
 
-    res.status(201).send({ data: created });
+    res.status(201).send({ data });
   },
 );
 
@@ -30,7 +30,7 @@ router.patch(
   async (req, res) => {
     const recipientId = req.params.id;
 
-    const { edited, error } = await recipientsService.edit(
+    const { data, error } = await recipientsService.edit(
       req.body, recipientId,
       req.userId
     );
@@ -40,7 +40,7 @@ router.patch(
       return res.status(httpCode).send(body);
     }
 
-    res.send({ data: edited });
+    res.send({ data });
   },
 );
 

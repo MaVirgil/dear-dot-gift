@@ -11,14 +11,14 @@ router.post(
   async (req, res) => {
     const creds = req.body;
 
-    const { user, error } = await authService.login(creds.email, creds.password);
+    const { data, error } = await authService.login(creds.email, creds.password);
 
     if (error) {
       const { httpCode, body } = errors.INVALID_CREDENTIALS();
       return res.status(httpCode).send(body);
     }
 
-    const publicUser = userPublicSchema.parse(user);
+    const publicUser = userPublicSchema.parse(data);
     res.send({ data: { user: publicUser }});
   }
 );
@@ -29,14 +29,14 @@ router.post(
   validateBody(userRegisterSchema),
   async (req, res) => {
     const userToInsert = req.body;
-    const { user, error } = await authService.register(userToInsert);
+    const { data, error } = await authService.register(userToInsert);
 
     if (error === 'email_taken') {
       const { httpCode, body } = errors.EMAIL_TAKEN();
       return res.status(httpCode).send(body);
     }
 
-    const publicUser = userPublicSchema.parse(user);
+    const publicUser = userPublicSchema.parse(data);
     res.send({ data: { created: publicUser } });
   },
 );

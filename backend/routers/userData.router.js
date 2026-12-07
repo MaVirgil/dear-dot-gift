@@ -12,11 +12,11 @@ const router = Router();
 */
 router.get('/api/user-data', requireAuth(), async (req, res) => {
 
-  const { userData, error } = await userDataService.get(
+  const { data } = await userDataService.get(
     req.userId,
   );
 
-  res.send({ data: userData });
+  res.send({ data });
 });
 
 export default router;

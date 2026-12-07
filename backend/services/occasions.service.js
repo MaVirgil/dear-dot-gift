@@ -16,14 +16,14 @@ async function add(occasion, recipientId, userId) {
   );
 
   if (!found) {
-    return { created: null, error: 'not_found' };
+    return { data: null, error: 'not_found' };
   }
 
   found.occasions.push(occasionFull);
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { created: occasionFull, error: null };
+  return { data: occasionFull, error: null };
 }
 
 async function edit(updatedFields, id, userId) {
@@ -34,7 +34,7 @@ async function edit(updatedFields, id, userId) {
   );
 
   if (!targetRecipient) {
-    return { edited: null, error: 'not_found' };
+    return { data: null, error: 'not_found' };
   }
 
   const target = targetRecipient.occasions.find(
@@ -48,7 +48,7 @@ async function edit(updatedFields, id, userId) {
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { edited: target, error: null };
+  return { data: target, error: null };
 }
 
 async function remove(id, userId) {
@@ -59,7 +59,7 @@ async function remove(id, userId) {
   );
 
   if (!targetRecipient) {
-    return { deleted: null, error: 'not_found' };
+    return { data: null, error: 'not_found' };
   }
 
   const occasionIndex = targetRecipient.occasions.findIndex(
@@ -78,7 +78,7 @@ async function remove(id, userId) {
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { deleted, error: null };
+  return { data: deleted, error: null };
 }
 
 /********************

@@ -6,7 +6,7 @@ import userDataRepository from "../repository/userData.repository.js";
 
 async function get(id) {
   const userData = await userDataRepository.get(id);
-  return { userData, error: null };
+  return { data: userData, error: null };
 }
 
 export default {

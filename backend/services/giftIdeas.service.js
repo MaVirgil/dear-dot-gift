@@ -16,21 +16,21 @@ async function add(giftIdea, recipientId, userId) {
   );
 
   if (!found) {
-    return { created: null, error: 'not_found' };
+    return { data: null, error: 'not_found' };
   }
 
   // verify that all occasionIds match occasions
   const matches = verifyOccasionIds(giftIdea.occasionIds, found.occasions);
 
   if (!matches) {
-    return { created: null, error: 'invalid_reference' };
+    return { data: null, error: 'invalid_reference' };
   }
 
   found.giftIdeas.push(giftIdeaFull);
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { created: giftIdeaFull, error: null };
+  return { data: giftIdeaFull, error: null };
 }
 
 async function edit(updatedFields, id, userId) {
@@ -41,7 +41,7 @@ async function edit(updatedFields, id, userId) {
   );
 
   if (!targetRecipient) {
-    return { edited: null, error: 'not_found' };
+    return { data: null, error: 'not_found' };
   }
 
   const target = targetRecipient.giftIdeas.find(
@@ -56,7 +56,7 @@ async function edit(updatedFields, id, userId) {
     );
 
     if (!matches) {
-      return { edited: null, error: 'invalid_reference' };
+      return { data: null, error: 'invalid_reference' };
     }
   }
 
@@ -67,7 +67,7 @@ async function edit(updatedFields, id, userId) {
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { edited: target, error: null };
+  return { data: target, error: null };
 }
 
 async function remove(id, userId) {
@@ -78,7 +78,7 @@ async function remove(id, userId) {
   );
   
   if (!targetRecipient) {
-    return { deleted: null, error: 'not_found' };
+    return { data: null, error: 'not_found' };
   }
 
   const giftIdeaIndex = targetRecipient?.giftIdeas?.findIndex(
@@ -89,7 +89,7 @@ async function remove(id, userId) {
   const userDataValidated = userDataDbSchema.parse(userData);
   await userDataRepository.save(userDataValidated, userId);
 
-  return { deleted, error: null };
+  return { data: deleted, error: null };
 }
 
 /********************

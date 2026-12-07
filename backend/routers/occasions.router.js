@@ -16,7 +16,7 @@ router.post(
   async (req, res) => {
     const recipientId = req.params.id;
 
-    const { created, error } = await occasionsService.add(
+    const { data, error } = await occasionsService.add(
       req.body,
       recipientId,
       req.userId
@@ -27,7 +27,7 @@ router.post(
       return res.status(httpCode).send(body);
     }
 
-    res.status(201).send({ data: created });
+    res.status(201).send({ data });
   }
 );
 
@@ -39,7 +39,7 @@ router.patch(
   async (req, res) => {
     const occasionId = req.params.id;
 
-    const { edited, error } = await occasionsService.edit(
+    const { data, error } = await occasionsService.edit(
       req.body,
       occasionId,
       req.userId
@@ -50,7 +50,7 @@ router.patch(
       return res.status(httpCode).send(body);
     }
 
-    res.send({ data: edited });
+    res.send({ data });
   }
 );
 

@@ -10,7 +10,7 @@ import userDataRepository from '../repository/userData.repository.js';
 async function register(user) {
 
   if (!(await emailIsAvailable(user.email))) {
-    return { user: null, error: 'email_taken'}
+    return { data: null, error: 'email_taken'}
   }
 
   const passwordHash = await crypto.hashPassword(user.password);
@@ -20,25 +20,25 @@ async function register(user) {
     ...user,
   });
 
-  const inserted = await usersService.add(userVerified);
+  const { data } = await usersService.add(userVerified);
 
-  await userDataRepository.createRow(inserted.id);
+  await userDataRepository.createRow(data.id);
 
-  return { user: inserted, error: null };
+  return { data, error: null };
 }
 
 async function login(email, password) {
-  const targetUser = await usersService.getByEmail(email);
+  const { data: targetUser } = await usersService.getByEmail(email);
 
   const targetHash = targetUser?.passwordHash || "";
 
   const passwordMatches = await crypto.comparePassword(password, targetHash);
 
   if (!passwordMatches || !targetUser) {
-    return { user: null, error: 'invalid_creds' };
+    return { data: null, error: 'invalid_creds' };
   }
 
-  return { user: targetUser, error: null };
+  return { data: targetUser, error: null };
 }
 
 /************************
@@ -46,7 +46,7 @@ async function login(email, password) {
  ************************/
 
 async function emailIsAvailable(email) {
-  const target = await usersService.getByEmail(email);
+  const { data: target } = await usersService.getByEmail(email);
 
   return target === undefined;
 }
