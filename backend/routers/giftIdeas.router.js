@@ -2,7 +2,7 @@ import { Router } from 'express';
 import requireAuth from './middleware/requireAuth.js';
 import { validateBody, validateParams } from './middleware/requestValidation.js';
 import { idParamSchema } from '../schemas/requestParams.schema.js';
-import { giftIdeaSubmitSchema } from '../schemas/userData.schema.js';
+import { giftIdeaSubmitSchema, giftIdeaPatchSchema } from '../schemas/userData.schema.js';
 import giftIdeasService from '../services/giftIdeas.service.js';
 import errors from '../lib/errors.js';
 
@@ -48,9 +48,31 @@ router.patch(
   '/api/gift-ideas/:id',
   requireAuth(),
   validateParams(idParamSchema),
-  (req, res) => {
-    const ideaId = req.params.id;
-    res.send({ data: `Edit gift-idea with id: ${ideaId}` });
+  validateBody(giftIdeaPatchSchema),
+  async (req, res) => {
+    const giftIdeaId = req.params.id;
+    
+    const { edited, error } = await giftIdeasService.edit(req.body, giftIdeaId, req.userId);
+
+    if (error === 'not_found') {
+      const { httpCode, body } = errors.NOT_FOUND('gift-idea');
+      return res.status(httpCode).send(body);
+    }
+
+    if (error === 'invalid_reference') {
+      const { httpCode, body } = errors.INVALID_REFERENCE({
+        occasionIds: ['contains unknown occasion ids'],
+      });
+      return res.status(httpCode).send(body);
+    }
+
+    if (error) {
+      console.log('PATCH /api/gift-ideas/{id}: an error occured:', error);
+      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+      return res.status(httpCode).send(body);
+    }
+
+    res.send({ data: edited });
   },
 );
 

@@ -21,9 +21,10 @@ async function add(giftIdea, recipientId, userId) {
     }
 
     // verify that all occasionIds match occasions
-    const matches = giftIdea.occasionIds.filter(
-      id => found.occasions.map(occasion => occasion.id).includes(id)
-      ).length === giftIdea.occasionIds.length;
+    const matches = verifyOccasionIds(
+      giftIdea.occasionIds,
+      found.occasions,
+    );
 
     if (!matches) {
       return { created: null, error: 'invalid_reference' };
@@ -38,6 +39,45 @@ async function add(giftIdea, recipientId, userId) {
     return { created: giftIdeaFull, error: null };
   } catch (error) {
     return { created: null, error };
+  }
+}
+
+async function edit(updatedFields, id, userId) {
+  try {
+    const userData = await userDataRepository.get(userId);
+
+    const targetRecipient = userData.recipients.find((recipient) =>
+      recipient.giftIdeas.some((giftIdea) => giftIdea.id === id),
+    );
+
+    if (!targetRecipient) {
+      return { edited: null, error: 'not_found' };
+    }
+
+    const target = targetRecipient.giftIdeas.find(
+      (giftIdea) => giftIdea.id === id
+    );
+
+    // verify that any new occasionIds match existing occasions
+    if (updatedFields.occasionIds) {
+      const matches = verifyOccasionIds(updatedFields.occasionIds, targetRecipient.occasions);
+
+      if (!matches) {
+        return { edited: null, error: 'invalid_reference' };
+      }
+    }
+
+    Object.entries(updatedFields).forEach(([key, value]) => {
+      target[key] = value;
+    });
+
+    const userDataValidated = userDataDbSchema.parse(userData);
+
+    await userDataRepository.save(userDataValidated, userId);
+
+    return { edited: target, error: null };
+  } catch (error) {
+    return { edited: null, error };
   }
 }
 
@@ -82,7 +122,16 @@ function prepareSubmittedGiftIdea(giftIdea) {
   }
 }
 
+function verifyOccasionIds(occasionIds, targetOccasions) {
+  return occasionIds.filter(
+    (id) => targetOccasions.map(
+      (occasion) => occasion.id
+    ).includes(id),
+  ).length === occasionIds.length;
+}
+
 export default {
   add,
+  edit,
   remove,
 }
