@@ -1,4 +1,5 @@
 import authService from '../services/auth.service.js';
+import usersService from '../services/users.service.js';
 import userDataService from '../services/userData.service.js';
 import config from '../config/config.js';
 
@@ -43,6 +44,6 @@ const testUserData = {
 
 export async function seedData() {
   const { data: registerData } = await authService.register(testUser);
-
-  const { data: saveData } = await userDataService.save(testUserData, registerData.id);
+  const { data: user } = await usersService.getByEmail(registerData.email);
+  await userDataService.save(testUserData, user.id);
 }
