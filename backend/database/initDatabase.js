@@ -4,8 +4,7 @@ import { seedData } from './seed.js';
 import readline from 'node:readline/promises';
 
 // confirm with user before resetting database if no -y flag is present
-
-if (!process.argv.includes('--y')) {
+if (!process.argv.includes('-y')) {
   let confirmed = false;
   const confirmations = ['y', 'yes'];
 
