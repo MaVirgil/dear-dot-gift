@@ -3,27 +3,30 @@ import db from './sqliteConnection.js';
 import { seedData } from './seed.js';
 import readline from 'node:readline/promises';
 
-// confirm with user before resetting database
-let confirmed = false;
-const confirmations = ['y', 'yes'];
+// confirm with user before resetting database if no -y flag is present
 
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout
-});
+if (!process.argv.includes('--y')) {
+  let confirmed = false;
+  const confirmations = ['y', 'yes'];
 
-const answer = await rl.question(
-  'This action will re-initialize the database. All data will be lost. continue? Y/N: '
-);
-rl.close();
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
 
-if (confirmations.includes(answer.toLowerCase())) {
-  confirmed = true;
-}
+  const answer = await rl.question(
+    'This action will re-initialize the database. All data will be lost. continue? Y/N: ',
+  );
+  rl.close();
 
-if (!confirmed) {
-  console.log('cancelling...');
-  process.exit(0);
+  if (confirmations.includes(answer.toLowerCase())) {
+    confirmed = true;
+  }
+
+  if (!confirmed) {
+    console.log('cancelling...');
+    process.exit(0);
+  }
 }
 
 const schema = `
