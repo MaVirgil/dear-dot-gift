@@ -1,4 +1,4 @@
-import db from '../database/sqliteConnection.js';
+import { db } from '../database/sqliteConnection.js';
 import { userDataDbSchema } from '../schemas/userData.schema.js';
 
 

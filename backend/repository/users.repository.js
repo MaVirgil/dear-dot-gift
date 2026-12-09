@@ -1,4 +1,4 @@
-import db from "../database/sqliteConnection.js";
+import { db } from "../database/sqliteConnection.js";
 import { userDbSchema } from '../schemas/user.schema.js';
 
 const USER_FIELD_ALIASES = `

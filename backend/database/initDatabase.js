@@ -1,5 +1,5 @@
 import '../config/env.js';
-import db from './sqliteConnection.js';
+import { db } from './sqliteConnection.js';
 import { seedData, verifyTestUser } from './seed.js';
 import readline from 'node:readline/promises';
 
