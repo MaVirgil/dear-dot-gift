@@ -1,6 +1,15 @@
-export const userMap = new Map();
+import authService from '../services/auth.service.js';
+import userDataService from '../services/userData.service.js';
+import config from '../config/config.js';
 
-const userOneTestData = {
+const testUser = {
+  email: config.TEST_USER_EMAIL,
+  firstName: 'John',
+  lastName: 'Doe',
+  password: config.TEST_USER_PASSWORD,
+}
+
+const testUserData = {
   recipients: [
     {
       id: 'a9e86c05-1fe3-4410-8d3b-52cdcb74c7bb',
@@ -32,4 +41,13 @@ const userOneTestData = {
   ],
 };
 
-userMap.set(1, JSON.stringify(userOneTestData));
+export async function seedData() {
+  const { data: user } = await authService.register(testUser);
+  await userDataService.save(testUserData, user.id);
+}
+
+export function verifyTestUser() {
+  if (!testUser.email || !testUser.password) {
+    throw new Error('environment variables \'TEST_USER_PASSWORD\' & \'TEST_USER_EMAIL\' must be set when seeding database');
+  }
+}

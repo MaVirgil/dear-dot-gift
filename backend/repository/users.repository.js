@@ -1,36 +1,49 @@
-// TODO: replace with database connection
+import { db } from "../database/sqliteConnection.js";
+import { userDbSchema } from '../schemas/user.schema.js';
 
-const userList = [
-  {
-    id: 1,
-    email: 'admin@example.org',
-    firstName: 'John',
-    lastName: 'Doe',
-    passwordHash: '$2b$14$shkhZxcvMEH6PaXbnkz.l.NSMly1xE3g71ze9dO6GVqNv/GHE63OW',
-  }
-]
+const USER_FIELD_ALIASES = `
+  id,
+  email,
+  first_name AS firstName,
+  last_name AS lastName,
+  password_hash AS passwordHash
+`
 
 async function add(user) {
-  // TODO: remove manual id assignment once database connection is in place
-  const nextId = userList.length + 1;
+  const parsed = userDbSchema.parse(user);
 
-  user.id = nextId;
+  const result = db.prepare(`
+    INSERT INTO users (
+      email,
+      first_name,
+      last_name,
+      password_hash
+    )
+    VALUES (?, ?, ?, ?)
+    RETURNING ${USER_FIELD_ALIASES}
+    `).get(parsed.email, parsed.firstName, parsed.lastName, parsed.passwordHash);
 
-  userList.push(user);
-
-  return user;
+  return result;
 }
 
 async function getByEmail(email) {
-  const found = userList.find((user) => user.email === email);
+  const result = db.prepare(`
+      SELECT ${USER_FIELD_ALIASES}
+      FROM users
+      WHERE email = ?  
+    `).get(email);
 
-  return found;
+  return result;
 }
 
 async function getById(id) {
-  const found = userList.find((user) => user.id === id);
+  const result = db.prepare(`
+      SELECT ${USER_FIELD_ALIASES}
+      FROM users
+      WHERE id = ?  
+    `).get(id);
 
-  return found;
+  return result;
 }
 
 export default {
