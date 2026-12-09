@@ -1,3 +1,4 @@
+import { error } from 'node:console';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -14,11 +15,12 @@ const db = new DatabaseSync(DB_PATH, {
   enableForeignKeyConstraints: true,
 });
 
-function transaction(callback) {
+async function transaction(callback) {
   db.exec('BEGIN');
   try {
-    callback();
+    const result = await callback()
     db.exec('COMMIT');
+    return result;
   } catch (error) {
     db.exec('ROLLBACK');
     throw error;
