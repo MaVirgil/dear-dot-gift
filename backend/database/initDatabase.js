@@ -30,9 +30,14 @@ if (!process.argv.includes('--y')) {
 }
 
 const schema = `
-
   DROP TABLE IF EXISTS users;
   DROP TABLE IF EXISTS user_data;
+
+  CREATE TABLE IF NOT EXISTS user_data (
+    user_id INTEGER PRIMARY KEY,
+    value TEXT NOT NULL CHECK (json_valid(value)),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+  );
 
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -40,12 +45,6 @@ const schema = `
     first_name TEXT NOT NULL,
     last_name TEXT NOT NULL,
     password_hash TEXT NOT NULL
-  );
-
-  CREATE TABLE IF NOT EXISTS user_data (
-    user_id INTEGER PRIMARY KEY,
-    value TEXT NOT NULL CHECK (json_valid(value)),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
   );
 `;
 
