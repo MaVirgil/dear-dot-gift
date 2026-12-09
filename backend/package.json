@@ -3,7 +3,9 @@
   "type": "module",
   "scripts": {
     "start": "node app.js",
-    "dev": "node --watch app.js"
+    "dev": "node --watch app.js",
+    "dbInit": "node ./database/initDatabase",
+    "dbInit:seed": "node ./database/initDatabase --seed"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
