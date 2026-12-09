@@ -14,4 +14,15 @@ const db = new DatabaseSync(DB_PATH, {
   enableForeignKeyConstraints: true,
 });
 
-export default db;
+function transaction(callback) {
+  db.exec('BEGIN');
+  try {
+    callback();
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+export { db, transaction };
