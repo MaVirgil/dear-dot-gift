@@ -1,4 +1,5 @@
 import crypto from "../lib/crypto.js";
+import { transaction } from "../database/sqliteConnection.js";
 import usersService from "./users.service.js";
 import userDataService from './userData.service.js';
 
@@ -21,9 +22,12 @@ async function register(user) {
     lastName: user.lastName,
   };
 
-  const { data } = await usersService.add(toInsert);
+  const data = await transaction(async () => {
+    const { data: serviceResult } = await usersService.add(toInsert);
+    await userDataService.initForUser(serviceResult.id);
 
-  await userDataService.initForUser(data.id);
+    return serviceResult;
+  });
 
   return { data, error: null };
 }
