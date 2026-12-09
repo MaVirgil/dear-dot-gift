@@ -1,6 +1,7 @@
 import './config/env.js'
 import errors from './lib/errors.js';
 import express from 'express';
+import session from './routers/middleware/session.js';
 import path from 'node:path';
 import config from './config/config.js';
 import authRouter from './routers/auth.router.js';
@@ -16,6 +17,7 @@ app.disable('x-powered-by');
 const DIST_PATH = path.resolve(import.meta.dirname, '../frontend/dist');
 
 app.use(
+  session,
   express.json(),
   express.static(DIST_PATH),
   authRouter,

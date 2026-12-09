@@ -1,13 +1,15 @@
 // REBUILD_DATABASE should never be allowed to be true in production
 const MODE = process.env.MODE === 'prod' ? 'prod' : 'dev';
-const REBUILD_DATABASE = (
-  MODE === 'dev' && process.env.REBUILD_DATABASE === 'true'
-);
+
+const SESSION_MAX_AGE =
+  Number(process.env.SESSION_MAX_AGE_HOURS || 24) * 60 * 60 * 1000;
+
 
 const config = {
   PORT: Number(process.env.PORT) || 8080,
   MODE: process.env.MODE,
   SESSION_SECRET: process.env.SESSION_SECRET,
+  SESSION_MAX_AGE,
   RESEND_KEY: process.env.RESEND_KEY,
   DISABLE_EMAIL: process.env.DISABLE_EMAIL === 'true',
   TEST_USER_EMAIL: process.env.TEST_USER_EMAIL,

@@ -35,7 +35,10 @@ if (!process.argv.includes('-y')) {
 }
 
 const schema = `
-DROP TABLE IF EXISTS user_data;
+  BEGIN;
+
+  DROP TABLE if EXISTS sessions;
+  DROP TABLE IF EXISTS user_data;
   DROP TABLE IF EXISTS users;
 
   
@@ -52,10 +55,25 @@ DROP TABLE IF EXISTS user_data;
     value TEXT NOT NULL CHECK (json_valid(value)),
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
   );
+
+  CREATE TABLE IF NOT EXISTS sessions (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id INTEGER NOT NULL,
+    data TEXT NOT NULL CHECK (json_valid(data)),
+    expires_at INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+  );
+
+  COMMIT;
 `;
 
 console.log('Initializing database tables...');
-db.exec(schema);
+try {
+  db.exec(schema);
+} catch (error) {
+  console.log('could notexecuting DDL:', error);
+  process.exit(1);
+}
 
 if (shouldSeed) {
   console.log('seeding testUser data...');
