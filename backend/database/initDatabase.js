@@ -49,7 +49,7 @@ const schema = `
   );
 `;
 
-console.log('creating database tables if not present...');
+console.log('Initializing database tables...');
 db.exec(schema);
 
 if (process.argv.includes('--seed')) {
