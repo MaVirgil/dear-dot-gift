@@ -44,5 +44,5 @@ const testUserData = {
 export async function seedData() {
   const { data: registerData } = await authService.register(testUser);
 
-  // const { data: saveData } = await userDataService.save(testUserData, registerData.id);
+  const { data: saveData } = await userDataService.save(testUserData, registerData.id);
 }
