@@ -1,5 +1,4 @@
-import userDataRepository from '../repository/userData.repository.js';
-import { userDataDbSchema } from '../schemas/userData.schema.js';
+import userDataService from './userData.service.js';
 import idGenerator from '../lib/idGenerator.js';
 
 /*********************
@@ -9,7 +8,7 @@ import idGenerator from '../lib/idGenerator.js';
 async function add(giftIdea, recipientId, userId) {
   const giftIdeaFull = prepareSubmittedGiftIdea(giftIdea);
 
-  const userData = await userDataRepository.get(userId);
+  const { data: userData } = await userDataService.get(userId);
 
   const found = userData.recipients.find(
     (recipient) => recipient.id === recipientId,
@@ -27,14 +26,13 @@ async function add(giftIdea, recipientId, userId) {
   }
 
   found.giftIdeas.push(giftIdeaFull);
-  const userDataValidated = userDataDbSchema.parse(userData);
-  await userDataRepository.save(userDataValidated, userId);
+  await userDataService.save(userData, userId);
 
   return { data: giftIdeaFull, error: null };
 }
 
 async function edit(updatedFields, id, userId) {
-  const userData = await userDataRepository.get(userId);
+  const { data: userData } = await userDataService.get(userId);
 
   const targetRecipient = userData.recipients.find((recipient) =>
     recipient.giftIdeas.some((giftIdea) => giftIdea.id === id),
@@ -64,14 +62,13 @@ async function edit(updatedFields, id, userId) {
     target[key] = value;
   });
 
-  const userDataValidated = userDataDbSchema.parse(userData);
-  await userDataRepository.save(userDataValidated, userId);
+  await userDataService.save(userData, userId);
 
   return { data: target, error: null };
 }
 
 async function remove(id, userId) {
-  const userData = await userDataRepository.get(userId);
+  const { data: userData } = await userDataService.get(userId);
 
   const targetRecipient = userData.recipients.find((recipient) =>
     recipient.giftIdeas.some((giftIdea) => giftIdea.id === id),
@@ -86,8 +83,7 @@ async function remove(id, userId) {
   );
 
   const deleted = targetRecipient.giftIdeas.splice(giftIdeaIndex, 1);
-  const userDataValidated = userDataDbSchema.parse(userData);
-  await userDataRepository.save(userDataValidated, userId);
+  await userDataService.save(userData, userId);
 
   return { data: deleted, error: null };
 }

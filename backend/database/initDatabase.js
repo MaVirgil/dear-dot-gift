@@ -1,7 +1,13 @@
 import '../config/env.js';
 import db from './sqliteConnection.js';
-import { seedData } from './seed.js';
+import { seedData, verifyTestUser } from './seed.js';
 import readline from 'node:readline/promises';
+
+const shouldSeed = process.argv.includes('--seed');
+
+if (shouldSeed) {
+  verifyTestUser();
+}
 
 // confirm with user before resetting database if no -y flag is present
 if (!process.argv.includes('-y')) {
@@ -51,7 +57,7 @@ DROP TABLE IF EXISTS user_data;
 console.log('Initializing database tables...');
 db.exec(schema);
 
-if (process.argv.includes('--seed')) {
+if (shouldSeed) {
   console.log('seeding testUser data...');
   await seedData();
 }

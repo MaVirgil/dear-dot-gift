@@ -28,8 +28,7 @@ router.post(
   '/api/auth/register',
   validateBody(userRegisterSchema),
   async (req, res) => {
-    const userToInsert = req.body;
-    const { data, error } = await authService.register(userToInsert);
+    const { data, error } = await authService.register(req.body);
 
     if (error === 'email_taken') {
       const { httpCode, body } = errors.EMAIL_TAKEN();

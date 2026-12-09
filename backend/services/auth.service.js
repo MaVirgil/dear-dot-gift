@@ -1,7 +1,6 @@
-import { userToInsertSchema } from "../schemas/user.schema.js";
 import crypto from "../lib/crypto.js";
 import usersService from "./users.service.js";
-import userDataRepository from '../repository/userData.repository.js';
+import userDataService from './userData.service.js';
 
 /*********************
  * EXPOSED FUNCTIONS *
@@ -15,14 +14,16 @@ async function register(user) {
 
   const passwordHash = await crypto.hashPassword(user.password);
 
-  const userVerified = userToInsertSchema.parse({
+  const toInsert = {
     passwordHash,
-    ...user,
-  });
+    email: user.email,
+    firstName: user.firstName,
+    lastName: user.lastName,
+  };
 
-  const { data } = await usersService.add(userVerified);
+  const { data } = await usersService.add(toInsert);
 
-  await userDataRepository.createRow(data.id);
+  await userDataService.initForUser(data.id);
 
   return { data, error: null };
 }
