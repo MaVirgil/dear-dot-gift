@@ -1,4 +1,4 @@
-import './config/env.js'
+import './config/env.js';
 import errors from './lib/errors.js';
 import monitor from './routers/middleware/perfTest.js';
 import express from 'express';
