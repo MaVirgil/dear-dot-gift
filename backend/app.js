@@ -53,10 +53,14 @@ app.get('/{*splat}', (req, res) => {
 app.use(errorHandler());
 
 // clear outdated sessions every hour
-const ONE_HOUR_MS = 60 * 60 * 1000;
-setInterval(async () => {
-  await sessionsService.clearExpired();
-}, ONE_HOUR_MS);
+try {
+  const ONE_HOUR_MS = 60 * 60 * 1000;
+  setInterval(async () => {
+    await sessionsService.clearExpired();
+  }, ONE_HOUR_MS);
+} catch (error) {
+  console.log('scheduled cleanup failed:', error);
+}
 
 const PORT = config.PORT;
 app.listen(PORT, () => {
