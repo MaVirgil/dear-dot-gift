@@ -1,6 +1,8 @@
-import './config/env.js'
+import './config/env.js';
 import errors from './lib/errors.js';
+import monitor from './routers/middleware/perfTest.js';
 import express from 'express';
+import session from './routers/middleware/session.js';
 import path from 'node:path';
 import config from './config/config.js';
 import authRouter from './routers/auth.router.js';
@@ -8,6 +10,7 @@ import userDataRouter from './routers/userData.router.js';
 import recipientsRouter from './routers/recipients.router.js';
 import occasionsRouter from './routers/occasions.router.js';
 import giftIdeasRouter from './routers/giftIdeas.router.js';
+import sessionsService from './services/sessions.service.js';
 import { errorHandler } from './routers/middleware/errorHandler.js';
 
 const app = express();
@@ -15,7 +18,12 @@ app.disable('x-powered-by');
 
 const DIST_PATH = path.resolve(import.meta.dirname, '../frontend/dist');
 
+if (config.MODE !== 'prod') {
+  app.use(monitor);
+}
+
 app.use(
+  session,
   express.json(),
   express.static(DIST_PATH),
   authRouter,
@@ -43,6 +51,17 @@ app.get('/{*splat}', (req, res) => {
 });
 
 app.use(errorHandler());
+
+// clear outdated sessions every hour
+const ONE_HOUR_MS = 60 * 60 * 1000;
+setInterval(async () => {
+  try {
+    const changes = await sessionsService.clearExpired();
+    console.log(`${new Date().toISOString()}: cleared ${changes} expired sessions from database`);
+  } catch (error) {
+    console.log('scheduled cleanup failed:', error);
+  }
+}, ONE_HOUR_MS);
 
 const PORT = config.PORT;
 app.listen(PORT, () => {
