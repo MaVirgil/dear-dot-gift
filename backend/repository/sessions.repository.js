@@ -74,7 +74,7 @@ async function deleteExpired(now) {
     WHERE expires_at < ?
   `).run(now);
 
-  return result.changes > 0;
+  return result.changes;
 }
 
 export default {

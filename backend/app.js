@@ -56,7 +56,8 @@ app.use(errorHandler());
 try {
   const ONE_HOUR_MS = 60 * 60 * 1000;
   setInterval(async () => {
-    await sessionsService.clearExpired();
+    const changes = await sessionsService.clearExpired();
+    console.log(`${new Date().toISOString()}: cleared ${changes} expired sessions from database`);
   }, ONE_HOUR_MS);
 } catch (error) {
   console.log('scheduled cleanup failed:', error);
