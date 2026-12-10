@@ -1,5 +1,6 @@
 import './config/env.js'
 import errors from './lib/errors.js';
+import monitor from './routers/middleware/perfTest.js';
 import express from 'express';
 import session from './routers/middleware/session.js';
 import path from 'node:path';
@@ -9,12 +10,17 @@ import userDataRouter from './routers/userData.router.js';
 import recipientsRouter from './routers/recipients.router.js';
 import occasionsRouter from './routers/occasions.router.js';
 import giftIdeasRouter from './routers/giftIdeas.router.js';
+import sessionsService from './services/sessions.service.js';
 import { errorHandler } from './routers/middleware/errorHandler.js';
 
 const app = express();
 app.disable('x-powered-by');
 
 const DIST_PATH = path.resolve(import.meta.dirname, '../frontend/dist');
+
+if (config.MODE !== 'prod') {
+  app.use(monitor);
+}
 
 app.use(
   session,
