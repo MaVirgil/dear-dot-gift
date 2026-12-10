@@ -3,12 +3,14 @@ import { validateBody } from './middleware/requestValidation.js';
 import { userRegisterSchema, userPublicSchema, userLoginSchema } from '../schemas/user.schema.js';
 import errors from '../lib/errors.js';
 import authService from '../services/auth.service.js';
+import requireAuth from './middleware/requireAuth.js';
+import usersService from '../services/users.service.js';
 const router = Router();
 
 router.post(
   '/api/auth/login',
   validateBody(userLoginSchema),
-  async (req, res) => {
+  async (req, res, next) => {
     const creds = req.body;
 
     const { data, error } = await authService.login(creds.email, creds.password);
@@ -17,9 +19,15 @@ router.post(
       const { httpCode, body } = errors.INVALID_CREDENTIALS();
       return res.status(httpCode).send(body);
     }
-
     const publicUser = userPublicSchema.parse(data);
-    res.send({ data: { user: publicUser }});
+
+    req.session.regenerate((error) => {
+      if (error) {
+        return next(error);
+      }
+      req.session.userId = data.id;
+      res.send({ data: { user: publicUser }});
+    });
   }
 );
 
@@ -40,13 +48,35 @@ router.post(
   },
 );
 
-router.post('/api/auth/logout', (req, res) => {
-  res.send({ data: 'logout hit' });
-});
+router.post(
+  '/api/auth/logout',
+  (req, res, next) => {
+    req.session.destroy((error) => {
+      if (error) {
+        return next(error);
+      }
 
-router.get('/api/auth/me', (req, res) => {
-  // TODO: read session once implemented
-  res.send({ data: 'me hit' });
-});
+      res.clearCookie('connect.sid');
+      res.status(204).send();
+    });
+  }
+);
+
+router.get(
+  '/api/auth/me',
+  requireAuth(),
+  async (req, res) => {
+    const { data, error } = await usersService.getById(req.userId);
+
+    if (error) {
+      const { httpCode, body } = errors.INTERNAL_SERVER_ERROR();
+      return res.status(httpCode).send(body);
+    }
+
+    const publicUser = userPublicSchema.parse(data);
+
+    res.send({ data: { user: publicUser } });
+  }
+);
 
 export default router;
