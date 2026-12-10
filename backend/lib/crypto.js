@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 
-const SALT_ROUNDS = 14
+const SALT_ROUNDS = 12;
 
 async function hashPassword(password) {
   return await bcrypt.hash(password, SALT_ROUNDS);
