@@ -15,9 +15,6 @@ async function getById(sessionId) {
     WHERE id = ?
   `).get(sessionId);
 
-  // TODO: remove debug print statement
-  console.log(result);
-
   if (!result) {
     return result;
   }
