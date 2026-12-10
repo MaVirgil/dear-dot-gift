@@ -59,6 +59,7 @@ export default session({
   cookie: {
     secure: config.MODE === 'prod',
     maxAge: config.SESSION_MAX_AGE,
+    sameSite: 'lax',
   },
   store: new SqliteStore(),
 });
