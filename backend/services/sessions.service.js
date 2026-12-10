@@ -4,13 +4,11 @@ async function getById(id) {
   const found = await sessionsRepository.getById(id);
 
   if (!found) {
-    console.log('session not found');
     return { data: null, error: null };
   }
   const expired = found.expiresAt < Date.now();
 
   if (expired) {
-    console.log('session expired, removing it from store...');
     await sessionsRepository.deleteById(id);
     return { data: null, error: null };
   }
