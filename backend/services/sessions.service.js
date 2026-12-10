@@ -57,9 +57,15 @@ async function deleteById(id) {
   return { data: null, error: null };
 }
 
+async function clearExpired() {
+  const now = Date.now();
+  await sessionsRepository.deleteExpired(now);
+}
+
 export default {
   getById,
   save,
   touch,
   deleteById,
+  clearExpired,
 }
