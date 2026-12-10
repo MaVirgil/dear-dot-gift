@@ -64,6 +64,9 @@ const schema = `
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
   );
 
+  CREATE INDEX session_expires_at
+  ON sessions (expires_at);
+
   COMMIT;
 `;
 
@@ -71,7 +74,7 @@ console.log('Initializing database tables...');
 try {
   db.exec(schema);
 } catch (error) {
-  console.log('could notexecuting DDL:', error);
+  console.log('could not execute DDL:', error);
   process.exit(1);
 }
 
