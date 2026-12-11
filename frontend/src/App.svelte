@@ -3,7 +3,10 @@
   import { auth } from './stores/authStore.js'
   import { Router, Route } from 'svelte-routing';
   import ProtectedRoute from './components/ProtectedRoute.svelte';
+  import GuestRoute from './components/GuestRoute.svelte';
   import FrontPage from './pages/frontPage/FrontPage.svelte';
+  import LoginPage from './pages/loginPage/LoginPage.svelte';
+  import RegisterPage from './pages/registerPage/RegisterPage.svelte';
 
   onMount(() => {
     auth.init();
@@ -13,17 +16,16 @@
 </script>
 
 <Router {url}>
-
-  <Route path='/'>
+  <ProtectedRoute path='/' redirectTo='/login'>
     <FrontPage />
-  </Route>
-
-  <Route path='/test'>
-    <h1>test</h1>
-  </Route>
-
-  <ProtectedRoute path='/protected' redirectTo='/'>
-    <h1>Protected route</h1>
   </ProtectedRoute>
+
+  <GuestRoute path='/login' redirectTo='/'>
+    <LoginPage />
+  </GuestRoute>
+
+  <GuestRoute path='/register' redirectTo='/'>
+    <RegisterPage />
+  </GuestRoute>
 
 </Router>
