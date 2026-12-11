@@ -1,7 +1,13 @@
 <script>
+  import { onMount } from 'svelte';
+  import { auth } from './stores/authStore.js'
   import { Router, Route } from 'svelte-routing';
   import ProtectedRoute from './components/ProtectedRoute.svelte';
   import FrontPage from './pages/frontPage/FrontPage.svelte';
+
+  onMount(() => {
+    auth.init();
+  });
 
   const url = '';
 </script>
