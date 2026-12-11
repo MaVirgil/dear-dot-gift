@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import authFetch from '../util/authFetch.js';
+import authFetch from '../lib/authFetch.js';
 
 function authStore() {
   const { subscribe, set, update } = writable({ loading: true, user: null });
