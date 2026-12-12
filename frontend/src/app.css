@@ -13,6 +13,13 @@
 
   --mobile-width-threshold: 768px;
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* GAPS */
+  --gap-tiny: 0.2em;
+  --gap-small: 0.4em;
+  --gap-normal: 1em;
+  --gap-large: 2em;
+  --gap-xlarge: 4em;
 }
 
 body {
