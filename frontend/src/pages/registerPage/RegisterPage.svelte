@@ -26,6 +26,17 @@
 </script>
 
 <PageContainer>
-  <h1>Register</h1>
-  <RegisterForm onSubmit={handleRegister} disabled={registerLoading}/>
+  <div class='form-container'>
+    <RegisterForm onSubmit={handleRegister} disabled={registerLoading} title='Sign up'/>
+  </div>
 </PageContainer>
+
+<style>
+  .form-container {
+    margin-top: var(--gap-xlarge);
+    padding-top: 0;
+    width: 100%;
+    max-width: 400px;
+    min-width: 230px;
+  }
+</style>
