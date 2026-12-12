@@ -1,13 +1,28 @@
 :root {
+
+  /* COLORS */
   --text: #35312b;
   --text-de-emph: #524b42;
-  --bg: #f5f2f0;
+  --bg: #d4cec5;
   --border: #ddc5b4;
-  --surface: #d6c9c0;
-  --surface-border: #d38254;
-  --primary: #4cc7a2; /* TODO: determine primary color */
+  --surface: #e7e0dc;
+  --surface-hover: #ddd5d1;
+  --surface-content: #f0ece9;
+  --surface-border: #aaaaaa;
+  --primary: #4fdab0; /* TODO: determine primary color */
+  --primary-border: #4d9e86;
+  --primary-hover: #46be9a;
+  --danger: #fc665b;
+  --danger-border: #ac554f;
+  --danger-hover: #d85b52;
 
   --mobile-width-threshold: 768px;
+
+  --rounding: 5px;
+
+  /* TYPOGRAPHY */
+  --font-size: 18px;
+  --font-size-aside: 15px;
 
   /* GAPS */
   --gap-tiny: 0.2em;
