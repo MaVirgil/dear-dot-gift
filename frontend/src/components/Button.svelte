@@ -4,7 +4,7 @@
 </script>
 
 <button {...rest} class={variant} onclick={onPress}>
-  {@render children()}
+  <p class="btn-label">{@render children()}</p>
 </button>
 
 <style>
@@ -15,6 +15,12 @@
     background-color: var(--surface-content);
     padding-inline: var(--gap-normal);
     border-radius: var(--rounding);
+  }
+
+  .btn-label {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--font-size);
   }
 
   button:hover:not(:disabled) {
