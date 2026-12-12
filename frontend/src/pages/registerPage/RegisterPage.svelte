@@ -2,6 +2,7 @@
   import authFetch from "../../lib/authFetch.js";
   import { navigate } from "svelte-routing";
   import RegisterForm from "./components/RegisterForm.svelte";
+  import PageContainer from "../../components/PageContainer.svelte";
 
   let registerLoading = $state(false);
 
@@ -24,5 +25,7 @@
   }
 </script>
 
-<h1>Register</h1>
-<RegisterForm onSubmit={handleRegister} disabled={registerLoading}/>
+<PageContainer>
+  <h1>Register</h1>
+  <RegisterForm onSubmit={handleRegister} disabled={registerLoading}/>
+</PageContainer>

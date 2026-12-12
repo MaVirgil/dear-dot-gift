@@ -2,6 +2,7 @@
   import LoginForm from "./components/LoginForm.svelte";
   import { auth } from "../../stores/authStore.js";
   import { navigate } from "svelte-routing";
+  import PageContainer from "../../components/PageContainer.svelte";
 
   let loginLoading = $state(false);
 
@@ -17,5 +18,7 @@
   }
 </script>
 
-<h1>Login!</h1>
-<LoginForm onSubmit={handleLogin} disabled={loginLoading}/>
+<PageContainer>
+  <h1>Login!</h1>
+  <LoginForm onSubmit={handleLogin} disabled={loginLoading}/>
+</PageContainer>
