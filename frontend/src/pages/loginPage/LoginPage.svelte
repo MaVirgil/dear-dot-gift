@@ -3,6 +3,7 @@
   import { auth } from "../../stores/authStore.js";
   import { navigate } from "svelte-routing";
   import PageContainer from "../../components/PageContainer.svelte";
+  import GuestHeader from "../../components/GuestHeader.svelte";
 
   let loginLoading = $state(false);
 
@@ -19,7 +20,12 @@
   }
 </script>
 
+<svelte:head>
+  <title>Dear... | Login</title>
+</svelte:head>
+
 <PageContainer>
+  <GuestHeader />
   <div class='form-container'>
     <LoginForm onSubmit={handleLogin} disabled={loginLoading} title='Sign in'/>
   </div>

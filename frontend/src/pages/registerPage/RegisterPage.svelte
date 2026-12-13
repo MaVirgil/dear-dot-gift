@@ -3,6 +3,7 @@
   import { navigate } from "svelte-routing";
   import RegisterForm from "./components/RegisterForm.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
+  import GuestHeader from "../../components/GuestHeader.svelte";
 
   let registerLoading = $state(false);
 
@@ -24,6 +25,12 @@
     navigate('/login', { replace: true });
   }
 </script>
+
+<svelte:head>
+  <title>Dear... | Register</title>
+</svelte:head>
+
+<GuestHeader />
 
 <PageContainer>
   <div class='form-container'>
