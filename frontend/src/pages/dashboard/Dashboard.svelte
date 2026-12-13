@@ -17,8 +17,12 @@
   <h1>Front page</h1>
   {#if loading}
     <p>recipients loading...</p>
+  {:else if !recipients.length}
+    <p>No recipients yet!</p>
   {:else}
-    <p>{recipients[0].name}</p>
+    {#each recipients as recipient}
+      <p>{recipient.name}</p>
+    {/each}
   {/if}
   <h2>Hello {$auth.user.firstName}!</h2>
 </PageContainer>

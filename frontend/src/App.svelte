@@ -2,6 +2,7 @@
   import { Toaster } from 'svelte-sonner';
   import { onMount } from 'svelte';
   import { auth } from './stores/authStore.js'
+  import connection from './lib/connection.js';
   import { Router, Route } from 'svelte-routing';
   import ProtectedRoute from './components/ProtectedRoute.svelte';
   import GuestRoute from './components/GuestRoute.svelte';
@@ -12,6 +13,22 @@
 
   onMount(() => {
     auth.init();
+  });
+
+  $effect(() => {
+    console.log('running effect...');
+    if ($auth.user) {
+      console.log('user detected, connecting to socket...');
+      connection.connect();
+    } else {
+      console.log('disconnecting...');
+      connection.disconnect();
+    }
+
+    return () => {
+      console.log('disconnecting...');
+      connection.disconnect();
+    }
   });
 
   const url = '';
