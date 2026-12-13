@@ -16,9 +16,7 @@ function connect() {
 }
 
 function disconnect() {
-  if (socket.connected) {
-    socket.disconnect();
-  }
+  socket.disconnect();
 }
 
 export default {
