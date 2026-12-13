@@ -2,6 +2,7 @@ import './config/env.js';
 import errors from './lib/errors.js';
 import monitor from './routers/middleware/perfTest.js';
 import express from 'express';
+import { createServer } from 'node:http';
 import session from './routers/middleware/session.js';
 import path from 'node:path';
 import config from './config/config.js';
@@ -11,6 +12,7 @@ import recipientsRouter from './routers/recipients.router.js';
 import occasionsRouter from './routers/occasions.router.js';
 import giftIdeasRouter from './routers/giftIdeas.router.js';
 import sessionsService from './services/sessions.service.js';
+import { initSocket } from './lib/sockets.js';
 import { errorHandler } from './routers/middleware/errorHandler.js';
 
 const app = express();
@@ -63,7 +65,10 @@ setInterval(async () => {
   }
 }, ONE_HOUR_MS);
 
+const server = createServer(app);
+const io = initSocket(server, session);
+
 const PORT = config.PORT;
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log('App listening on port', PORT);
 });
