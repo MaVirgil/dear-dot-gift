@@ -17,6 +17,8 @@
   <h1>Front page</h1>
   {#if loading}
     <p>recipients loading...</p>
+  {:else if error}
+    <p>{error.description}</p>
   {:else if !recipients.length}
     <p>No recipients yet!</p>
   {:else}
