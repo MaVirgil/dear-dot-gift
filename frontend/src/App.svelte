@@ -15,18 +15,16 @@
     auth.init();
   });
 
+  const userId = $derived($auth.user?.id);
+
   $effect(() => {
-    console.log('running effect...');
-    if ($auth.user) {
+    if (userId) {
       console.log('user detected, connecting to socket...');
       connection.connect();
-    } else {
-      console.log('disconnecting...');
-      connection.disconnect();
     }
 
     return () => {
-      console.log('disconnecting...');
+      console.log('cleaning up and disconnecting...');
       connection.disconnect();
     }
   });
