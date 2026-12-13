@@ -4,28 +4,53 @@ export async function fetchHelper(
   body,
   contentType = 'application/json',
 ) {
-  try {
-    const fetchOptions = {
-      credentials: 'include',
-      method: method,
-      headers: {},
-    };
 
-    if (body) {
-      fetchOptions.body = JSON.stringify(body);
-      fetchOptions.headers['content-type'] = contentType;
+  const TIMEOUT_ABORT_THRESHOLD_MS = 10000;
+
+  const options = {
+    method,
+    credentials: 'include',
+    headers: {},
+    signal: AbortSignal.timeout(TIMEOUT_ABORT_THRESHOLD_MS),
+  };
+
+  if (body !== undefined) {
+    options.body = JSON.stringify(body);
+    options.headers['content-type'] = contentType;
+  }
+
+  let response;
+  try {
+    response = await fetch(endpoint, options);
+  } catch (error) {
+    return {
+      data: null,
+      error: {
+        error: 'network_error',
+        description: error.message,
+      },
+    };
+  }
+
+  const responseIsJson = response
+    .headers
+    .get('content-type')
+    ?.includes('application/json');
+  
+  const responseBody = responseIsJson ? await response.json() : null;
+
+  if (!response.ok) {
+
+    // if response body has 'error' field we know it has the correct shape from the server
+    const error = responseBody?.error
+    ? responseBody
+    : {
+      error: 'http_error',
+      description: `${response.status} ${response.statusText}`,
     }
 
-    const response = await fetch(endpoint, fetchOptions);
-
-    const result = response.headers
-      .get('content-type')
-      ?.includes('application/json')
-      ? await response.json()
-      : null;
-
-    return { result, error: null };
-  } catch (error) {
-    return { result: null, error };
+    return { data: null, error }
   }
+
+  return { data: responseBody?.data ?? null, error: null };
 }

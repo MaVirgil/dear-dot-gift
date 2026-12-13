@@ -17,7 +17,7 @@
     const firstName = formData.get('firstName');
     const lastName = formData.get('lastName');
 
-    const { result, error } = await authFetch.register(
+    const { data, error } = await authFetch.register(
       email,
       password,
       firstName,
@@ -25,13 +25,12 @@
     );
 
     if (error) {
-      toast.error('Something went wrong, please try again later', { id: toastId });
-      registerLoading = false;
-      return;
-    }
-
-    if (result.error) {
-      toast.error('Failed to register account', { id: toastId });
+      if (error.error === 'validation_failed') {
+        toast.error('Invalid input', { id: toastId });  
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId });
+        console.log('an unexpected error occured during signup:', error);
+      }
       registerLoading = false;
       return;
     }

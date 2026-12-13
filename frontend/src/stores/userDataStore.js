@@ -8,20 +8,14 @@ function userDataStore() {
   return {
     subscribe,
     load: async () => {
-      const { result, error } = await userDataFetch.getUserData();
+      const { data, error } = await userDataFetch.getUserData();
 
       if (error) {
-        set({ loading: false, error: error, recipients: null });
+        update((State) => ({ ...State, loading: false, error: error }));
         return null;
       }
 
-      if (result.error) {
-        set({ loading: false, error: result.error, recipients: null });
-        return null;
-      }
-
-      const recipients = result.data.recipients;
-      console.log(recipients);
+      const recipients = data.recipients;
       set({ loading: false, error: null, recipients: recipients });
     },
   }

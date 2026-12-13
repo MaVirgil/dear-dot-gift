@@ -14,16 +14,17 @@
 
     const email = formData.get('email');
     const password = formData.get('password');
-    const { result, error } = await auth.login(email, password);
+    const { data, error } = await auth.login(email, password);
 
     if (error) {
-      toast.error('Something went wrong, please try again later', { id: toastId });
-      loginLoading = false;
-      return;
-    }
-
-    if (result.error) {
-      toast.error('Couldn\'t log in', { id: toastId });
+      console.log(error);
+      if (error.error === 'invalid_credentials') {
+        toast.error('Invalid credentials', { id: toastId });
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId });
+        console.log('unexpected error on login:', error);
+      }
+      
       loginLoading = false;
       return;
     }
