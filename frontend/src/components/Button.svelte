@@ -11,7 +11,7 @@
   button {
     border: 1px solid;
     border-color: var(--surface-border);
-    height: 30px;
+    height: 43px;
     background-color: var(--surface-content);
     padding-inline: var(--gap-normal);
     border-radius: var(--rounding);

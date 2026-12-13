@@ -28,7 +28,7 @@
   }
   input {
     border: 1px solid var(--surface-border);
-    height: 30px;
+    height: 37px;
     background-color: var(--surface-content);
     padding-inline: var(--gap-normal);
     border-radius: var(--rounding);
