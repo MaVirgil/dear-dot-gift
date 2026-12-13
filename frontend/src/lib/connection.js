@@ -1,13 +1,23 @@
 import { io } from 'socket.io-client';
 import { userData } from '../stores/userDataStore.js';
+import { auth } from '../stores/authStore.js';
 
 let socket = io({
-  withCredentials: true,
   autoConnect: false,
 });
 
+socket.on('connect_error', () => {
+  if (!socket.active) {
+    // refetch auth if connection is refused to make sure that session is still good
+    auth.init();
+  }
+});
+
+socket.on('connect', () => {
+  userData.load();
+});
+
 socket.on('userData:changed', () => {
-  console.log('got update from server!');
   userData.load();
 });
 
