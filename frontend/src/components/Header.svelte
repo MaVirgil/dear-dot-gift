@@ -1,11 +1,15 @@
 <script>
   import Button from "./Button.svelte";
   import Logo from "./Logo.svelte";
+  import { toast } from 'svelte-sonner';
   import { auth } from "../stores/authStore.js";
   import { Link, navigate } from "svelte-routing";
 
   async function handleLogout() {
+    const toastId = toast.loading('Loggin out...');
     await auth.logout();
+
+    toast.success('Logged out!', { id: toastId });
     navigate('/');
   }
 </script>

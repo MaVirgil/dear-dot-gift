@@ -1,4 +1,5 @@
 <script>
+  import { Toaster } from 'svelte-sonner';
   import { onMount } from 'svelte';
   import { auth } from './stores/authStore.js'
   import { Router, Route } from 'svelte-routing';
@@ -15,6 +16,7 @@
   const url = '';
 </script>
 
+<Toaster position='top-center' closeButton/>
 <Router {url}>
   <ProtectedRoute path='/' redirectTo='/login'>
     <FrontPage />

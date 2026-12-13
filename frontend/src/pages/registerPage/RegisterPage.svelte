@@ -1,6 +1,7 @@
 <script>
   import authFetch from "../../lib/authFetch.js";
   import { navigate } from "svelte-routing";
+  import { toast } from 'svelte-sonner';
   import RegisterForm from "./components/RegisterForm.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
@@ -9,18 +10,33 @@
 
   async function handleRegister(formData) {
     registerLoading = true;
+    const toastId = toast.loading('Registering...');
+
     const email = formData.get('email');
     const password = formData.get('password');
     const firstName = formData.get('firstName');
     const lastName = formData.get('lastName');
 
-    const { result } = await authFetch.register(
+    const { result, error } = await authFetch.register(
       email,
       password,
       firstName,
       lastName,
     );
-    console.log('registered:', result.data?.created);
+
+    if (error) {
+      toast.error('Something went wrong, please try again later', { id: toastId });
+      registerLoading = false;
+      return;
+    }
+
+    if (result.error) {
+      toast.error('Failed to register account', { id: toastId });
+      registerLoading = false;
+      return;
+    }
+
+    toast.success('Account registered!', { id: toastId });
     registerLoading = false;
     navigate('/login', { replace: true });
   }
