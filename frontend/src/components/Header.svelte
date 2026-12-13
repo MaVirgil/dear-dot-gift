@@ -7,7 +7,13 @@
 
   async function handleLogout() {
     const toastId = toast.loading('Loggin out...');
-    await auth.logout();
+    const { error } = await auth.logout();
+
+    if (error) {
+      // this really shouldn't happen...
+      toast.error('We couldn\'t log you out, please try again later', { id: toastId });
+      return;
+    }
 
     toast.success('Logged out!', { id: toastId });
     navigate('/');
