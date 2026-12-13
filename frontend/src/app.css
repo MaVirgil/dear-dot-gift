@@ -1,71 +1,65 @@
+@font-face {
+  font-family: "Unkempt";
+  src: url('./assets/Unkempt-Bold.woff2') format('woff2');
+  font-weight: bold;
+}
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  /* COLORS */
+  --text: #2c2924;
+  --text-de-emph: #524b42;
+  --link: #4cb4af;
+  --bg: #d4cec5;
+  --border: #ddc5b4;
+  --surface: #e7e0dc;
+  --surface-hover: #ddd5d1;
+  --surface-content: #f0ece9;
+  --surface-border: #aaaaaa;
+  --primary: #4fdab0; /* TODO: determine primary color */
+  --primary-border: #4d9e86;
+  --primary-hover: #46be9a;
+  --danger: #fc665b;
+  --danger-border: #ac554f;
+  --danger-hover: #d85b52;
+
+  --mobile-width-threshold: 768px;
+
+  --rounding: 5px;
+
+  /* TYPOGRAPHY */
+  --logo-font: "Unkempt", serif;
+  --font-size: 18px;
+  --font-size-aside: 15px;
+
+  /* GAPS */
+  --gap-tiny: 0.2em;
+  --gap-small: 0.4em;
+  --gap-normal: 1em;
+  --gap-large: 2em;
+  --gap-xlarge: 4em;
+}
+
+html {
+  font-family: sans-serif;
   color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-size: 18px;
+  background-color: var(--bg);
 }
 
 body {
   margin: 0;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+a {
+  text-decoration: none;
+  color: var(--link);
 }
 
 #app {
-  width: 1126px;
   max-width: 100%;
-  margin: 0 auto;
   text-align: center;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
