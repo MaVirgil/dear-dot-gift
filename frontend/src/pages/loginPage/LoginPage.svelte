@@ -2,6 +2,7 @@
   import LoginForm from "./components/LoginForm.svelte";
   import { auth } from "../../stores/authStore.js";
   import { navigate } from "svelte-routing";
+  import { toast } from 'svelte-sonner';
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
 
@@ -9,12 +10,26 @@
 
   async function handleLogin(formData) {
     loginLoading = true;
+    const toastId = toast.loading('Loggin in...');
 
     const email = formData.get('email');
     const password = formData.get('password');
     const { result, error } = await auth.login(email, password);
-    loginLoading = false;
+
+    if (error) {
+      toast.error('Something went wrong, please try again later', { id: toastId });
+      loginLoading = false;
+      return;
+    }
+
+    if (result.error) {
+      toast.error('Couldn\'t log in', { id: toastId });
+      loginLoading = false;
+      return;
+    }
     
+    toast.success('Logged in!', { id: toastId });
+    loginLoading = false;
     navigate('/', { replace: true });
   }
 </script>
