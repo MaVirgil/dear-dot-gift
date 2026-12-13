@@ -59,7 +59,7 @@ router.post(
         return next(error);
       }
       
-      socket.disconnectSession(sessionId);
+      sockets.disconnectSession(sessionId);
       res.clearCookie('connect.sid');
       res.status(204).send();
     });
