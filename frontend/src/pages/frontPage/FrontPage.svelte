@@ -1,12 +1,12 @@
 <script>
-  import Header from "../../components/Header.svelte";
+  import GuestHeader from "../../components/GuestHeader.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
-  console.log('loaded front page...');
+  import { Link } from 'svelte-routing'
   import { auth } from "../../stores/authStore.js";
 </script>
 
 <PageContainer>
-  <Header />
-  <h1>Front page</h1>
-  <h2>Hello {$auth.user.firstName}!</h2>
+  <GuestHeader />
+  <h2>This is a temporary front page!</h2>
+  <Link to='/login'>Sign in here</Link>
 </PageContainer>

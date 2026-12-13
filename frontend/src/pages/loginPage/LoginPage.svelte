@@ -30,7 +30,7 @@
     
     toast.success('Logged in!', { id: toastId });
     loginLoading = false;
-    navigate('/', { replace: true });
+    navigate('/dashboard', { replace: true });
   }
 </script>
 

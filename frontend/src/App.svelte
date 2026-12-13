@@ -8,6 +8,7 @@
   import FrontPage from './pages/frontPage/FrontPage.svelte';
   import LoginPage from './pages/loginPage/LoginPage.svelte';
   import RegisterPage from './pages/registerPage/RegisterPage.svelte';
+  import Dashboard from './pages/dashboard/Dashboard.svelte';
 
   onMount(() => {
     auth.init();
@@ -18,15 +19,19 @@
 
 <Toaster position='top-center' closeButton/>
 <Router {url}>
-  <ProtectedRoute path='/' redirectTo='/login'>
+  <GuestRoute path='/' redirectTo='/dashboard'>
     <FrontPage />
+  </GuestRoute>
+
+  <ProtectedRoute path='/dashboard' redirectTo='/login'>
+    <Dashboard />
   </ProtectedRoute>
 
-  <GuestRoute path='/login' redirectTo='/'>
+  <GuestRoute path='/login' redirectTo='/dashboard'>
     <LoginPage />
   </GuestRoute>
 
-  <GuestRoute path='/register' redirectTo='/'>
+  <GuestRoute path='/register' redirectTo='/dashboard'>
     <RegisterPage />
   </GuestRoute>
 
