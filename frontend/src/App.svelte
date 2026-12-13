@@ -2,6 +2,7 @@
   import { Toaster } from 'svelte-sonner';
   import { onMount } from 'svelte';
   import { auth } from './stores/authStore.js'
+  import { userData } from './stores/userDataStore.js';
   import connection from './lib/connection.js';
   import { Router, Route } from 'svelte-routing';
   import ProtectedRoute from './components/ProtectedRoute.svelte';
@@ -26,6 +27,7 @@
     return () => {
       console.log('cleaning up and disconnecting...');
       connection.disconnect();
+      userData.reset();
     }
   });
 
