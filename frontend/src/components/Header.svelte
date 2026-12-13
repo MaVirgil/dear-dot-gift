@@ -1,13 +1,21 @@
 <script>
+  import Button from "./Button.svelte";
+  import Logo from "./Logo.svelte";
+  import { auth } from "../stores/authStore.js";
+  import { Link, navigate } from "svelte-routing";
 
+  async function handleLogout() {
+    await auth.logout();
+    navigate('/');
+  }
 </script>
 
 <div class='header'>
   <div class='content'>
-    <p>ICON</p>
+    <Link><Logo size='small'/></Link>
     <nav class='nav-links'>
-      <p>Profile</p>
-      <p>Settings</p>
+      <Button>Settings</Button>
+      <Button onPress={handleLogout}>Log out</Button>
     </nav>
   </div>
 </div>
@@ -22,7 +30,8 @@
   }
 
   .content {
-    padding-inline: var(--gap-small);
+    padding-block: var(--gap-small);
+    padding-inline: var(--gap-normal);
     display: flex;
     justify-content: space-between;
   }

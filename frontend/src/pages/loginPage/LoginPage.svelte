@@ -8,7 +8,6 @@
   let loginLoading = $state(false);
 
   async function handleLogin(formData) {
-    console.log(formData.get('testValue'));
     loginLoading = true;
 
     const email = formData.get('email');
@@ -33,7 +32,6 @@
 
 <style>
   .form-container {
-    margin-top: var(--gap-xlarge);
     padding-top: 0;
     width: 100%;
     max-width: 400px;

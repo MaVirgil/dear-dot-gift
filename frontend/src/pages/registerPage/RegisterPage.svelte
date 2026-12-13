@@ -40,7 +40,6 @@
 
 <style>
   .form-container {
-    margin-top: var(--gap-xlarge);
     padding-top: 0;
     width: 100%;
     max-width: 400px;

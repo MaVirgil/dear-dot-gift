@@ -1,8 +1,16 @@
+@font-face {
+  font-family: "Unkempt";
+  src: url('./assets/Unkempt-Bold.woff2') format('woff2');
+  font-weight: bold;
+}
+
 :root {
+
 
   /* COLORS */
   --text: #2c2924;
   --text-de-emph: #524b42;
+  --link: #4cb4af;
   --bg: #d4cec5;
   --border: #ddc5b4;
   --surface: #e7e0dc;
@@ -21,6 +29,7 @@
   --rounding: 5px;
 
   /* TYPOGRAPHY */
+  --logo-font: "Unkempt", serif;
   --font-size: 18px;
   --font-size-aside: 15px;
 
@@ -41,6 +50,11 @@ html {
 
 body {
   margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: var(--link);
 }
 
 #app {
