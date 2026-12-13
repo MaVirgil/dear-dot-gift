@@ -11,13 +11,16 @@ function userDataStore() {
       const { data, error } = await userDataFetch.getUserData();
 
       if (error) {
-        update((State) => ({ ...State, loading: false, error: error }));
-        return null;
+        update((state) => ({ ...state, loading: false, error: error }));
+        return;
       }
 
       const recipients = data.recipients;
       set({ loading: false, error: null, recipients: recipients });
     },
+    reset: () => {
+      set({ loading: true, error: null, recipients: null });
+    }
   }
 }
 
