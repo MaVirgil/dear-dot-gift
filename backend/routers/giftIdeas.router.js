@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import sockets from '../lib/sockets.js';
 import requireAuth from './middleware/requireAuth.js';
 import { validateBody, validateParams } from './middleware/requestValidation.js';
 import { idParamSchema } from '../schemas/requestParams.schema.js';
@@ -35,6 +36,7 @@ router.post(
       return res.status(httpCode).send(body);
     }
 
+    sockets.notifyUser(req.userId);
     res.status(201).send({ data });
   }
 );
@@ -65,6 +67,7 @@ router.patch(
       return res.status(httpCode).send(body);
     }
 
+    sockets.notifyUser(req.userId);
     res.send({ data });
   },
 );
@@ -86,6 +89,7 @@ router.delete(
       return res.status(httpCode).send(body);
     }
 
+    sockets.notifyUser(req.userId);
     res.status(204).send();
   },
 );

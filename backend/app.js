@@ -66,7 +66,7 @@ setInterval(async () => {
 }, ONE_HOUR_MS);
 
 const server = createServer(app);
-const io = initSocket(server, session);
+initSocket(server, session);
 
 const PORT = config.PORT;
 server.listen(PORT, () => {
