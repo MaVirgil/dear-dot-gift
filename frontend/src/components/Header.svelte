@@ -6,7 +6,7 @@
   import { Link, navigate } from "svelte-routing";
 
   async function handleLogout() {
-    const toastId = toast.loading('Loggin out...');
+    const toastId = toast.loading('Loggin out...', { duration: Number.MAX_SAFE_INTEGER});
     const { error } = await auth.logout();
 
     if (error) {
@@ -35,7 +35,7 @@
     max-width: 800px;
     width: 100%;
     background-color: var(--surface);
-    margin-top: var(--gap-small);
+    margin-top: var(--gap-normal);
     border-radius: 4px;
   }
 

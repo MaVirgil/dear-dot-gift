@@ -10,7 +10,7 @@
 
   async function handleLogin(formData) {
     loginLoading = true;
-    const toastId = toast.loading('Loggin in...');
+    const toastId = toast.loading('Loggin in...', { duration: Number.MAX_SAFE_INTEGER});
 
     const email = formData.get('email');
     const password = formData.get('password');

@@ -10,7 +10,7 @@
 
   async function handleRegister(formData) {
     registerLoading = true;
-    const toastId = toast.loading('Registering...');
+    const toastId = toast.loading('Registering...', { duration: Number.MAX_SAFE_INTEGER});
 
     const email = formData.get('email');
     const password = formData.get('password');

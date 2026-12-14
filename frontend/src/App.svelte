@@ -34,7 +34,7 @@
   const url = '';
 </script>
 
-<Toaster position='top-center' closeButton/>
+<Toaster position='bottom-center' closeButton duration='1200'/>
 <Router {url}>
   <GuestRoute path='/' redirectTo='/dashboard'>
     <FrontPage />
