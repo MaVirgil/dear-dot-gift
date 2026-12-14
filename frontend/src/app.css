@@ -10,16 +10,15 @@
   /* COLORS */
   --text: #38342c;
   --text-de-emph: #5a5248;
-  --link: #4cb4af;
   --bg: #d4cec5;
   --border: #ddc5b4;
   --surface: #e7e0dc;
   --surface-hover: #ddd5d1;
   --surface-content: #f0ece9;
   --surface-border: #aaaaaa;
-  --primary: #4fdab0; /* TODO: determine primary color */
-  --primary-border: #4d9e86;
-  --primary-hover: #46be9a;
+  --primary: #37b992;
+  --primary-border: #299273;
+  --primary-hover: #2a9675;
   --danger: #fc665b;
   --danger-border: #ac554f;
   --danger-hover: #d85b52;
@@ -54,7 +53,11 @@ body {
 
 a {
   text-decoration: none;
-  color: var(--link);
+  color: var(--primary);
+}
+
+a:hover {
+  color: var(--primary-hover);
 }
 
 h1 {
