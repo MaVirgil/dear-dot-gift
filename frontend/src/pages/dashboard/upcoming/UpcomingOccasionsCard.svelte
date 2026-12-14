@@ -122,6 +122,10 @@
     margin: 0;
   }
 
+  .name {
+    text-align: left;
+  }
+
   .month, .occasion, .days-remaining {
     color: var(--text-de-emph);
     font-size: var(--font-size-aside);
