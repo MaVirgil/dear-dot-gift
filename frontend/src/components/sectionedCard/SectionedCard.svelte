@@ -3,7 +3,7 @@
 </script>
 
 <div class='sections'>
-  {@render children()}
+  {@render children?.()}
 </div>
 
 <style>

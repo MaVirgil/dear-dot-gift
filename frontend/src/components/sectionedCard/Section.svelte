@@ -5,11 +5,11 @@
 
 {#if href}
   <a href={href} use:link class="section link-wrapper">
-    {@render children()}
+    {@render children?.()}
   </a>
 {:else}
   <div class="section">
-    {@render children()}
+    {@render children?.()}
   </div>
 {/if}
 
