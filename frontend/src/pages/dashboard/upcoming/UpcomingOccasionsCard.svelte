@@ -123,6 +123,7 @@
   }
 
   .name {
+    font-weight: bold;
     text-align: left;
   }
 
