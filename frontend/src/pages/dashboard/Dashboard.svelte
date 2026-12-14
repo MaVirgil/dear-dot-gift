@@ -1,10 +1,9 @@
 <script>
   import Header from "../../components/Header.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
-  import { auth } from "../../stores/authStore.js";
-  import { userData } from "../../stores/userDataStore.js";
   import PeopleCard from "./people/PeopleCard.svelte";
   import UpcomingOccasionsCard from "./upcoming/UpcomingOccasionsCard.svelte";
+  import { userData } from "../../stores/userDataStore.js";
 
   const { recipients, error, loading } = $derived($userData); 
 </script>
