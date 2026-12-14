@@ -45,9 +45,9 @@
   <title>Dear... | Register</title>
 </svelte:head>
 
-<GuestHeader />
 
 <PageContainer>
+  <GuestHeader />
   <div class='form-container'>
     <RegisterForm onSubmit={handleRegister} disabled={registerLoading} title='Sign up'/>
   </div>
