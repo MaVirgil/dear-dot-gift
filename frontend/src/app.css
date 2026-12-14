@@ -9,7 +9,7 @@
 
   /* COLORS */
   --text: #38342c;
-  --text-de-emph: #524b42;
+  --text-de-emph: #5a5248;
   --link: #4cb4af;
   --bg: #d4cec5;
   --border: #ddc5b4;
@@ -67,6 +67,7 @@ h2 {
 }
 
 h3 {
+  font-weight: normal;
   color: var(--text-de-emph);
 }
 
