@@ -17,7 +17,6 @@
     const { data, error } = await auth.login(email, password);
 
     if (error) {
-      console.log(error);
       if (error.error === 'invalid_credentials') {
         toast.error('Invalid credentials', { id: toastId });
       } else {
