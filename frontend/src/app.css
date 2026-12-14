@@ -8,7 +8,7 @@
 
 
   /* COLORS */
-  --text: #2c2924;
+  --text: #38342c;
   --text-de-emph: #524b42;
   --link: #4cb4af;
   --bg: #d4cec5;
@@ -44,7 +44,7 @@
 html {
   font-family: sans-serif;
   color: var(--text);
-  font-size: 18px;
+  font-size: var(--font-size);
   background-color: var(--bg);
 }
 
@@ -55,6 +55,19 @@ body {
 a {
   text-decoration: none;
   color: var(--link);
+}
+
+h1 {
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: normal;
+}
+
+h3 {
+  color: var(--text-de-emph);
 }
 
 #app {
