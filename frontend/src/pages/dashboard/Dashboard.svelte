@@ -54,7 +54,7 @@
     padding-inline: var(--gap-tiny);
     display: flex;
     justify-content: space-between;
-    align-items: ce;
+    align-items: end;
   }
 
 </style>
