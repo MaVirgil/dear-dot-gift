@@ -44,4 +44,23 @@
   button.danger:hover:not(:disabled) {
     background-color: var(--danger-hover);
   }
+
+  button.minimal {
+    border: unset;
+    background-color: unset;
+    margin: 0;
+    padding: 0;
+    height: unset;
+    cursor: pointer;
+    .btn-label {
+      color: var(--primary);
+    }
+  }
+
+  button.minimal:hover:not(:disabled) {
+    background-color: unset;
+    .btn-label {
+      color: var(--primary-hover);
+    }
+  }
 </style>
