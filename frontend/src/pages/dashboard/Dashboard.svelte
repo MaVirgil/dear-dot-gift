@@ -28,8 +28,8 @@
     <div class='card-container'>
       <div class="header-container">
         <h3 class='section-header'>people</h3>
-        <Button variant='primary'>
-          Add
+        <Button variant='minimal'>
+          + add person
         </Button>
       </div>
       <PeopleCard recipients={recipients}/>
