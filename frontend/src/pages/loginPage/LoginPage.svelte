@@ -10,7 +10,7 @@
 
   async function handleLogin(formData) {
     loginLoading = true;
-    const toastId = toast.loading('Loggin in...', { duration: Number.MAX_SAFE_INTEGER});
+    const toastId = toast.loading('Loggin in...', { duration: Number.POSITIVE_INFINITY});
 
     const email = formData.get('email');
     const password = formData.get('password');
@@ -18,9 +18,9 @@
 
     if (error) {
       if (error.error === 'invalid_credentials') {
-        toast.error('Invalid credentials', { id: toastId });
+        toast.error('Invalid credentials', { id: toastId, duration: undefined });
       } else {
-        toast.error('Something went wrong, please try again later', { id: toastId });
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
         // TODO: remove print statement before deploying
         console.log('unexpected error on login:', error);
       }
@@ -29,7 +29,7 @@
       return;
     }
     
-    toast.success('Logged in!', { id: toastId });
+    toast.success('Logged in!', { id: toastId, duration: undefined });
     loginLoading = false;
     navigate('/dashboard', { replace: true });
   }

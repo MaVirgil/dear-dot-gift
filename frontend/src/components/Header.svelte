@@ -6,16 +6,16 @@
   import { Link, navigate } from "svelte-routing";
 
   async function handleLogout() {
-    const toastId = toast.loading('Loggin out...', { duration: Number.MAX_SAFE_INTEGER});
+    const toastId = toast.loading('Loggin out...', { duration: Number.POSITIVE_INFINITY});
     const { error } = await auth.logout();
 
     if (error) {
       // this really shouldn't happen...
-      toast.error('We couldn\'t log you out, please try again later', { id: toastId });
+      toast.error('We couldn\'t log you out, please try again later', { id: toastId, duration: undefined });
       return;
     }
 
-    toast.success('Logged out!', { id: toastId });
+    toast.success('Logged out!', { id: toastId, duration: undefined });
     navigate('/');
   }
 </script>

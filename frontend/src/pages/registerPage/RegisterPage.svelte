@@ -10,7 +10,7 @@
 
   async function handleRegister(formData) {
     registerLoading = true;
-    const toastId = toast.loading('Registering...', { duration: Number.MAX_SAFE_INTEGER});
+    const toastId = toast.loading('Registering...', { duration: Number.POSITIVE_INFINITY});
 
     const email = formData.get('email');
     const password = formData.get('password');
@@ -26,16 +26,16 @@
 
     if (error) {
       if (error.error === 'validation_failed') {
-        toast.error('Invalid input', { id: toastId });  
+        toast.error('Invalid input', { id: toastId, duration: undefined });  
       } else {
-        toast.error('Something went wrong, please try again later', { id: toastId });
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
         console.log('an unexpected error occured during signup:', error);
       }
       registerLoading = false;
       return;
     }
 
-    toast.success('Account registered!', { id: toastId });
+    toast.success('Account registered!', { id: toastId, duration: undefined });
     registerLoading = false;
     navigate('/login', { replace: true });
   }
