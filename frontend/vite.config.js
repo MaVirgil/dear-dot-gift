@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         '/api': 'http://localhost:' + env.PORT,
+        '/socket.io': { target: 'http://localhost:' + env.PORT, ws: true },
       },
     },
   };

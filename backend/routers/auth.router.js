@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { validateBody } from './middleware/requestValidation.js';
 import { userRegisterSchema, userPublicSchema, userLoginSchema } from '../schemas/user.schema.js';
 import errors from '../lib/errors.js';
+import sockets from '../lib/sockets.js';
 import authService from '../services/auth.service.js';
 import requireAuth from './middleware/requireAuth.js';
 import usersService from '../services/users.service.js';
@@ -25,6 +26,7 @@ router.post(
       if (error) {
         return next(error);
       }
+
       req.session.userId = data.id;
       res.send({ data: { user: publicUser }});
     });
@@ -51,11 +53,13 @@ router.post(
 router.post(
   '/api/auth/logout',
   (req, res, next) => {
+    const sessionId = req.session.id;
     req.session.destroy((error) => {
       if (error) {
         return next(error);
       }
-
+      
+      sockets.disconnectSession(sessionId);
       res.clearCookie('connect.sid');
       res.status(204).send();
     });

@@ -1,12 +1,16 @@
 <script>
-  import Header from "../../components/Header.svelte";
+  import GuestHeader from "../../components/GuestHeader.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
-  console.log('loaded front page...');
+  import { Link } from 'svelte-routing'
   import { auth } from "../../stores/authStore.js";
 </script>
 
 <PageContainer>
-  <Header />
-  <h1>Front page</h1>
-  <h2>Hello {$auth.user.firstName}!</h2>
+  <GuestHeader />
+  <p>This is p</p>
+  <h1>This is an h1</h1>
+  <h2>This is an h2</h2>
+  <h3>This is an h3</h3>
+  <h4>This is an h4</h4>
+  <Link to='/login'>Sign in here</Link>
 </PageContainer>

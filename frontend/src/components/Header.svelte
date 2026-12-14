@@ -6,10 +6,16 @@
   import { Link, navigate } from "svelte-routing";
 
   async function handleLogout() {
-    const toastId = toast.loading('Loggin out...');
-    await auth.logout();
+    const toastId = toast.loading('Loggin out...', { duration: Number.POSITIVE_INFINITY});
+    const { error } = await auth.logout();
 
-    toast.success('Logged out!', { id: toastId });
+    if (error) {
+      // this really shouldn't happen...
+      toast.error('We couldn\'t log you out, please try again later', { id: toastId, duration: undefined });
+      return;
+    }
+
+    toast.success('Logged out!', { id: toastId, duration: undefined });
     navigate('/');
   }
 </script>
@@ -29,7 +35,7 @@
     max-width: 800px;
     width: 100%;
     background-color: var(--surface);
-    margin-top: var(--gap-small);
+    margin-top: var(--gap-normal);
     border-radius: 4px;
   }
 

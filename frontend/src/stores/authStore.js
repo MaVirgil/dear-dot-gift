@@ -7,43 +7,36 @@ function authStore() {
   return {
     subscribe,
     init: async () => {
-      const { result, error } = await authFetch.fetchCurrentUser();
+      const { data, error } = await authFetch.fetchCurrentUser();
 
       if (error) {
         set({ loading: false, user: null });
-        return null;
+        return;
       }
 
-      if (result.error) {
-        set({ loading: false, user: null });
-        return result.error;
-      }
-
-      const user = result.data.user;
+      const user = data.user;
       set({ loading: false, user });
     },
     login: async (email, password) => {
-      const { result, error } = await authFetch.login(email, password);
+      const { data, error } = await authFetch.login(email, password);
 
       if (error) {
-        return { result: null, error };
+        return { data: null, error };
       }
 
-      if (!result.error) {
-        const user = result.data.user;
-        set({ loading: false, user });
-      }
-
-      return { result, error: null };
+      const user = data.user;
+      set({ loading: false, user });
+      return { data, error: null };
     },
     logout: async () => {
-      const { result, error } = await authFetch.logout();
+      const { data, error } = await authFetch.logout();
 
       if (error) {
-        return error;
+        return { data: null, error };
       }
 
       set({ loading: false, user: null });
+      return { data: null, error: null };
     },
   };
 }

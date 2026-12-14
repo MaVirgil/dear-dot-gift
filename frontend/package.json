@@ -4,6 +4,7 @@
   "scripts": {
     "start": "vite build",
     "dev": "vite",
+    "dev:host": "vite --host",
     "build": "vite build",
     "build:watch": "vite build --watch"
   },
@@ -16,6 +17,8 @@
     "vite": "^8.4.0"
   },
   "dependencies": {
+    "phosphor-svelte": "^3.1.1",
+    "socket.io-client": "^4.8.4",
     "svelte-routing": "^2.13.0",
     "svelte-sonner": "^1.2.3"
   }

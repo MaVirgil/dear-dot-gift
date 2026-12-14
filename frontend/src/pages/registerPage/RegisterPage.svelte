@@ -10,14 +10,14 @@
 
   async function handleRegister(formData) {
     registerLoading = true;
-    const toastId = toast.loading('Registering...');
+    const toastId = toast.loading('Registering...', { duration: Number.POSITIVE_INFINITY});
 
     const email = formData.get('email');
     const password = formData.get('password');
     const firstName = formData.get('firstName');
     const lastName = formData.get('lastName');
 
-    const { result, error } = await authFetch.register(
+    const { data, error } = await authFetch.register(
       email,
       password,
       firstName,
@@ -25,18 +25,17 @@
     );
 
     if (error) {
-      toast.error('Something went wrong, please try again later', { id: toastId });
+      if (error.error === 'validation_failed') {
+        toast.error('Invalid input', { id: toastId, duration: undefined });  
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        console.log('an unexpected error occured during signup:', error);
+      }
       registerLoading = false;
       return;
     }
 
-    if (result.error) {
-      toast.error('Failed to register account', { id: toastId });
-      registerLoading = false;
-      return;
-    }
-
-    toast.success('Account registered!', { id: toastId });
+    toast.success('Account registered!', { id: toastId, duration: undefined });
     registerLoading = false;
     navigate('/login', { replace: true });
   }
@@ -46,9 +45,9 @@
   <title>Dear... | Register</title>
 </svelte:head>
 
-<GuestHeader />
 
 <PageContainer>
+  <GuestHeader />
   <div class='form-container'>
     <RegisterForm onSubmit={handleRegister} disabled={registerLoading} title='Sign up'/>
   </div>
