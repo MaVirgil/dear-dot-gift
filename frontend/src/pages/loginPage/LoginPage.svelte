@@ -21,6 +21,7 @@
         toast.error('Invalid credentials', { id: toastId });
       } else {
         toast.error('Something went wrong, please try again later', { id: toastId });
+        // TODO: remove print statement before deploying
         console.log('unexpected error on login:', error);
       }
       
