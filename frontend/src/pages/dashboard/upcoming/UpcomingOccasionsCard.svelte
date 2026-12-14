@@ -73,39 +73,34 @@
 
 <SectionedCard>
 {#each upcomingOccasions as occasion (occasion.id)}
-  <a href='/dashboard/recipient/{occasion.recipient.id}' use:link class='link-wrapper'>
-  <Section>
-        <div class='segment'>
-          <div class='section-date'>
-            <p class='day'>{occasion.nextDate.getDate()}</p>
-            <p class='month'>{
-                occasion.nextDate
-                  .toLocaleDateString('en-GB', {month: 'short'})
-                  .toUpperCase()
-            }</p>
-          </div>
-          <div class="section-data">
-            <p class='name'>{occasion.recipient.name}</p>
-            <p class='occasion'>{occasion.name}</p>
-          </div>
-        </div>
-        <div class='segment'>
-          <p class='days-remaining'>{
-            occasion.daysUntil === 0
-              ? 'today' 
-              : occasion.daysUntil + ' days remaining'
-          }</p>
-          <CaretRightIcon />
-        </div>
-      </Section>
-    </a>
+  <Section href='/dashboard/recipients/{occasion.recipient.id}'>
+    <div class='segment'>
+      <div class='section-date'>
+        <p class='day'>{occasion.nextDate.getDate()}</p>
+        <p class='month'>{
+            occasion.nextDate
+              .toLocaleDateString('en-GB', {month: 'short'})
+              .toUpperCase()
+        }</p>
+      </div>
+      <div class="section-data">
+        <p class='name'>{occasion.recipient.name}</p>
+        <p class='occasion'>{occasion.name}</p>
+      </div>
+    </div>
+    <div class='segment'>
+      <p class='days-remaining'>{
+        occasion.daysUntil === 0
+          ? 'today' 
+          : occasion.daysUntil + ' days remaining'
+      }</p>
+      <CaretRightIcon />
+    </div>
+  </Section>
 {/each}
 </SectionedCard>
 
 <style>
-  .link-wrapper {
-    color: inherit;
-  }
   .segment {
     display: flex;
     gap: var(--gap-normal);
