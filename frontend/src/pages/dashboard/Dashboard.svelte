@@ -11,8 +11,6 @@
 
 <PageContainer>
   <Header />
-  <div class='card-container'>
-    <h3 class="section-header">Upcoming</h3>
     {#if loading}
       <p>recipients loading...</p>
     {:else if error}
@@ -20,9 +18,15 @@
     {:else if !recipients?.length}
       <p>No recipients yet! Add one to get started</p>
     {:else}
-      <UpcomingOccasionsCard recipients={recipients}/>
+    <div class='card-container'>
+      <h3 class="section-header">Upcoming</h3>
+        <UpcomingOccasionsCard recipients={recipients}/>
+    </div>
+    <div class='card-container'>
+      <h3 class='section-header'>people</h3>
+      <PeopleCard recipients={recipients}/>
+    </div>
     {/if}
-  </div>
 </PageContainer>
 
 <style>
