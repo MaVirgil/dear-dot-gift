@@ -80,7 +80,7 @@
       return;
     }
 
-    toast.success('Edited Occasion', { id: toastId, duration: undefined });
+    toast.success('edited Occasion', { id: toastId, duration: undefined });
     editOccasionIsLoading = false;
     showEditOccasionModal = false;
   }
