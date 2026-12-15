@@ -25,7 +25,6 @@ function userDataStore() {
       const { data, error } = await userDataFetch.postRecipient({ name: name });
       
       if (error) {
-        update((state) => ({ ...state, error }));
         return { data: null, error }
       }
 

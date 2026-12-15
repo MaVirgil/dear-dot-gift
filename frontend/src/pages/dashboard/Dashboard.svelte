@@ -1,5 +1,5 @@
 <script>
-  import PeopleCard from "./components/people/PeopleCard.svelte";
+  import PeopleCard from "./components/people/People.svelte";
   import UpcomingOccasionsCard from "./components/upcoming/UpcomingOccasions.svelte";
   import Header from "../../components/Header.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
