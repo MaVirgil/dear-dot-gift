@@ -1,5 +1,5 @@
 <script>
-  import CalendarIcon from "phosphor-svelte/lib/CalendarIcon";
+  import CalendarBlankIcon from "phosphor-svelte/lib/CalendarBlankIcon";
   import ArrowsClockwiseIcon from "phosphor-svelte/lib/ArrowsClockwiseIcon";
   const { occasion } = $props();
 
@@ -11,7 +11,7 @@
 
 <div class="pill">
   <div class="pill-content">
-    <CalendarIcon weight="light"/>
+    <CalendarBlankIcon weight="light"/>
     <div class="description-container">
       <p class="description-name">{occasion.name}</p>
       <p class="description-date">{date}</p>

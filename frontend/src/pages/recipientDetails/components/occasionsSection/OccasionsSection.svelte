@@ -1,14 +1,56 @@
 <script>
+  import { toast } from 'svelte-sonner';
+  import Modal from "../../../../components/Modal.svelte";
   import Button from "../../../../components/Button.svelte";
   import OccasionPill from "./OccasionPill.svelte";
+  import AddOccasionForm from "./AddOccasionForm.svelte";
+  import { userData } from '../../../../stores/userDataStore.js';
 
-  const { occasions } = $props();
+  const { recipient } = $props();
+  const occasions = $derived(recipient.occasions);
+
+  let showAddOccasionModal = $state(false);
+  let addOccasionIsLoading = $state(false);
+
+  async function handleAddOccasion(formData) {
+    if (addOccasionIsLoading) {
+      return;
+    }
+    addOccasionIsLoading = true;
+    const toastId = toast.loading('Adding occasion...', { duration: Number.POSITIVE_INFINITY });
+
+    const name = formData.get('name');
+    const date = formData.get('date');
+    const recurring = formData.get('recurring') === 'on';
+
+    console.log(date);
+
+    const { data, error } = await userData.addOccasion(
+      {
+        name,
+        date,
+        recurring,
+      },
+      recipient.id,
+    );
+
+    if (error) {
+      console.log('error:', error);
+      addOccasionIsLoading = false;
+      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      return;
+    }
+
+    addOccasionIsLoading = false;
+    toast.success('Occasion added', { id: toastId, duration: undefined });
+    showAddOccasionModal = false;
+  }
 </script>
 
 <div class="occasions-container">
   <div class="occasions-header-container">
     <h3 class="occasions-header">Occasions</h3>
-    <Button variant='minimal'>+ Add Occasion</Button>
+    <Button variant='minimal' onPress={() => showAddOccasionModal = true}>+ Add Occasion</Button>
   </div>
   <div class="occasion-pills-container">
     {#if occasions.length === 0}
@@ -22,6 +64,14 @@
     {/each}
   </div>
 </div>
+
+<Modal bind:showModal={showAddOccasionModal}>
+  <AddOccasionForm
+    title='Add occasion'
+    onSubmit={handleAddOccasion} 
+    onCancel={() => showAddOccasionModal = false}
+  />
+</Modal>
 
 <style>
   .occasions-container {
