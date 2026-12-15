@@ -72,6 +72,28 @@ function userDataStore() {
     return { data, error: null };
   }
 
+  async function editOccasion(occasion, id) {
+    const { data, error } = await userDataFetch.patchOccasion(occasion, id);
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
+  async function deleteOccasion(id) {
+    const { data, error } = await userDataFetch.deleteOccasion(id);
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
   return {
     subscribe, 
     load, 
@@ -80,6 +102,8 @@ function userDataStore() {
     editRecipient,
     deleteRecipient,
     addOccasion,
+    editOccasion,
+    deleteOccasion,
   }
 }
 

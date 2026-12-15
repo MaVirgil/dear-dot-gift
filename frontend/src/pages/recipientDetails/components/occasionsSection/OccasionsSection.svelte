@@ -4,6 +4,7 @@
   import Button from "../../../../components/Button.svelte";
   import OccasionPill from "./OccasionPill.svelte";
   import AddOccasionForm from "./AddOccasionForm.svelte";
+  import EditOccasionForm from './EditOccasionForm.svelte';
   import { userData } from '../../../../stores/userDataStore.js';
 
   const { recipient } = $props();
@@ -11,6 +12,12 @@
 
   let showAddOccasionModal = $state(false);
   let addOccasionIsLoading = $state(false);
+
+  let showEditOccasionModal = $state(false);
+  let editOccasionIsLoading = $state(false);
+  let showDeleteOccasionModal = $state(false);
+  let deleteOccasionIsLoading = $state(false);
+  let selectedOccasion = $state(null);
 
   async function handleAddOccasion(formData) {
     if (addOccasionIsLoading) {
@@ -43,6 +50,59 @@
     toast.success('Occasion added', { id: toastId, duration: undefined });
     showAddOccasionModal = false;
   }
+
+  async function handleEditOccasion(formData) {
+    if (editOccasionIsLoading) {
+      return;
+    }
+    editOccasionIsLoading = true;
+    const toastId = toast.loading('Saving occasion...', { duration: Number.POSITIVE_INFINITY });
+
+    const name = formData.get('name');
+    const date = formData.get('date');
+    const recurring = formData.get('recurring') === 'on';
+
+    const { data, error } = await userData.editOccasion(
+      {
+        name,
+        date,
+        recurring,
+      },
+      selectedOccasion.id,
+    )
+
+    if (error) {
+      console.log('error:', error);
+      editOccasionIsLoading = false;
+      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      return;
+    }
+
+    toast.success('Edited Occasion', { id: toastId, duration: undefined });
+    editOccasionIsLoading = false;
+    showEditOccasionModal = false;
+  }
+
+  async function handleDeleteOccasion() {
+    if (deleteOccasionIsLoading) {
+      return;
+    }
+    deleteOccasionIsLoading = true;
+    const toastId = toast.loading('Deleting...', { duration: Number.POSITIVE_INFINITY });
+
+    const { data, error } = await userData.deleteOccasion(selectedOccasion.id);
+
+    if (error) {
+      console.log('an error ocurred:', error);
+      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      deleteOccasionIsLoading = false;
+      return;
+    }
+
+    toast.success('Deleted', { id: toastId, duration: undefined });
+    deleteOccasionIsLoading = false;
+    showDeleteOccasionModal = false;
+  }
 </script>
 
 <div class="occasions-container">
@@ -58,7 +118,10 @@
       </div>
     {/if}
     {#each occasions as occasion (occasion.id)}
-      <OccasionPill {occasion}/>
+      <OccasionPill {occasion} onClick={() => {
+        selectedOccasion = occasion;
+        showEditOccasionModal = true;
+      }}/>
     {/each}
   </div>
 </div>
@@ -70,6 +133,48 @@
     onCancel={() => showAddOccasionModal = false}
   />
 </Modal>
+
+<Modal bind:showModal={showEditOccasionModal}>
+  <EditOccasionForm
+    occasion={selectedOccasion}
+    title='Edit occasion'
+    onDeleteClick={() => {
+      showEditOccasionModal = false;
+      showDeleteOccasionModal = true;
+    }}
+    onSubmit={handleEditOccasion} 
+    onCancel={() => showEditOccasionModal = false}
+  />
+</Modal>
+
+<Modal bind:showModal={showDeleteOccasionModal}>
+  <div class="delete-confirmation">
+    <h2>Are you sure you want to delete this occasion?</h2>
+    <p class="delete-warning-description">
+      This action cannot be undone
+    </p>
+    <div class="delete-confirmation-buttons">
+      <Button
+        disabled={deleteOccasionIsLoading}
+        onPress={() => {
+          showDeleteOccasionModal = false;
+          showEditOccasionModal = true;
+        }}
+      >
+        Cancel
+      </Button>
+      <Button
+        disabled={deleteOccasionIsLoading}
+        variant='danger'
+        onPress={handleDeleteOccasion}
+      >
+        {deleteOccasionIsLoading ? 'Deleting...' : 'Delete'}
+      </Button>
+    </div>
+  </div>
+</Modal>
+
+
 
 <style>
   .occasions-container {
@@ -112,5 +217,14 @@
   .empty-header {
     margin: 0;
     margin-bottom: var(--gap-small);
+  }
+
+  .delete-warning-description {
+    color: var(--text-de-emph);
+  }
+
+  .delete-confirmation-buttons {
+    display: flex;
+    justify-content: space-between;
   }
 </style>
