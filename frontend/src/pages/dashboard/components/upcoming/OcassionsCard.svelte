@@ -77,6 +77,14 @@
     font-size: var(--font-size-aside);
   }
 
+  .occasion {
+    text-align: left;
+  }
+
+  .days-remaining {
+    text-align: right;
+  }
+
   .empty-section {
     width: 100%;
     text-align: center;
