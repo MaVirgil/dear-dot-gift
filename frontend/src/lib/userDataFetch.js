@@ -19,7 +19,6 @@ async function postRecipient(recipient) {
 }
 
 async function patchRecipient(fields, id) {
-  console.log('calling with id:', id);
   return await fetchHelper(
     `/api/recipients/${id}`,
     'PATCH',

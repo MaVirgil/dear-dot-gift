@@ -5,6 +5,7 @@
 
   const { title, onCancel, initialValue, onSubmit, disabled = false, errors } = $props();
 
+  // TODO: look into alternatives to mutating derived value (although it works for now)
   let nameInput = $derived(initialValue);
 </script>
 

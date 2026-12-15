@@ -1,7 +1,7 @@
 <script>
-  import CalendarIcon from "phosphor-svelte/lib/CalendarIcon";
+  import CalendarBlankIcon from "phosphor-svelte/lib/CalendarBlankIcon";
   import ArrowsClockwiseIcon from "phosphor-svelte/lib/ArrowsClockwiseIcon";
-  const { occasion } = $props();
+  const { occasion, onClick } = $props();
 
   const date = $derived(new Date(occasion.date).toLocaleString('en-GB', {
     month: 'short',
@@ -9,18 +9,21 @@
   }));
 </script>
 
-<div class="pill">
-  <div class="pill-content">
-    <CalendarIcon weight="light"/>
-    <div class="description-container">
-      <p class="description-name">{occasion.name}</p>
-      <p class="description-date">{date}</p>
-      {#if occasion.recurring}
-        <ArrowsClockwiseIcon weight='light'/>
-      {/if}
+<!-- TODO: make into a global 'Clickable' component -->
+<button class="pill-wrapper-button" onclick={onClick}>
+  <div class="pill">
+    <div class="pill-content">
+      <CalendarBlankIcon weight="light"/>
+      <div class="description-container">
+        <p class="description-name">{occasion.name}</p>
+        <p class="description-date">{date}</p>
+        {#if occasion.recurring}
+          <ArrowsClockwiseIcon weight='light'/>
+        {/if}
+      </div>
     </div>
   </div>
-</div>
+</button>
 
 <style>
   .pill {
@@ -54,5 +57,16 @@
   .description-date {
     color: var(--text-de-emph);
     font-size: smaller;
+  }
+
+  .pill-wrapper-button {
+    cursor: pointer;
+    background-color: unset;
+    border: unset;
+    padding: unset;
+    margin: unset;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
   }
 </style>

@@ -25,7 +25,7 @@
     <a href='/dashboard' use:link>Back to dashboard</a>
   {:else}
     <DetailsHeader {recipient}/>
-    <OccasionsSection occasions={recipient.occasions}/>
+    <OccasionsSection recipient={recipient}/>
   {/if}
 </PageContainer>
 

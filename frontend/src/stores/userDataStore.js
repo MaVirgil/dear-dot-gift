@@ -6,7 +6,6 @@ function userDataStore() {
   const { subscribe, set, update } = writable({ loading: true, error: null, recipients: null});
 
   async function load() {
-    console.log('loading data');
     const { data, error } = await userDataFetch.getUserData();
 
     if (error) {
@@ -62,6 +61,39 @@ function userDataStore() {
     return { data, error: null };
   }
 
+  async function addOccasion(occasion, recipientId) {
+    const { data, error } = await userDataFetch.postOccasion(occasion, recipientId);
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
+  async function editOccasion(occasion, id) {
+    const { data, error } = await userDataFetch.patchOccasion(occasion, id);
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
+  async function deleteOccasion(id) {
+    const { data, error } = await userDataFetch.deleteOccasion(id);
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
   return {
     subscribe, 
     load, 
@@ -69,6 +101,9 @@ function userDataStore() {
     addRecipient, 
     editRecipient,
     deleteRecipient,
+    addOccasion,
+    editOccasion,
+    deleteOccasion,
   }
 }
 
