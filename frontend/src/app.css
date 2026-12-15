@@ -74,6 +74,11 @@ h3 {
   color: var(--text-de-emph);
 }
 
+h4 {
+  font-weight: normal;
+  color: var(--text-de-emph);
+}
+
 #app {
   max-width: 100%;
   text-align: left;

@@ -1,11 +1,8 @@
 <script>
-  import { link } from "svelte-routing";
-  import SectionedCard from "../../../../components/sectionedCard/SectionedCard.svelte";
-  import Section from "../../../../components/sectionedCard/Section.svelte";
-  import CaretRightIcon from "phosphor-svelte/lib/CaretRightIcon";
+  import OcassionsCard from "./OcassionsCard.svelte";
 
   const { recipients } = $props();
-
+  
   const upcomingOccasions = $derived.by(() => {
     const MS_PER_DAY = 24 * 60 * 60 * 1000;
     const DAYS_UNTIL_THRESHOLD = import.meta.env.VITE_DAYS_UNTIL_THRESHOLD || 60;
@@ -75,34 +72,7 @@
   <div class="header-container">
     <h3 class='section-header'>Upcoming</h3>
   </div>
-  <SectionedCard>
-  {#each upcomingOccasions as occasion (occasion.id)}
-    <Section href='/dashboard/recipients/{occasion.recipient.id}'>
-      <div class='segment'>
-        <div class='section-date'>
-          <p class='day'>{occasion.nextDate.getDate()}</p>
-          <p class='month'>{
-              occasion.nextDate
-                .toLocaleDateString('en-GB', {month: 'short'})
-                .toUpperCase()
-          }</p>
-        </div>
-        <div class="section-data">
-          <p class='name'>{occasion.recipient.name}</p>
-          <p class='occasion'>{occasion.name}</p>
-        </div>
-      </div>
-      <div class='segment'>
-        <p class='days-remaining'>{
-          occasion.daysUntil === 0
-            ? 'today' 
-            : occasion.daysUntil + ' days remaining'
-        }</p>
-        <CaretRightIcon />
-      </div>
-    </Section>
-  {/each}
-  </SectionedCard>
+  <OcassionsCard {upcomingOccasions}/>
 </div>
 
 <style>
@@ -123,36 +93,5 @@
     display: flex;
     justify-content: space-between;
     align-items: end;
-  }
-
-  .segment {
-    display: flex;
-    gap: var(--gap-normal);
-    align-items: center;
-    text-align: center;
-  }
-
-  .section-date, .section-data {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .section-data {
-    gap: var(--gap-small);
-  }
-
-  p {
-    margin: 0;
-  }
-
-  .name {
-    font-weight: bold;
-    text-align: left;
-  }
-
-  .month, .occasion, .days-remaining {
-    color: var(--text-de-emph);
-    font-size: var(--font-size-aside);
   }
 </style>

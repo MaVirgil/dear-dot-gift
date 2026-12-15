@@ -1,6 +1,6 @@
 <script>
   import PeopleCard from "./components/people/PeopleCard.svelte";
-  import UpcomingOccasionsCard from "./components/upcoming/UpcomingOccasionsCard.svelte";
+  import UpcomingOccasionsCard from "./components/upcoming/UpcomingOccasions.svelte";
   import Header from "../../components/Header.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
   import { userData } from "../../stores/userDataStore.js";
@@ -12,11 +12,13 @@
   <Header />
   {#if loading}
     <p>recipients loading...</p>
-  {:else if error}
-   <p>{error.description}</p>
-  {:else if !recipients?.length}
-    <p>No recipients yet! Add one to get started</p>
   {:else}
+    {#if error}
+      <!-- TODO: make error-container a component -->
+      <div class="error-container">
+        <p>Error: {error}</p>
+      </div>
+    {/if}
     <UpcomingOccasionsCard recipients={recipients}/>
     <PeopleCard recipients={recipients}/>
   {/if}
