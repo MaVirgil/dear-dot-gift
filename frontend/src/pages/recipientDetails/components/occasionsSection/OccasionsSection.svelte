@@ -10,6 +10,8 @@
   const { recipient } = $props();
   const occasions = $derived(recipient.occasions);
 
+  // TODO: extract functionality from this component - way too large
+
   let showAddOccasionModal = $state(false);
   let addOccasionIsLoading = $state(false);
 
@@ -131,6 +133,7 @@
     title='Add occasion'
     onSubmit={handleAddOccasion} 
     onCancel={() => showAddOccasionModal = false}
+    disabled={addOccasionIsLoading}
   />
 </Modal>
 
@@ -144,6 +147,7 @@
     }}
     onSubmit={handleEditOccasion} 
     onCancel={() => showEditOccasionModal = false}
+    disabled={editOccasionIsLoading}
   />
 </Modal>
 
