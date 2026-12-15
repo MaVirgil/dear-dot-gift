@@ -3,11 +3,11 @@
   import Form from "../../../../components/form/Form.svelte";
   import FormInput from "../../../../components/form/FormInput.svelte";
 
-  const { title, onCancel, onSubmit, disabled = false } = $props();
+  const { title, onCancel, onSubmit, disabled = false, errors } = $props();
 
 </script>
 
-<Form title={title} onSubmit={onSubmit}>
+<Form title={title} onSubmit={onSubmit} {errors}>
   <FormInput labelText='name' name='name' required/>
   <div class="buttons-container">
     <Button onPress={onCancel} type='button' {disabled}>

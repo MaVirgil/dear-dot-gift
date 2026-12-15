@@ -7,7 +7,9 @@
   import PeopleCard from "./PeopleCard.svelte";
 
   const { recipients } = $props();
+
   let addPersonIsLoading = $state(false);
+  let submitError = $state();
   let showModal = $state(false);
 
   function handleAddPerson() {
@@ -29,6 +31,7 @@
     if (error) {
       console.log('oh no an error!', error);
       toast.error('Something went wrong', { id: toastId, duration: undefined });
+      submitError = error;
       addPersonIsLoading = false;
       return;
     }
@@ -54,13 +57,14 @@
   <PeopleCard {recipients}/>
 </div>
 
-<Modal bind:showModal class='add-person-modal'>
+<Modal bind:showModal>
   <div class="person-form-container">
     <AddPersonForm
       title='Add Person'
       onCancel={handleAddPersonCancel}
       onSubmit={handlePersonSubmit}
       disabled={addPersonIsLoading}
+      errors={submitError}
     />
   </div>
 </Modal>
