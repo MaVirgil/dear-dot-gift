@@ -1,8 +1,6 @@
 <script>
   import { toast } from 'svelte-sonner';
-  import { link } from 'svelte-routing';
-  import { navigate } from 'svelte-routing';
-  import ArrowUUpLeft from 'phosphor-svelte/lib/ArrowUUpLeftIcon';
+  import { navigate, link } from 'svelte-routing';
   import ArrowLeftIcon from 'phosphor-svelte/lib/ArrowLeftIcon'
   import Button from '../../../../components/Button.svelte';
   import Modal from '../../../../components/Modal.svelte';
