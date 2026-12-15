@@ -2,7 +2,7 @@
   import { link } from "svelte-routing";
   import PageContainer from "../../components/PageContainer.svelte";
   import { userData } from "../../stores/userDataStore.js";
-  import DetailsHeader from "./components/DetailsHeader.svelte";
+  import DetailsHeader from "./components/detailsHeader/DetailsHeader.svelte";
   import Header from "../../components/Header.svelte";
   import OccasionsSection from "./components/occasionsSection/OccasionsSection.svelte";
 
