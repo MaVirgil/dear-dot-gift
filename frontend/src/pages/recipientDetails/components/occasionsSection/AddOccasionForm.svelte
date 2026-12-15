@@ -8,10 +8,17 @@
   let nameInput = $state();
   let dateInput = $state();
   let recurringInput = $state(true);
+
+  async function clearInputs(callback, formData) {
+    await callback(formData);
+    nameInput = undefined;
+    dateInput = undefined;
+    recurringInput = true;
+  }
 </script>
 
 <div class="form-container">
-  <Form {title} {onSubmit} {disabled} {errors}>
+  <Form {title} onSubmit={async (formData) => clearInputs(onSubmit, formData)} {disabled} {errors}>
     <FormInput 
       bind:bindValue={nameInput}
       name='name'
