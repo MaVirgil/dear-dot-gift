@@ -6,7 +6,6 @@ function userDataStore() {
   const { subscribe, set, update } = writable({ loading: true, error: null, recipients: null});
 
   async function load() {
-    console.log('loading data');
     const { data, error } = await userDataFetch.getUserData();
 
     if (error) {

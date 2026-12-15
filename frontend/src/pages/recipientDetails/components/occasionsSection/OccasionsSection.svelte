@@ -23,8 +23,6 @@
     const date = formData.get('date');
     const recurring = formData.get('recurring') === 'on';
 
-    console.log(date);
-
     const { data, error } = await userData.addOccasion(
       {
         name,
