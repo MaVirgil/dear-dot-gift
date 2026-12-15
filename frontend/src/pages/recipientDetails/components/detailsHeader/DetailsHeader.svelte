@@ -1,6 +1,7 @@
 <script>
   import { toast } from 'svelte-sonner';
   import { link } from 'svelte-routing';
+  import { navigate } from 'svelte-routing';
   import ArrowUUpLeft from 'phosphor-svelte/lib/ArrowUUpLeftIcon';
   import ArrowLeftIcon from 'phosphor-svelte/lib/ArrowLeftIcon'
   import Button from '../../../../components/Button.svelte';
@@ -9,15 +10,17 @@
   import { userData } from '../../../../stores/userDataStore.js';
 
   const { recipient } = $props();
-  let showModal = $state(false);
-  let submitIsLoading = $state(false);
+  let showEditModal = $state(false);
+  let editIsLoading = $state(false);
+  let showDeleteModal = $state(false);
+  let deleteIsLoading = $state(false);
 
   async function handleEditSubmit(formData) {
-    if (submitIsLoading) {
+    if (editIsLoading) {
       return;
     }
 
-    submitIsLoading = true;
+    editIsLoading = true;
     const toastId = toast.loading('Submitting', { duration: Number.POSITIVE_INFINITY });
 
     const formName = formData.get('name');
@@ -26,13 +29,35 @@
     if (error) {
       console.log('an error ocurred:', error);
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
-      submitIsLoading = false;
+      editIsLoading = false;
       return;
     }
 
     toast.success('Person edited', { id: toastId, duration: undefined });
-    submitIsLoading = false;
-    showModal = false;
+    editIsLoading = false;
+    showEditModal = false;
+  }
+
+  async function handleDeletePress() {
+    if (deleteIsLoading) {
+      return;
+    }
+    deleteIsLoading = true;
+    const toastId = toast.loading('Deleting...', { duration: Number.POSITIVE_INFINITY });
+
+    const { data, error } = await userData.deleteRecipient(recipient.id);
+
+    if (error) {
+      console.log('an error ocurred:', error);
+      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      deleteIsLoading = false;
+      return;
+    }
+
+    toast.success('Deleted', { id: toastId, duration: undefined });
+    deleteIsLoading = false;
+    showDeleteModal = false;
+    navigate('/dashboard', { replace: true });
   }
 
 </script>
@@ -49,22 +74,49 @@
   <div class="person-container">
     <h2>{recipient.name}</h2>
     <div class="options-container">
-      <Button variant='danger'>Delete</Button>
-      <Button onPress={() => showModal = true}>Edit</Button>
+      <Button
+        variant='danger' 
+        onPress={
+          () => showDeleteModal = true
+        }
+      >
+        Delete
+      </Button>
+      <Button onPress={() => showEditModal = true}>Edit</Button>
     </div>
   </div>
 </div>
 
-<Modal bind:showModal class="edit-recipient-modal">
+<!-- TODO: move these modals to own components? -->
+<Modal bind:showModal={showEditModal}>
   <EditRecipientForm
     title='Edit' 
     initialValue={recipient.name}
     onSubmit={handleEditSubmit}
     onCancel={
-      () => showModal = false
+      () => showEditModal = false
     }
-    disabled={submitIsLoading}
+    disabled={editIsLoading}
     />
+</Modal>
+
+<Modal bind:showModal={showDeleteModal}>
+  <div class="delete-confirmation">
+    <h2>Are you sure you want to delete this recipient?</h2>
+    <p class="delete-warning-description">
+      this action will delete all gift-ideas and occasions, and cannot be undone
+    </p>
+    <div class="delete-confirmation-buttons">
+      <Button onPress={() => showDeleteModal = false} disabled={deleteIsLoading}>Cancel</Button>
+      <Button
+        variant='danger' 
+        onPress={handleDeletePress}
+        disabled={deleteIsLoading}
+      >
+        {deleteIsLoading ? 'Confirming...' : 'Confirm'}
+      </Button>
+    </div>
+  </div>
 </Modal>
 
 <style>
@@ -108,5 +160,14 @@
     margin: 0;
     padding: 0;
     gap: var(--gap-small);
+  }
+
+  .delete-warning-description {
+    color: var(--text-de-emph);
+  }
+
+  .delete-confirmation-buttons {
+    display: flex;
+    justify-content: space-between;
   }
 </style>

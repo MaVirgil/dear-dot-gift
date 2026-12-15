@@ -51,7 +51,25 @@ function userDataStore() {
     return { data, error: null };
   }
 
-  return { subscribe, load, reset, addRecipient, editRecipient }
+  async function deleteRecipient(id) {
+    const { data, error } = await userDataFetch.deleteRecipient(id);
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
+  return {
+    subscribe, 
+    load, 
+    reset, 
+    addRecipient, 
+    editRecipient,
+    deleteRecipient,
+  }
 }
 
 export const userData = userDataStore();
