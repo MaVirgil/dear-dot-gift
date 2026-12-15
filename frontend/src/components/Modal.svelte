@@ -1,10 +1,14 @@
 <script>
-	let { showModal = $bindable(), children } = $props();
+	let { showModal = $bindable(), children, ...rest } = $props();
 
 	let dialog = $state(); // HTMLDialogElement
 
 	$effect(() => {
-		if (showModal) dialog.showModal();
+		if (showModal) {
+      dialog.showModal();
+    } else {
+      dialog.close();
+    }
 	});
 </script>
 
@@ -19,7 +23,7 @@
   }}
 >
   <div class="content-container">
-    {@render children()}
+    {@render children?.()}
   </div>
 </dialog>
 
