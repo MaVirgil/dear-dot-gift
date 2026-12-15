@@ -1,7 +1,7 @@
 <script>
   import { link } from "svelte-routing";
-  import SectionedCard from "../../../components/sectionedCard/SectionedCard.svelte";
-  import Section from "../../../components/sectionedCard/Section.svelte";
+  import SectionedCard from "../../../../components/sectionedCard/SectionedCard.svelte";
+  import Section from "../../../../components/sectionedCard/Section.svelte";
   import CaretRightIcon from "phosphor-svelte/lib/CaretRightIcon";
 
   const { recipients } = $props();
@@ -71,36 +71,60 @@
   });
 </script>
 
-<SectionedCard>
-{#each upcomingOccasions as occasion (occasion.id)}
-  <Section href='/dashboard/recipients/{occasion.recipient.id}'>
-    <div class='segment'>
-      <div class='section-date'>
-        <p class='day'>{occasion.nextDate.getDate()}</p>
-        <p class='month'>{
-            occasion.nextDate
-              .toLocaleDateString('en-GB', {month: 'short'})
-              .toUpperCase()
+<div class='card-container'>
+  <div class="header-container">
+    <h3 class='section-header'>Upcoming</h3>
+  </div>
+  <SectionedCard>
+  {#each upcomingOccasions as occasion (occasion.id)}
+    <Section href='/dashboard/recipients/{occasion.recipient.id}'>
+      <div class='segment'>
+        <div class='section-date'>
+          <p class='day'>{occasion.nextDate.getDate()}</p>
+          <p class='month'>{
+              occasion.nextDate
+                .toLocaleDateString('en-GB', {month: 'short'})
+                .toUpperCase()
+          }</p>
+        </div>
+        <div class="section-data">
+          <p class='name'>{occasion.recipient.name}</p>
+          <p class='occasion'>{occasion.name}</p>
+        </div>
+      </div>
+      <div class='segment'>
+        <p class='days-remaining'>{
+          occasion.daysUntil === 0
+            ? 'today' 
+            : occasion.daysUntil + ' days remaining'
         }</p>
+        <CaretRightIcon />
       </div>
-      <div class="section-data">
-        <p class='name'>{occasion.recipient.name}</p>
-        <p class='occasion'>{occasion.name}</p>
-      </div>
-    </div>
-    <div class='segment'>
-      <p class='days-remaining'>{
-        occasion.daysUntil === 0
-          ? 'today' 
-          : occasion.daysUntil + ' days remaining'
-      }</p>
-      <CaretRightIcon />
-    </div>
-  </Section>
-{/each}
-</SectionedCard>
+    </Section>
+  {/each}
+  </SectionedCard>
+</div>
 
 <style>
+  .card-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 0;
+    margin: 0;
+  }
+
+  .section-header {
+    margin: 0;
+  }
+
+  .header-container {
+    margin: var(--gap-large) 0 var(--gap-normal) 0;
+    padding-inline: var(--gap-tiny);
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+  }
+
   .segment {
     display: flex;
     gap: var(--gap-normal);
