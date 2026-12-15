@@ -8,6 +8,10 @@
   const { recipients, error, loading } = $derived($userData);
 </script>
 
+<svelte:head>
+  <title>Dear...</title>
+</svelte:head>
+
 <PageContainer>
   <Header />
   {#if loading}
