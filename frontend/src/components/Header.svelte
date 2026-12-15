@@ -36,7 +36,7 @@
     width: 100%;
     background-color: var(--surface);
     margin-top: var(--gap-normal);
-    border-radius: 4px;
+    border-radius: var(--rounding);
   }
 
   .content {
