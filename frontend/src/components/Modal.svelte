@@ -29,7 +29,7 @@
 
 <style>
   .modal-dialog {
-    margin-top: 33svh;
+    margin-top: 15svh;
 		max-width: 800px;
     background-color: var(--surface);
     border-radius: var(--rounding);
