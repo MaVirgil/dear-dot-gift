@@ -9,7 +9,7 @@
 
 <style>
   .guest-header {
-    margin: var(--gap-normal) 0 var(--gap-large) 0;
+    margin: var(--gap-xlarge) 0 var(--gap-large) 0;
 
   }
 </style>
