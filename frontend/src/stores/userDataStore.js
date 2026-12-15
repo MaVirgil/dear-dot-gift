@@ -20,6 +20,16 @@ function userDataStore() {
     },
     reset: () => {
       set({ loading: true, error: null, recipients: null });
+    },
+    addRecipient: async (name) => {
+      const { data, error } = await userDataFetch.postRecipient({ name: name });
+      
+      if (error) {
+        update((state) => ({ ...state, error }));
+        return { data: null, error }
+      }
+
+      return { data, error: null }
     }
   }
 }
