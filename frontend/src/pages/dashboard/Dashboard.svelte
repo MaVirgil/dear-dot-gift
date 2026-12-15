@@ -1,5 +1,5 @@
 <script>
-  import PeopleCard from "./components/people/People.svelte";
+  import People from "./components/people/People.svelte";
   import UpcomingOccasionsCard from "./components/upcoming/UpcomingOccasions.svelte";
   import Header from "../../components/Header.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
@@ -24,7 +24,7 @@
       </div>
     {/if}
     <UpcomingOccasionsCard recipients={recipients}/>
-    <PeopleCard recipients={recipients}/>
+    <People recipients={recipients}/>
   {/if}
 </PageContainer>
 
