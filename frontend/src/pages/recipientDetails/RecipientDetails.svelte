@@ -2,21 +2,30 @@
   import { link } from "svelte-routing";
   import PageContainer from "../../components/PageContainer.svelte";
   import { userData } from "../../stores/userDataStore.js";
+  import DetailsHeader from "./components/DetailsHeader.svelte";
+  import Header from "../../components/Header.svelte";
+  import OccasionsSection from "./components/occasionsSection/OccasionsSection.svelte";
 
   const { targetId } = $props();
 
+  const { recipients, error, loading } = $derived($userData);
+
   const recipient = $derived.by(() => 
-    $userData.recipients?.find((recipient) => recipient.id === targetId)
+    recipients?.find((recipient) => recipient.id === targetId)
   );
 
 </script>
 
 <PageContainer>
-  {#if !recipient}
+  <Header />
+  {#if loading}
+    <p>Loading</p>
+  {:else if !recipient}
     <p>Not found!</p>
     <a href='/dashboard' use:link>Back to dashboard</a>
   {:else}
-    <h2>{recipient.name}</h2>
+    <DetailsHeader {recipient}/>
+    <OccasionsSection occasions={recipient.occasions}/>
   {/if}
 </PageContainer>
 
