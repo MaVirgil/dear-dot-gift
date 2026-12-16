@@ -57,6 +57,7 @@
       <button
         role='tab'
         class="tab {currentTab === 'open' ? 'active' : ''}"
+        aria-selected={currentTab === 'open' ? 'true' : 'false'}
         onclick={() => currentTab = 'open'}
       >
         Open
@@ -64,6 +65,7 @@
       <button
         role='tab'
         class="tab {currentTab === 'open' ? '' : 'active'}"
+        aria-selected={currentTab === 'open' ? 'false' : 'true'}
         onclick={() => currentTab = 'given'}
       >
         Given
