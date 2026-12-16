@@ -20,11 +20,11 @@
   let deleteIsLoading = $state(false);
 
   const { giftIdeas, occasions } = $derived.by(() => {
-    const displayeGiven = tab === 'given';
+    const displayGiven = tab === 'given';
 
     const toDisplay = recipient.giftIdeas
       .filter(
-        (idea) => idea.given === displayeGiven
+        (idea) => idea.given === displayGiven
       ).map((idea) => {
         const forOccasions = recipient.occasions.filter((occasion) =>
           idea.occasionIds.includes(occasion.id)
