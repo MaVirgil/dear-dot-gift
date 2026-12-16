@@ -29,7 +29,6 @@
     const { data, error } = await userData.addRecipient(name);
 
     if (error) {
-      console.log('oh no an error!', error);
       toast.error('Something went wrong', { id: toastId, duration: undefined });
       submitError = error;
       addPersonIsLoading = false;

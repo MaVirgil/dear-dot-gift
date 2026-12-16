@@ -29,7 +29,6 @@
         toast.error('Invalid input', { id: toastId, duration: undefined });  
       } else {
         toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
-        console.log('an unexpected error occured during signup:', error);
       }
       registerLoading = false;
       return;

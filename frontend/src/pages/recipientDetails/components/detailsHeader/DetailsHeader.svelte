@@ -25,7 +25,6 @@
     const { data, error } = await userData.editRecipient(formName, recipient.id);
 
     if (error) {
-      console.log('an error ocurred:', error);
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
       editIsLoading = false;
       return;
@@ -46,7 +45,6 @@
     const { data, error } = await userData.deleteRecipient(recipient.id);
 
     if (error) {
-      console.log('an error ocurred:', error);
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
       deleteIsLoading = false;
       return;

@@ -50,7 +50,6 @@
     const { data, error } = await userData.deleteGiftIdea(selectedIdea.id);
 
     if (error) {
-      console.log('an error ocurred:', error);
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
       deleteIsLoading = false;
       return;
@@ -77,8 +76,6 @@
     const occasionIds = formData.getAll('occasionIds') ?? [];
     const given = formData.get('given') === 'on';
 
-    console.log(given);
-
     const toInsert = {
       name,
       occasionIds,
@@ -95,7 +92,6 @@
     );
 
     if (error) {
-      console.log('error:', error);
       toast.error('An error occured, try again later', { id: toastId, duration: undefined });
       editIsLoading = false;
       return;

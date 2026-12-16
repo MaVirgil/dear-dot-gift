@@ -21,12 +21,10 @@
 
   $effect(() => {
     if (userId) {
-      console.log('user detected, connecting to socket...');
       connection.connect();
     }
 
     return () => {
-      console.log('cleaning up and disconnecting...');
       connection.disconnect();
       userData.reset();
     }

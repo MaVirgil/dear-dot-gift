@@ -37,7 +37,6 @@
     );
 
     if (error) {
-      console.log('error');
       toast.error('something went wrong, please try again later', { id: toastId, duration: undefined });
       submitIsLoading = false;
       return;
