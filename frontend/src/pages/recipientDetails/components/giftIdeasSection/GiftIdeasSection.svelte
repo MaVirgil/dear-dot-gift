@@ -1,5 +1,4 @@
 <script>
-  import Button from "../../../../components/Button.svelte";
   import GiftIdeasCard from "./GiftIdeasCard.svelte";
   import GiftIdeasHeader from "./GiftIdeasHeader.svelte";
 

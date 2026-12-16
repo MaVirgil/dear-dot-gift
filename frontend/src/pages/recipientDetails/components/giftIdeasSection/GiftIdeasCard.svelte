@@ -12,7 +12,6 @@
   import EditGiftIdeaForm from "./EditGiftIdeaForm.svelte";
 
   const { recipient, tab } = $props();
-  let statusChangeIsLoading = $state(false);
   let selectedIdea = $state(null);
   let showEditModal = $state(false);
   let editIsLoading = $state(false);

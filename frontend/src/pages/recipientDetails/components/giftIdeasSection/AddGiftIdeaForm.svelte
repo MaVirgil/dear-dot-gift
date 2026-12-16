@@ -7,8 +7,6 @@
 
   let nameInput = $state();
   let noteInput = $state();
-  let occasionsInput = $state([]);
-  let givenInput = $state();
 
 </script>
 
