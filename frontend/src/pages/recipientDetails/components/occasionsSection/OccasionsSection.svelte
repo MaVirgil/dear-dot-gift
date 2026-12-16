@@ -42,7 +42,6 @@
     );
 
     if (error) {
-      console.log('error:', error);
       addOccasionIsLoading = false;
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
       return;
@@ -74,7 +73,6 @@
     )
 
     if (error) {
-      console.log('error:', error);
       editOccasionIsLoading = false;
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
       return;
@@ -95,7 +93,6 @@
     const { data, error } = await userData.deleteOccasion(selectedOccasion.id);
 
     if (error) {
-      console.log('an error ocurred:', error);
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
       deleteOccasionIsLoading = false;
       return;

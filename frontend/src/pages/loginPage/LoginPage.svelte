@@ -21,8 +21,6 @@
         toast.error('Invalid credentials', { id: toastId, duration: undefined });
       } else {
         toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
-        // TODO: remove print statement before deploying
-        console.log('unexpected error on login:', error);
       }
       
       loginLoading = false;

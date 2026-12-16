@@ -21,6 +21,7 @@ function userDataStore() {
     set({ loading: true, error: null, recipients: null });
   }
 
+  // TODO: refactor all of these crud functions to call same helper function
   async function addRecipient(name) {
     const { data, error } = await userDataFetch.postRecipient({ name: name });
     
@@ -28,10 +29,6 @@ function userDataStore() {
       return { data: null, error }
     }
   
-    /* TODO: decide whether this load() call should be there
-      without it, the user interface getting updated depends entirely on the active socket,
-      but it does result in more network calls
-    */
     await load();
     return { data, error: null }
   }
@@ -94,6 +91,42 @@ function userDataStore() {
     return { data, error: null };
   }
 
+  async function addGiftIdea(giftIdea, recipientId) {
+    const { data, error } = await userDataFetch.postGiftIdea(
+      giftIdea,
+      recipientId,
+    );
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
+  async function editGiftIdea(giftIdea, id) {
+    const { data, error } = await userDataFetch.patchGiftIdea(giftIdea, id);
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
+  async function deleteGiftIdea(id) {
+    const { data, error } = await userDataFetch.deleteGiftIdea(id);
+
+    if (error) {
+      return { data: null, error };
+    }
+
+    await load();
+    return { data, error: null };
+  }
+
   return {
     subscribe, 
     load, 
@@ -104,6 +137,9 @@ function userDataStore() {
     addOccasion,
     editOccasion,
     deleteOccasion,
+    addGiftIdea,
+    editGiftIdea,
+    deleteGiftIdea,
   }
 }
 
