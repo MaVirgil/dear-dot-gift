@@ -139,7 +139,7 @@
         </div>
         <div class="segment">
           <Button
-            disabled={statusChangeIsLoading} 
+            disabled={editIsLoading} 
             onPress={() => {
               selectedIdea = giftIdea;
               showEditModal = true;
