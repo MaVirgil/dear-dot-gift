@@ -1,4 +1,6 @@
 <script>
+  import WarningIcon from 'phosphor-svelte/lib/WarningIcon';
+
   const { onSubmit, children, disabled = false, errors = [], title, ...rest} = $props();
 </script>
 
@@ -22,7 +24,10 @@
     {#if errors.length > 0}
     <div class="error-container">
       {#each errors as error}
-      <p>{error.description}</p>
+      <div class="error">
+        <WarningIcon weight='bold'/>
+        <p>{error}</p>
+      </div>
       {/each}
     </div>
     {/if}
@@ -37,7 +42,6 @@
     margin: 0;
     padding: var(--gap-normal) var(--gap-large);
     background-color: var(--surface);
-    /* border: 2px solid var(--surface-border); */
     border-radius: var(--rounding);
     box-sizing: border-box;
   }
@@ -52,16 +56,28 @@
     gap: 1em;
   }
   .error-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-normal);
+    margin-bottom: var(--gap-small);
     border-radius: 4px;
-    background-color: rgb(179, 41, 41);
-    padding: 0.2em 0.4em;
+    background-color: var(--danger);
+    padding: var(--gap-normal) var(--gap-normal);
+  }
+
+  .error {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: var(--gap-small);
     p {
-      color: var(--text-h);
-      font-size: small;
-      text-align: left;
+      margin: 0;
+      color: var(--text);
+      font-size: var(--font-size-aside);
     }
-    p::before {
-      content: '• ';
-    }
+  }
+
+  .error :global(svg) {
+    color: var(--warning);
   }
 </style>

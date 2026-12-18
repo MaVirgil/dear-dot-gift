@@ -10,7 +10,6 @@
 </script>
 
 <Form onSubmit={onSubmit} {disabled} {errors} title={title}>
-  <p class='signup-cta'>No user yet? <Link to='/register'>Register</Link> here</p>
   <FormInput
     labelText='Email'
     name='email'
@@ -28,6 +27,7 @@
     required
   />
   <Button variant='primary' {disabled}>{disabled ? 'Logging in...' : 'Log in'}</Button>
+  <p class='signup-cta'>No user yet? <Link to='/register'>Register</Link> here</p>
 </Form>
 
 <style>
