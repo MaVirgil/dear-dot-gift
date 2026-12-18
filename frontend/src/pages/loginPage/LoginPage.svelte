@@ -7,8 +7,15 @@
   import GuestHeader from "../../components/GuestHeader.svelte";
 
   let loginLoading = $state(false);
+  let errorMessages = $state([]);
 
   async function handleLogin(formData) {
+    if (loginLoading) {
+      return;
+    }
+
+    errorMessages = [];
+    
     loginLoading = true;
     const toastId = toast.loading('Loggin in...', { duration: Number.POSITIVE_INFINITY});
 
@@ -19,6 +26,7 @@
     if (error) {
       if (error.error === 'invalid_credentials') {
         toast.error('Invalid credentials', { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
       } else {
         toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
       }
@@ -40,7 +48,7 @@
 <PageContainer>
   <GuestHeader />
   <div class='form-container'>
-    <LoginForm onSubmit={handleLogin} disabled={loginLoading} title='Sign in'/>
+    <LoginForm onSubmit={handleLogin} disabled={loginLoading} errors={errorMessages} title='Sign in'/>
   </div>
 </PageContainer>
 
