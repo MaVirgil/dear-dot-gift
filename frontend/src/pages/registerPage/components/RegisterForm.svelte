@@ -13,14 +13,13 @@
 </script>
 
 <Form onSubmit={onSubmit} {disabled} {errors} title={title}>
-  <p class='sign-in-cta'>Already registered? <Link to='/login'>Sign in</Link> here</p>
   <FormInput
     labelText='Email'
     name='email'
     type='email'
     bind:bindValue={email}
     placeholder='JaneDoe@example.org'
-    required 
+    required
   />
   <FormInput
     labelText='First name'
@@ -55,6 +54,7 @@
     required
   />
   <Button variant='primary' {disabled}>{disabled ? 'Registering...' : 'Register'}</Button>
+  <p class='sign-in-cta'>Already registered? <Link to='/login'>Sign in</Link> here</p>
 </Form>
 
 <style>

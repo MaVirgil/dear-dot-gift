@@ -5,10 +5,17 @@
   import RegisterForm from "./components/RegisterForm.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
+  import { Key } from "phosphor-svelte";
 
   let registerLoading = $state(false);
+  let errorMessages = $state([]);
 
   async function handleRegister(formData) {
+    if(registerLoading) {
+      return;
+    }
+
+    errorMessages = [];
     registerLoading = true;
     const toastId = toast.loading('Registering...', { duration: Number.POSITIVE_INFINITY});
 
@@ -25,8 +32,10 @@
     );
 
     if (error) {
-      if (error.error === 'validation_failed') {
-        toast.error('Invalid input', { id: toastId, duration: undefined });  
+      if (error.error === 'validation_failed' || 'email_taken') {
+        toast.error('Invalid input', { id: toastId, duration: undefined }); 
+        Object.entries(error.fields)
+          .forEach(([key, value]) => errorMessages.push(`${key} ${value}`));
       } else {
         toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
       }
@@ -48,7 +57,7 @@
 <PageContainer>
   <GuestHeader />
   <div class='form-container'>
-    <RegisterForm onSubmit={handleRegister} disabled={registerLoading} title='Sign up'/>
+    <RegisterForm onSubmit={handleRegister} disabled={registerLoading} errors={errorMessages} title='Sign up'/>
   </div>
 </PageContainer>
 
