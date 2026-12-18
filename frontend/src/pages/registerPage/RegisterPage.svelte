@@ -17,12 +17,20 @@
 
     errorMessages = [];
     registerLoading = true;
-    const toastId = toast.loading('Registering...', { duration: Number.POSITIVE_INFINITY});
-
+    
     const email = formData.get('email');
     const password = formData.get('password');
+    const passwordRepeated = formData.get('passwordRepeated');
     const firstName = formData.get('firstName');
     const lastName = formData.get('lastName');
+    
+    if (password !== passwordRepeated) {
+      errorMessages.push('passwords must match');
+      registerLoading = false;
+      return;
+    }
+    
+    const toastId = toast.loading('Registering...', { duration: Number.POSITIVE_INFINITY});
 
     const { data, error } = await authFetch.register(
       email,
