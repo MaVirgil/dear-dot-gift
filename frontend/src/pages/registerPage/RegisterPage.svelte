@@ -46,6 +46,7 @@
           .forEach(([key, value]) => errorMessages.push(`${key} ${value}`));
       } else {
         toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
       }
       registerLoading = false;
       return;

@@ -5,19 +5,23 @@
   import Button from '../../../../components/Button.svelte';
   import Modal from '../../../../components/Modal.svelte';
   import EditRecipientForm from './EditRecipientForm.svelte';
+  import ErrorMessage from '../../../../components/ErrorBox.svelte';
   import { userData } from '../../../../stores/userDataStore.js';
+  import ErrorBox from '../../../../components/ErrorBox.svelte';
 
   const { recipient } = $props();
   let showEditModal = $state(false);
   let editIsLoading = $state(false);
   let showDeleteModal = $state(false);
   let deleteIsLoading = $state(false);
+  let errorMessages = $state([]);
 
   async function handleEditSubmit(formData) {
     if (editIsLoading) {
       return;
     }
 
+    errorMessages = [];
     editIsLoading = true;
     const toastId = toast.loading('Submitting', { duration: Number.POSITIVE_INFINITY });
 
@@ -27,6 +31,7 @@
     if (error) {
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
       editIsLoading = false;
+      errorMessages.push('Something went wrong. Please try again later');
       return;
     }
 
@@ -39,6 +44,8 @@
     if (deleteIsLoading) {
       return;
     }
+
+    errorMessages = [];
     deleteIsLoading = true;
     const toastId = toast.loading('Deleting...', { duration: Number.POSITIVE_INFINITY });
 
@@ -46,6 +53,7 @@
 
     if (error) {
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      errorMessages.push('Something went wrong. Please try again later');
       deleteIsLoading = false;
       return;
     }
@@ -89,21 +97,33 @@
     title='Edit' 
     initialValue={recipient.name}
     onSubmit={handleEditSubmit}
-    onCancel={
-      () => showEditModal = false
-    }
+    onCancel={() => {
+      showEditModal = false;
+      errorMessages = [];
+    }}
     disabled={editIsLoading}
+    errors={errorMessages}
     />
 </Modal>
 
 <Modal bind:showModal={showDeleteModal}>
+  <!-- TODO: make error box own component -->
+  {#if errorMessages.length > 0}
+    <ErrorBox {errorMessages}/>
+  {/if}
   <div class="delete-confirmation">
     <h2>Are you sure you want to delete this recipient?</h2>
     <p class="delete-warning-description">
       this action will delete all gift-ideas and occasions, and cannot be undone
     </p>
     <div class="delete-confirmation-buttons">
-      <Button onPress={() => showDeleteModal = false} disabled={deleteIsLoading}>Cancel</Button>
+      <Button onPress={() => {
+        errorMessages = [];
+        showDeleteModal = false
+      }} 
+      disabled={deleteIsLoading}>
+        Cancel
+      </Button>
       <Button
         variant='danger' 
         onPress={handleDeletePress}

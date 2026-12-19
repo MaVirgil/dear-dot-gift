@@ -1,5 +1,5 @@
 <script>
-  import WarningIcon from 'phosphor-svelte/lib/WarningIcon';
+  import ErrorBox from '../ErrorBox.svelte';
 
   const { onSubmit, children, disabled = false, errors = [], title, ...rest} = $props();
 </script>
@@ -22,14 +22,7 @@
     }}
   >
     {#if errors.length > 0}
-    <div class="error-container">
-      {#each errors as error}
-      <div class="error">
-        <WarningIcon weight='bold'/>
-        <p>{error}</p>
-      </div>
-      {/each}
-    </div>
+      <ErrorBox errorMessages={errors}/>
     {/if}
     <div class="form-contents">
       {@render children?.()}
@@ -45,36 +38,17 @@
     border-radius: var(--rounding);
     box-sizing: border-box;
   }
+
   .form-title {
     margin: 0;
     margin-bottom: var(--gap-small);
     text-align: left;
   }
+
   .form-contents {
     display: flex;
     flex-direction: column;
     gap: 1em;
-  }
-  .error-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-normal);
-    margin-bottom: var(--gap-small);
-    border-radius: 4px;
-    background-color: var(--danger);
-    padding: var(--gap-normal) var(--gap-normal);
-  }
-
-  .error {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    gap: var(--gap-small);
-    p {
-      margin: 0;
-      color: var(--text);
-      font-size: var(--font-size-aside);
-    }
   }
 
   .error :global(svg) {

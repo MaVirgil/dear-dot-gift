@@ -10,14 +10,17 @@
   import CalendarBlankIcon from "phosphor-svelte/lib/CalendarBlankIcon";
   import { userData } from "../../../../stores/userDataStore.js";
   import EditGiftIdeaForm from "./EditGiftIdeaForm.svelte";
+  import ErrorBox from "../../../../components/ErrorBox.svelte";
 
   const { recipient, tab } = $props();
-  let selectedIdea = $state(null);
   let showEditModal = $state(false);
   let editIsLoading = $state(false);
-
+  
   let showDeleteModal = $state(false);
   let deleteIsLoading = $state(false);
+
+  let selectedIdea = $state(null);
+  let errorMessages = $state([]);
 
   const { giftIdeas, occasions } = $derived.by(() => {
     const displayGiven = tab === 'given';
@@ -44,6 +47,7 @@
       return;
     }
 
+    errorMessages = [];
     deleteIsLoading = true;
     const toastId = toast.loading('Deleting...', { duration: Number.POSITIVE_INFINITY });
 
@@ -51,6 +55,7 @@
 
     if (error) {
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      errorMessages.push('Something went wrong. Please try again later');
       deleteIsLoading = false;
       return;
     }
@@ -64,8 +69,9 @@
     if (editIsLoading) {
       return;
     }
-    editIsLoading = true;
 
+    errorMessages = [];
+    editIsLoading = true;
     const toastId = toast.loading(
       'Editing idea...', 
       { duration: Number.POSITIVE_INFINITY }
@@ -93,6 +99,7 @@
 
     if (error) {
       toast.error('An error occured, try again later', { id: toastId, duration: undefined });
+      errorMessages.push('Something went wrong. Please try again later');
       editIsLoading = false;
       return;
     }
@@ -163,14 +170,21 @@
         showDeleteModal = true;
       }}
       onSubmit={handleEdit} 
-      onCancel={() => showEditModal = false}
+      onCancel={() => {
+        showEditModal = false;
+        errorMessages = [];
+      }}
       disabled={editIsLoading}
+      errors={errorMessages}
     />
   </Modal>
 {/if}
 
 {#if showDeleteModal}
   <Modal bind:showModal={showDeleteModal}>
+    {#if errorMessages.length > 0}
+      <ErrorBox {errorMessages}/>
+    {/if}
     <div class="delete-confirmation">
       <h2>Are you sure you want to delete this idea?</h2>
       <p class="delete-warning-description">
@@ -182,6 +196,7 @@
           onPress={() => {
             showDeleteModal = false;
             showEditModal = true;
+            errorMessages = [];
           }}
         >
           Cancel

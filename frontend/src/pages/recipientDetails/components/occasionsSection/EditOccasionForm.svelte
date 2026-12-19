@@ -3,9 +3,21 @@
   import Form from "../../../../components/form/Form.svelte";
   import FormInput from "../../../../components/form/FormInput.svelte";
 
-  const { title, occasion, onCancel, onSubmit, onDeleteClick, disabled = false, errors } = $props();
+  const { 
+    title, 
+    occasion, 
+    onCancel, 
+    onSubmit, 
+    onDeleteClick, 
+    disabled = false, 
+    errors 
+  } = $props();
 
-  let { name: nameInput, date: dateInput, recurring: recurringInput } = $derived(occasion ?? {})
+  let { 
+    name: nameInput, 
+    date: dateInput, 
+    recurring: recurringInput 
+  } = $derived(occasion ?? {})
 
   async function clearInputs(callback, formData) {
     await callback(formData);

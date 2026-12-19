@@ -1,4 +1,5 @@
 <script>
+  import ErrorBox from "../../components/ErrorBox.svelte";
   import People from "./components/people/People.svelte";
   import UpcomingOccasionsCard from "./components/upcoming/UpcomingOccasions.svelte";
   import Header from "../../components/Header.svelte";
@@ -18,10 +19,7 @@
     <p>recipients loading...</p>
   {:else}
     {#if error}
-      <!-- TODO: make error-container a component -->
-      <div class="error-container">
-        <p>Error: {error}</p>
-      </div>
+      <ErrorBox errorMessages={[error.description]}/>
     {/if}
     <UpcomingOccasionsCard recipients={recipients}/>
     <People recipients={recipients}/>

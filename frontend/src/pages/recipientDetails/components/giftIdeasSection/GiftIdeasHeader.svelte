@@ -9,12 +9,14 @@
 
   let showAddModal = $state(false);
   let submitIsLoading = $state(false);
+  let errorMessages = $state([]);
 
   async function handleSubmit(formData) {
     if (submitIsLoading) {
       return;
     }
 
+    errorMessages = [];
     const toastId = toast.loading('adding idea...', { duration: Number.POSITIVE_INFINITY });
     submitIsLoading = true;
 
@@ -38,6 +40,7 @@
 
     if (error) {
       toast.error('something went wrong, please try again later', { id: toastId, duration: undefined });
+      errorMessages.push('Something went wrong. Please try again later');
       submitIsLoading = false;
       return;
     }
@@ -78,10 +81,14 @@
 <Modal bind:showModal={showAddModal}>
   <AddGiftIdeaForm
     title='Add gift idea'
-    onCancel={() => showAddModal = false}
+    onCancel={() => {
+      showAddModal = false;
+      errorMessages = [];
+    }}
     onSubmit={handleSubmit}
     disabled={submitIsLoading}
     occasions={recipient.occasions}
+    errors={errorMessages}
   />
 </Modal>
 {/if}

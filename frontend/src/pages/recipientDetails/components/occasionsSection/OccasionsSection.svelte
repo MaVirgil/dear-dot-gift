@@ -17,14 +17,19 @@
 
   let showEditOccasionModal = $state(false);
   let editOccasionIsLoading = $state(false);
+
   let showDeleteOccasionModal = $state(false);
   let deleteOccasionIsLoading = $state(false);
+
   let selectedOccasion = $state(null);
+  let errorMessages = $state([]);
 
   async function handleAddOccasion(formData) {
     if (addOccasionIsLoading) {
       return;
     }
+
+    errorMessages = [];
     addOccasionIsLoading = true;
     const toastId = toast.loading('Adding occasion...', { duration: Number.POSITIVE_INFINITY });
 
@@ -44,6 +49,7 @@
     if (error) {
       addOccasionIsLoading = false;
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      errorMessages.push('Something went wrong. Please try again later');
       return;
     }
 
@@ -56,6 +62,8 @@
     if (editOccasionIsLoading) {
       return;
     }
+
+    errorMessages = [];
     editOccasionIsLoading = true;
     const toastId = toast.loading('Saving occasion...', { duration: Number.POSITIVE_INFINITY });
 
@@ -75,6 +83,7 @@
     if (error) {
       editOccasionIsLoading = false;
       toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      errorMessages.push('Something went wrong. Please try again later');
       return;
     }
 
@@ -129,8 +138,12 @@
   <AddOccasionForm
     title='Add occasion'
     onSubmit={handleAddOccasion} 
-    onCancel={() => showAddOccasionModal = false}
+    onCancel={() => {
+      showAddOccasionModal = false;
+      errorMessages = [];
+    }}
     disabled={addOccasionIsLoading}
+    errors={errorMessages}
   />
 </Modal>
 
@@ -143,8 +156,12 @@
       showDeleteOccasionModal = true;
     }}
     onSubmit={handleEditOccasion} 
-    onCancel={() => showEditOccasionModal = false}
+    onCancel={() => {
+      showEditOccasionModal = false;
+      errorMessages = [];
+    }}
     disabled={editOccasionIsLoading}
+    errors={errorMessages}
   />
 </Modal>
 
@@ -160,6 +177,7 @@
         onPress={() => {
           showDeleteOccasionModal = false;
           showEditOccasionModal = true;
+          errorMessages = [];
         }}
       >
         Cancel
