@@ -19,7 +19,9 @@
     <p>recipients loading...</p>
   {:else}
     {#if error}
-      <ErrorBox errorMessages={[error.description]}/>
+      <div class="error-box-container">
+        <ErrorBox errorMessages={[error.description]}/>
+      </div>
     {/if}
     <UpcomingOccasionsCard recipients={recipients}/>
     <People recipients={recipients}/>
@@ -27,5 +29,7 @@
 </PageContainer>
 
 <style>
-
+  .error-box-container {
+    margin: var(--gap-large) 0 0 0;
+  }
 </style>
