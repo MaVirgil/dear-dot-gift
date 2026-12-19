@@ -12,7 +12,7 @@
 
 <!-- TODO: make into a global 'Clickable' component -->
 <button class="pill-wrapper-button" onclick={onClick}>
-  <Pill>
+  <Pill variant='primary'>
     <CalendarBlankIcon weight="light"/>
     <div class="description-container">
       <p class="description-name">{occasion.name}</p>
