@@ -1,8 +1,8 @@
 <script>
-  const { children } = $props();
+  const { variant = 'normal', children } = $props();
 </script>
 
-<div class="pill">
+<div class="pill {variant}">
   <div class="pill-content">
     {@render children?.()}
   </div>
@@ -12,6 +12,13 @@
   .pill {
     background-color: var(--surface);
     border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    padding: var(--gap-small) var(--gap-normal);
+  }
+
+  .pill.primary {
+    background-color: var(--surface);
+    border: 1px solid var(--primary-border);
     border-radius: 20px;
     padding: var(--gap-small) var(--gap-normal);
   }
