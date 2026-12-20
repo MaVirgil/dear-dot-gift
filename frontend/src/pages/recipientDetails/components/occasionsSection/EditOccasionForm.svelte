@@ -46,9 +46,7 @@
         Delete
       </Button>
       <Button
-        onPress={() => {
-          onCancel();
-        }}
+        onPress={onCancel}
         type='button'
         {disabled}
       >
