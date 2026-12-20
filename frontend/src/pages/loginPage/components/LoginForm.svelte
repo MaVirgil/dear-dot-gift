@@ -5,8 +5,6 @@
   import { Link } from 'svelte-routing';
 
   const { onSubmit, disabled = false, errors, title } = $props();  
-  let email = $state(undefined);
-  let password = $state(undefined);
 </script>
 
 <Form onSubmit={onSubmit} {disabled} {errors} title={title}>
@@ -14,7 +12,6 @@
     labelText='Email'
     name='email'
     type='email'
-    bind:bindValue={email}
     placeholder='email@example.org'
     required 
   />
@@ -23,7 +20,6 @@
     name='password'
     type='password'
     placeholder='password...'
-    bind:bindValue={password}
     required
   />
   <Button variant='primary' {disabled}>{disabled ? 'Logging in...' : 'Log in'}</Button>
