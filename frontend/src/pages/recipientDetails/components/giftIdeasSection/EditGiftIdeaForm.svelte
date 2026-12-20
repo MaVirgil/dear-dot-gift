@@ -4,8 +4,6 @@
   import Button from "../../../../components/Button.svelte";
 
   const { title, onCancel, occasions, giftIdea, onSubmit, onDeleteClick, disabled = false, errors } = $props();
-
-  let { occasionIds, } = $derived(giftIdea);
 </script>
 
 <div class="form-container">
@@ -32,7 +30,7 @@
             name='occasionIds'
             labelText={occasion.name}
             value={occasion.id}
-            checked={occasionIds.includes(occasion.id)}
+            checked={giftIdea.occasionIds.includes(occasion.id)}
           />
         {/each}
       </fieldset>
