@@ -31,7 +31,7 @@
       required
     />
     <FormInput
-      value={occasion.recurring}
+      checked={occasion.recurring}
       name='recurring'
       labelText='Recurring?'
       type='checkbox'
