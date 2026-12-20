@@ -134,64 +134,71 @@
   </div>
 </div>
 
-<Modal bind:showModal={showAddOccasionModal}>
-  <AddOccasionForm
-    title='Add occasion'
-    onSubmit={handleAddOccasion} 
-    onCancel={() => {
-      showAddOccasionModal = false;
-      errorMessages = [];
-    }}
-    disabled={addOccasionIsLoading}
-    errors={errorMessages}
-  />
-</Modal>
+{#if showAddOccasionModal}
+  <Modal bind:showModal={showAddOccasionModal}>
+    <AddOccasionForm
+      title='Add occasion'
+      onSubmit={handleAddOccasion} 
+      onCancel={() => {
+        showAddOccasionModal = false;
+        errorMessages = [];
+      }}
+      disabled={addOccasionIsLoading}
+      errors={errorMessages}
+    />
+  </Modal>
+{/if}
 
-<Modal bind:showModal={showEditOccasionModal}>
-  <EditOccasionForm
-    occasion={selectedOccasion}
-    title='Edit occasion'
-    onDeleteClick={() => {
-      showEditOccasionModal = false;
-      showDeleteOccasionModal = true;
-    }}
-    onSubmit={handleEditOccasion} 
-    onCancel={() => {
-      showEditOccasionModal = false;
-      errorMessages = [];
-    }}
-    disabled={editOccasionIsLoading}
-    errors={errorMessages}
-  />
-</Modal>
+{#if showEditOccasionModal}
+  <Modal bind:showModal={showEditOccasionModal}>
+    <EditOccasionForm
+      occasion={selectedOccasion}
+      title='Edit occasion'
+      onDeleteClick={() => {
+        showEditOccasionModal = false;
+        showDeleteOccasionModal = true;
+      }}
+      onSubmit={handleEditOccasion} 
+      onCancel={() => {
+        showEditOccasionModal = false;
+        errorMessages = [];
+      }}
+      disabled={editOccasionIsLoading}
+      errors={errorMessages}
+    />
+  </Modal>
+{/if}
 
-<Modal bind:showModal={showDeleteOccasionModal}>
-  <div class="delete-confirmation">
-    <h2>Are you sure you want to delete this occasion?</h2>
-    <p class="delete-warning-description">
-      This action cannot be undone
-    </p>
-    <div class="delete-confirmation-buttons">
-      <Button
-        disabled={deleteOccasionIsLoading}
-        onPress={() => {
-          showDeleteOccasionModal = false;
-          showEditOccasionModal = true;
-          errorMessages = [];
-        }}
-      >
-        Cancel
-      </Button>
-      <Button
-        disabled={deleteOccasionIsLoading}
-        variant='danger'
-        onPress={handleDeleteOccasion}
-      >
-        {deleteOccasionIsLoading ? 'Deleting...' : 'Delete'}
-      </Button>
+
+{#if showDeleteOccasionModal}
+  <Modal bind:showModal={showDeleteOccasionModal}>
+    <div class="delete-confirmation">
+      <h2>Are you sure you want to delete this occasion?</h2>
+      <p class="delete-warning-description">
+        This action cannot be undone
+      </p>
+      <div class="delete-confirmation-buttons">
+        <Button
+          disabled={deleteOccasionIsLoading}
+          onPress={() => {
+            showDeleteOccasionModal = false;
+            showEditOccasionModal = true;
+            errorMessages = [];
+          }}
+        >
+          Cancel
+        </Button>
+        <Button
+          disabled={deleteOccasionIsLoading}
+          variant='danger'
+          onPress={handleDeleteOccasion}
+        >
+          {deleteOccasionIsLoading ? 'Deleting...' : 'Delete'}
+        </Button>
+      </div>
     </div>
-  </div>
-</Modal>
+  </Modal>
+{/if}
 
 
 

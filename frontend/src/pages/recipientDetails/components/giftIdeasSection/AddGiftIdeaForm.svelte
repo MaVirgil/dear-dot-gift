@@ -5,22 +5,17 @@
 
   const { title, onCancel, occasions, onSubmit, disabled = false, errors } = $props();
 
-  let nameInput = $state();
-  let noteInput = $state();
-
 </script>
 
 <div class="form-container">
   <Form {title} {onSubmit} {disabled} {errors}>
     <FormInput 
-      bind:bindValue={nameInput}
       name='name'
       labelText='Name'
       type='text'
       required
     />
     <FormInput 
-      bind:bindValue={noteInput}
       name='note'
       labelText='Note (optional)'
       type='text'

@@ -91,49 +91,51 @@
   </div>
 </div>
 
-<!-- TODO: move these modals to own components? -->
-<Modal bind:showModal={showEditModal}>
-  <EditRecipientForm
-    title='Edit' 
-    initialValue={recipient.name}
-    onSubmit={handleEditSubmit}
-    onCancel={() => {
-      showEditModal = false;
-      errorMessages = [];
-    }}
-    disabled={editIsLoading}
-    errors={errorMessages}
-    />
-</Modal>
-
-<Modal bind:showModal={showDeleteModal}>
-  <!-- TODO: make error box own component -->
-  {#if errorMessages.length > 0}
-    <ErrorBox {errorMessages}/>
-  {/if}
-  <div class="delete-confirmation">
-    <h2>Are you sure you want to delete this recipient?</h2>
-    <p class="delete-warning-description">
-      this action will delete all gift-ideas and occasions, and cannot be undone
-    </p>
-    <div class="delete-confirmation-buttons">
-      <Button onPress={() => {
+{#if showEditModal}
+  <Modal bind:showModal={showEditModal}>
+    <EditRecipientForm
+      title='Edit' 
+      initialValue={recipient.name}
+      onSubmit={handleEditSubmit}
+      onCancel={() => {
+        showEditModal = false;
         errorMessages = [];
-        showDeleteModal = false
-      }} 
-      disabled={deleteIsLoading}>
-        Cancel
-      </Button>
-      <Button
-        variant='danger' 
-        onPress={handleDeletePress}
-        disabled={deleteIsLoading}
-      >
-        {deleteIsLoading ? 'Confirming...' : 'Confirm'}
-      </Button>
+      }}
+      disabled={editIsLoading}
+      errors={errorMessages}
+      />
+  </Modal>
+{/if}
+
+{#if showDeleteModal}
+  <Modal bind:showModal={showDeleteModal}>
+    {#if errorMessages.length > 0}
+      <ErrorBox {errorMessages}/>
+    {/if}
+    <div class="delete-confirmation">
+      <h2>Are you sure you want to delete this recipient?</h2>
+      <p class="delete-warning-description">
+        this action will delete all gift-ideas and occasions, and cannot be undone
+      </p>
+      <div class="delete-confirmation-buttons">
+        <Button onPress={() => {
+          errorMessages = [];
+          showDeleteModal = false
+        }} 
+        disabled={deleteIsLoading}>
+          Cancel
+        </Button>
+        <Button
+          variant='danger' 
+          onPress={handleDeletePress}
+          disabled={deleteIsLoading}
+        >
+          {deleteIsLoading ? 'Confirming...' : 'Confirm'}
+        </Button>
+      </div>
     </div>
-  </div>
-</Modal>
+  </Modal>
+{/if}
 
 <style>
   .container {

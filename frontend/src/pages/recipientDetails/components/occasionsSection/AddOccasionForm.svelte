@@ -5,36 +5,23 @@
 
   const { title, onCancel, onSubmit, disabled = false, errors } = $props();
 
-  let nameInput = $state();
-  let dateInput = $state();
-  let recurringInput = $state(true);
-
-  async function clearInputs(callback, formData) {
-    await callback(formData);
-    nameInput = undefined;
-    dateInput = undefined;
-    recurringInput = true;
-  }
 </script>
 
 <div class="form-container">
-  <Form {title} onSubmit={async (formData) => clearInputs(onSubmit, formData)} {disabled} {errors}>
+  <Form {title} onSubmit={onSubmit} {disabled} {errors}>
     <FormInput 
-      bind:bindValue={nameInput}
       name='name'
       labelText='Name'
       type='text'
       required
     />
     <FormInput 
-      bind:bindValue={dateInput}
       name='date'
       labelText='Date'
       type='date'
       required
     />
     <FormInput 
-      bind:bindValue={recurringInput}
       name='recurring'
       labelText='Recurring?'
       type='checkbox'
@@ -42,9 +29,6 @@
     <div class="buttons-container">
       <Button
         onPress={() => {
-          nameInput = undefined;
-          dateInput = undefined;
-          recurringInput = true;
           onCancel();
         }}
         type='button' {disabled}

@@ -5,14 +5,12 @@
 
   const { title, onCancel, initialValue, onSubmit, disabled = false, errors } = $props();
 
-  // TODO: look into alternatives to mutating derived value (although it works for now)
-  let nameInput = $derived(initialValue);
 </script>
 
 <div class="form-container">
   <Form {title} {onSubmit} {disabled} {errors}>
     <FormInput 
-      bind:bindValue={nameInput}
+      value={initialValue}
       name='name'
       labelText='Name'
       type='text'
@@ -21,7 +19,6 @@
     <div class="buttons-container">
       <Button
         onPress={() => {
-          nameInput = initialValue;
           onCancel();
         }}
         type='button' {disabled}

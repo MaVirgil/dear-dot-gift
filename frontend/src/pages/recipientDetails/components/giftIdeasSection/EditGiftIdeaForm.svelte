@@ -5,21 +5,26 @@
 
   const { title, onCancel, occasions, giftIdea, onSubmit, onDeleteClick, disabled = false, errors } = $props();
 
-  let { name: nameInput, note: noteInput, occasionIds, given: givenInput } = $derived(giftIdea);
+  let { 
+    name, 
+    note,
+    occasionIds, 
+    given: givenInput 
+  } = $derived(giftIdea);
 
 </script>
 
 <div class="form-container">
   <Form {title} {onSubmit} {disabled} {errors}>
-    <FormInput 
-      bind:bindValue={nameInput}
+    <FormInput
+      value={name}
       name='name'
       labelText='Name'
       type='text'
       required
     />
     <FormInput 
-      bind:bindValue={noteInput}
+      value={note}
       name='note'
       labelText='Note (optional)'
       type='text'

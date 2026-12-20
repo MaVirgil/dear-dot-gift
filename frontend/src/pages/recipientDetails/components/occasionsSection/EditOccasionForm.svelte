@@ -12,39 +12,26 @@
     disabled = false, 
     errors 
   } = $props();
-
-  let { 
-    name: nameInput, 
-    date: dateInput, 
-    recurring: recurringInput 
-  } = $derived(occasion ?? {})
-
-  async function clearInputs(callback, formData) {
-    await callback(formData);
-    nameInput = undefined;
-    dateInput = undefined;
-    recurringInput = undefined;
-  }
 </script>
 
 <div class="form-container">
-  <Form {title} onSubmit={async(formData) => clearInputs(onSubmit, formData)} {disabled} {errors}>
-    <FormInput 
-      bind:bindValue={nameInput}
+  <Form {title} onSubmit={onSubmit} {disabled} {errors}>
+    <FormInput
+      value={occasion.name}
       name='name'
       labelText='Name'
       type='text'
       required
     />
-    <FormInput 
-      bind:bindValue={dateInput}
+    <FormInput
+      value={occasion.date}
       name='date'
       labelText='Date'
       type='date'
       required
     />
-    <FormInput 
-      bind:bindValue={recurringInput}
+    <FormInput
+      value={occasion.recurring}
       name='recurring'
       labelText='Recurring?'
       type='checkbox'
@@ -60,9 +47,6 @@
       </Button>
       <Button
         onPress={() => {
-          nameInput = undefined;
-          dateInput = undefined;
-          recurringInput = undefined;
           onCancel();
         }}
         type='button'

@@ -54,17 +54,19 @@
   <PeopleCard {recipients}/>
 </div>
 
-<Modal bind:showModal>
-  <div class="person-form-container">
-    <AddPersonForm
-      title='Add Person'
-      onCancel={handleAddPersonCancel}
-      onSubmit={handlePersonSubmit}
-      disabled={addPersonIsLoading}
-      errors={submitErrors}
-    />
-  </div>
-</Modal>
+{#if showModal}
+  <Modal bind:showModal>
+    <div class="person-form-container">
+      <AddPersonForm
+        title='Add Person'
+        onCancel={handleAddPersonCancel}
+        onSubmit={handlePersonSubmit}
+        disabled={addPersonIsLoading}
+        errors={submitErrors}
+      />
+    </div>
+  </Modal>
+{/if}
 
 <style>
  .card-container {
