@@ -18,7 +18,7 @@
     />
     <div class="buttons-container">
       <Button
-        onPress={oncancel}
+        onPress={onCancel}
         type='button' {disabled}
       >
         Cancel
