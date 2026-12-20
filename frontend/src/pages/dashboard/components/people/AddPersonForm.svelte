@@ -7,7 +7,7 @@
 
 </script>
 
-<Form title={title} onSubmit={onSubmit} {errors}>
+<Form {title} {onSubmit} {errors} {disabled}>
   <FormInput labelText='name' name='name' required/>
   <div class="buttons-container">
     <Button onPress={onCancel} type='button' {disabled}>
