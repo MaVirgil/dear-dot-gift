@@ -36,7 +36,7 @@
       </fieldset>
     {/if}
     <FormInput 
-      value={giftIdea.given}
+      checked={giftIdea.given}
       name='given'
       labelText='given'
       type='checkbox'
