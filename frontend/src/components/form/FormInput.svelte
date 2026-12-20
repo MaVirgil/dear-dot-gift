@@ -1,5 +1,5 @@
 <script>
-  let { labelText, name, bindValue = $bindable(), type = 'text', ...rest } = $props();
+  let { labelText, name, type = 'text', ...rest } = $props();
   const id = $props.id();
 </script>
 
@@ -13,7 +13,6 @@
       id="{id}-input"
       type='checkbox'
       name={name}
-      bind:checked={bindValue}
       class="checkbox"
     />
   {:else}
@@ -22,7 +21,6 @@
       id="{id}-input"
       type={type}
       name={name}
-      bind:value={bindValue}
     />
   {/if}
 </div>
