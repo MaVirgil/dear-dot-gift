@@ -14,6 +14,7 @@ import giftIdeasRouter from './routers/giftIdeas.router.js';
 import sessionsService from './services/sessions.service.js';
 import { initSocket } from './lib/sockets.js';
 import { errorHandler } from './routers/middleware/errorHandler.js';
+import { rateLimiter } from './routers/middleware/rateLimiter.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -23,6 +24,8 @@ const DIST_PATH = path.resolve(import.meta.dirname, '../frontend/dist');
 if (config.MODE !== 'prod') {
   app.use(monitor);
 }
+
+app.use('/api', rateLimiter(5));
 
 app.use(
   session,
@@ -34,6 +37,7 @@ app.use(
   occasionsRouter,
   giftIdeasRouter,
 );
+
 
 app.get('/api/health', (req, res) => res.send({ data: 'OK' }));
 

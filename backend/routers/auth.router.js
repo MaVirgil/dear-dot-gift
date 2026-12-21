@@ -6,7 +6,10 @@ import sockets from '../lib/sockets.js';
 import authService from '../services/auth.service.js';
 import requireAuth from './middleware/requireAuth.js';
 import usersService from '../services/users.service.js';
+import { rateLimiter } from './middleware/rateLimiter.js';
 const router = Router();
+
+router.use(rateLimiter(2, (req) => req.body.email));
 
 router.post(
   '/api/auth/login',

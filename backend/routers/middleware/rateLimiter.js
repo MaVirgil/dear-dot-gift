@@ -1,0 +1,32 @@
+import errors from "../../lib/errors.js";
+
+const ONE_MINUTE_MS = 20 * 1000;
+
+export function rateLimiter(maxRequestsPerMinute, customKeyFunction) {
+  const limiterMap = new Map();
+
+  
+  return (req, res, next) => {
+    const mapKey = customKeyFunction?.(req) ?? req.ip;
+    const target = limiterMap.get(mapKey);
+
+    if (!target) {
+      setTimeout(
+        () => {
+          limiterMap.delete(mapKey);
+        },
+        ONE_MINUTE_MS
+      )
+    }
+
+    const currentValue = target ?? 0;
+    
+    if (currentValue >= maxRequestsPerMinute) {
+      const { httpCode, body } = errors.TOO_MANY_REQUESTS();
+      return res.status(httpCode).send(body);
+    }
+
+    limiterMap.set(mapKey, currentValue + 1);
+    next();
+  }
+}

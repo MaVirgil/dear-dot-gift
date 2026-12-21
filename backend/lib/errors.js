@@ -11,7 +11,14 @@ export default {
       error: 'bad_request',
       description: `request could not be processed: ${message}`,
     },
-    httpCode: code
+    httpCode: code,
+  }),
+  TOO_MANY_REQUESTS: () => ({
+    body: {
+      error: 'too_many_requests',
+      description: `you're doing that too much`,
+    },
+    httpCode: 429,
   }),
   INVALID_REQUEST: (details, source = 'content') => ({
     body: {
