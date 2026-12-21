@@ -9,6 +9,7 @@
 
 <style>
   button {
+    cursor: pointer;
     border: 1px solid;
     border-color: var(--surface-border);
     height: 43px;
@@ -51,7 +52,6 @@
     margin: 0;
     padding: 0;
     height: unset;
-    cursor: pointer;
     .btn-label {
       color: var(--primary);
     }
