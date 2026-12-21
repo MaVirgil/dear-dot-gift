@@ -1,6 +1,6 @@
 import errors from "../../lib/errors.js";
 
-const ONE_MINUTE_MS = 20 * 1000;
+const ONE_MINUTE_MS = 60 * 1000;
 
 export function rateLimiter(maxRequestsPerMinute, customKeyFunction, excludePaths = []) {
   const limiterMap = new Map();
