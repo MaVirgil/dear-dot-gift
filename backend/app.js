@@ -14,7 +14,6 @@ import giftIdeasRouter from './routers/giftIdeas.router.js';
 import sessionsService from './services/sessions.service.js';
 import { initSocket } from './lib/sockets.js';
 import { errorHandler } from './routers/middleware/errorHandler.js';
-import { rateLimiter } from './routers/middleware/rateLimiter.js';
 
 const app = express();
 app.disable('x-powered-by');
