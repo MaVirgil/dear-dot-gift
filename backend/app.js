@@ -25,8 +25,6 @@ if (config.MODE !== 'prod') {
   app.use(monitor);
 }
 
-app.use('/api', rateLimiter(5));
-
 app.use(
   session,
   express.json(),
@@ -37,7 +35,6 @@ app.use(
   occasionsRouter,
   giftIdeasRouter,
 );
-
 
 app.get('/api/health', (req, res) => res.send({ data: 'OK' }));
 
