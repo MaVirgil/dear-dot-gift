@@ -7,7 +7,7 @@ const SESSION_MAX_AGE =
 
 const config = {
   PORT: Number(process.env.PORT) || 8080,
-  MODE: process.env.MODE,
+  MODE,
   SESSION_SECRET: process.env.SESSION_SECRET,
   SESSION_MAX_AGE,
   RESEND_KEY: process.env.RESEND_KEY,
