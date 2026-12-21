@@ -2,6 +2,7 @@ import errors from "../../lib/errors.js";
 
 const ONE_MINUTE_MS = 60 * 1000;
 
+// TODO: make options into an object, and implement top-level ip-based rate limiter in app.js
 export function rateLimiter(maxRequestsPerMinute, customKeyFunction, excludePaths = []) {
   const limiterMap = new Map();
 
