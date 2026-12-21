@@ -40,8 +40,8 @@ router.post(
 
 router.post(
   '/api/auth/register',
-  authLimiter,
   validateBody(userRegisterSchema),
+  authLimiter,
   async (req, res) => {
     const { data, error } = await authService.register(req.body);
 
