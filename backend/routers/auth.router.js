@@ -9,7 +9,7 @@ import usersService from '../services/users.service.js';
 import { rateLimiter } from './middleware/rateLimiter.js';
 const router = Router();
 
-const authLimiter = rateLimiter(2, (req) => req.body.email);
+const authLimiter = rateLimiter(10, (req) => req.body.email);
 
 router.post(
   '/api/auth/login',
@@ -40,8 +40,8 @@ router.post(
 
 router.post(
   '/api/auth/register',
-  validateBody(userRegisterSchema),
   authLimiter,
+  validateBody(userRegisterSchema),
   async (req, res) => {
     const { data, error } = await authService.register(req.body);
 
