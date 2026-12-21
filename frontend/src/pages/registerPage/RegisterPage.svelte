@@ -15,7 +15,6 @@
       return;
     }
 
-    errorMessages = [];
     registerLoading = true;
     
     const email = formData.get('email');
@@ -25,6 +24,7 @@
     const lastName = formData.get('lastName');
     
     if (password !== passwordRepeated) {
+      errorMessages = [];
       errorMessages.push('passwords must match');
       registerLoading = false;
       return;
@@ -39,15 +39,20 @@
       lastName,
     );
 
+    errorMessages = [];
     if (error) {
-      if (error.error === 'validation_failed' || 'email_taken') {
+      if (error.error === 'validation_failed' || error.error === 'email_taken') {
         toast.error('Invalid input', { id: toastId, duration: undefined }); 
         Object.entries(error.fields)
           .forEach(([key, value]) => errorMessages.push(`${key} ${value}`));
+      } else if(error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
       } else {
         toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
         errorMessages.push('Something went wrong. Please try again later');
       }
+
       registerLoading = false;
       return;
     }

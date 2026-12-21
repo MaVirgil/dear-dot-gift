@@ -9,7 +9,7 @@
   const { recipients } = $props();
 
   let addPersonIsLoading = $state(false);
-  let submitErrors = $state([]);
+  let errorMessages = $state([]);
   let showModal = $state(false);
 
   function handleAddPerson() {
@@ -21,15 +21,21 @@
       return;
     }
 
-    submitErrors = [];
     const toastId = toast.loading('Adding person...', { duration: Number.POSITIVE_INFINITY });
     addPersonIsLoading = true;
     const name = formData.get('name');
     const { data, error } = await userData.addRecipient(name);
-
+    
+    errorMessages = [];
     if (error) {
-      toast.error('Something went wrong', { id: toastId, duration: undefined });
-      submitErrors.push('Something went wrong. Please try again later');
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+      
       addPersonIsLoading = false;
       return;
     }
@@ -62,7 +68,7 @@
         onCancel={handleAddPersonCancel}
         onSubmit={handlePersonSubmit}
         disabled={addPersonIsLoading}
-        errors={submitErrors}
+        errors={errorMessages}
       />
     </div>
   </Modal>

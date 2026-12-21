@@ -47,15 +47,22 @@
       return;
     }
 
-    errorMessages = [];
+
     deleteIsLoading = true;
     const toastId = toast.loading('Deleting...', { duration: Number.POSITIVE_INFINITY });
 
     const { data, error } = await userData.deleteGiftIdea(selectedIdea.id);
-
+    
+    errorMessages = [];
     if (error) {
-      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
-      errorMessages.push('Something went wrong. Please try again later');
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+
       deleteIsLoading = false;
       return;
     }
@@ -70,7 +77,6 @@
       return;
     }
 
-    errorMessages = [];
     editIsLoading = true;
     const toastId = toast.loading(
       'Editing idea...', 
@@ -97,9 +103,16 @@
       selectedIdea.id
     );
 
+    errorMessages = [];
     if (error) {
-      toast.error('An error occured, try again later', { id: toastId, duration: undefined });
-      errorMessages.push('Something went wrong. Please try again later');
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+      
       editIsLoading = false;
       return;
     }

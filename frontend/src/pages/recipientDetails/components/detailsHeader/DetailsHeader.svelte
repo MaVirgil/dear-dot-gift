@@ -21,17 +21,23 @@
       return;
     }
 
-    errorMessages = [];
     editIsLoading = true;
     const toastId = toast.loading('Submitting', { duration: Number.POSITIVE_INFINITY });
-
+    
     const formName = formData.get('name');
     const { data, error } = await userData.editRecipient(formName, recipient.id);
-
+    
+    errorMessages = [];
     if (error) {
-      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+      
       editIsLoading = false;
-      errorMessages.push('Something went wrong. Please try again later');
       return;
     }
 
@@ -45,15 +51,21 @@
       return;
     }
 
-    errorMessages = [];
     deleteIsLoading = true;
     const toastId = toast.loading('Deleting...', { duration: Number.POSITIVE_INFINITY });
-
+    
     const { data, error } = await userData.deleteRecipient(recipient.id);
-
+    
+    errorMessages = [];
     if (error) {
-      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
-      errorMessages.push('Something went wrong. Please try again later');
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+
       deleteIsLoading = false;
       return;
     }

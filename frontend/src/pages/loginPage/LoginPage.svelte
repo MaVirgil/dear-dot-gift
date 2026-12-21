@@ -14,18 +14,17 @@
       return;
     }
 
-    errorMessages = [];
-    
     loginLoading = true;
     const toastId = toast.loading('Loggin in...', { duration: Number.POSITIVE_INFINITY});
-
+    
     const email = formData.get('email');
     const password = formData.get('password');
     const { data, error } = await auth.login(email, password);
-
+    
+    errorMessages = [];
     if (error) {
-      if (error.error === 'invalid_credentials') {
-        toast.error('Invalid credentials', { id: toastId, duration: undefined });
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
         errorMessages.push(error.description);
       } else {
         toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });

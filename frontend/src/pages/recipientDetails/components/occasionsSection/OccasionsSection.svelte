@@ -29,7 +29,6 @@
       return;
     }
 
-    errorMessages = [];
     addOccasionIsLoading = true;
     const toastId = toast.loading('Adding occasion...', { duration: Number.POSITIVE_INFINITY });
 
@@ -46,10 +45,17 @@
       recipient.id,
     );
 
+    errorMessages = [];
     if (error) {
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+
       addOccasionIsLoading = false;
-      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
-      errorMessages.push('Something went wrong. Please try again later');
       return;
     }
 
@@ -63,7 +69,6 @@
       return;
     }
 
-    errorMessages = [];
     editOccasionIsLoading = true;
     const toastId = toast.loading('Saving occasion...', { duration: Number.POSITIVE_INFINITY });
 
@@ -80,10 +85,17 @@
       selectedOccasion.id,
     )
 
+    errorMessages = [];
     if (error) {
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+
       editOccasionIsLoading = false;
-      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
-      errorMessages.push('Something went wrong. Please try again later');
       return;
     }
 
@@ -102,7 +114,14 @@
     const { data, error } = await userData.deleteOccasion(selectedOccasion.id);
 
     if (error) {
-      toast.error('An error occured, please try again later', { id: toastId, duration: undefined });
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+      
       deleteOccasionIsLoading = false;
       return;
     }

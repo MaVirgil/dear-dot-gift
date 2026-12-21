@@ -16,7 +16,6 @@
       return;
     }
 
-    errorMessages = [];
     const toastId = toast.loading('adding idea...', { duration: Number.POSITIVE_INFINITY });
     submitIsLoading = true;
 
@@ -38,9 +37,16 @@
       recipient.id
     );
 
+    errorMessages = [];
     if (error) {
-      toast.error('something went wrong, please try again later', { id: toastId, duration: undefined });
-      errorMessages.push('Something went wrong. Please try again later');
+      if (error.description) {
+        toast.error(error.description, { id: toastId, duration: undefined });
+        errorMessages.push(error.description);
+      } else {
+        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+        errorMessages.push('Something went wrong. Please try again later');
+      }
+      
       submitIsLoading = false;
       return;
     }
