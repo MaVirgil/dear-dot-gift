@@ -9,7 +9,7 @@ export function rateLimiter(maxRequestsPerMinute, customKeyFunction, excludePath
   return (req, res, next) => {
 
     if (excludePaths.includes(req.path)) {
-      next();
+      return next();
     }
 
     const mapKey = customKeyFunction?.(req) ?? req.ip;
