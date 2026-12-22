@@ -11,6 +11,7 @@ export function formatErrors(error) {
     }
     case 'email_taken': {
       errorMessages = [error.description];
+      break;
     }
     case 'validation_failed': {
       errorMessages = Object.entries(error.fields).map(
