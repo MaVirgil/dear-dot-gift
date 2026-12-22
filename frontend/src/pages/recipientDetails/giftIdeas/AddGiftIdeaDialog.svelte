@@ -5,7 +5,7 @@
   import { userData } from "../../../stores/userDataStore.js";
   import { mapErrors } from "../../../lib/mapErrors.js";
 
-  const { onSucess, onCancel, recipient } = $props();
+  const { onSuccess, onCancel, recipient } = $props();
 
   let isLoading = $state(false);
   let errorMessages = $state([]);
@@ -42,7 +42,7 @@
 
     toast.success('Added gift idea', { id: toastId, duration: undefined });
     isLoading = false;
-    onSucess();
+    onSuccess();
   }
 </script>
 

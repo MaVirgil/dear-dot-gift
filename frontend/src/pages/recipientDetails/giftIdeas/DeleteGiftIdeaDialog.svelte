@@ -6,7 +6,7 @@
   import { userData } from "../../../stores/userDataStore.js";
   import { mapErrors } from "../../../lib/mapErrors.js";
 
-  const { onSucess, onCancel, onGoBack, selectedIdea } = $props();
+  const { onSuccess, onCancel, onGoBack, selectedIdea } = $props();
 
   let isLoading = $state(false);
   let errorMessages = $state([]);
@@ -31,7 +31,7 @@
 
     toast.success('Deleted', { id: toastId, duration: undefined });
     isLoading = false;
-    onSucess();
+    onSuccess();
   }
 </script>
 
