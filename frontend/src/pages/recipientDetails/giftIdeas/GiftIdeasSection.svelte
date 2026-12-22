@@ -31,7 +31,7 @@
 {#if openDialog === 'add'}
   <AddGiftIdeaDialog
     {recipient}
-    onSucces={() => openDialog = null}
+    onSucess={() => openDialog = null}
     onCancel={() => openDialog = null}
 
   />
@@ -40,7 +40,7 @@
 {#if openDialog === 'edit'}
   <EditGiftIdeaDialog 
     {recipient}
-    onSucces={() => openDialog = null}
+    onSucess={() => openDialog = null}
     onCancel={() => openDialog = null}
     onDeleteClick={() => openDialog = 'delete'}
     toEdit = {selectedIdea}
@@ -49,7 +49,7 @@
 
 {#if openDialog === 'delete'}
   <DeleteGiftIdeaDialog 
-    onSucces={() => openDialog = null}
+    onSucess={() => openDialog = null}
     onCancel={() => openDialog = null}
     onGoBack={() => openDialog = 'edit'}
     selectedIdea={selectedIdea}

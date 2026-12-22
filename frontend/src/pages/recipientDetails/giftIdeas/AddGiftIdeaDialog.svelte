@@ -1,10 +1,11 @@
 <script>
   import { toast } from "svelte-sonner";
   import Modal from "../../../components/Modal.svelte";
+  import GiftIdeaForm from "./GiftIdeaForm.svelte";
   import { userData } from "../../../stores/userDataStore.js";
   import { mapErrors } from "../../../lib/mapErrors.js";
 
-  const { onSucces, onCancel, recipient } = $props();
+  const { onSucess, onCancel, recipient } = $props();
 
   let isLoading = $state(false);
   let errorMessages = $state([]);
@@ -41,12 +42,12 @@
 
     toast.success('Added gift idea', { id: toastId, duration: undefined });
     isLoading = false;
-    onSucces();
+    onSucess();
   }
 </script>
 
 <Modal onClose={onCancel}>
-  <AddGiftIdeaForm
+  <GiftIdeaForm
     title='Add gift idea'
     {onCancel}
     onSubmit={handleSubmit}

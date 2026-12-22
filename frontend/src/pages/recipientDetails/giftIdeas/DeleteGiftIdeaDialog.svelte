@@ -4,42 +4,50 @@
   import ErrorBox from "../../../components/ErrorBox.svelte";
   import Modal from "../../../components/Modal.svelte";
   import { userData } from "../../../stores/userDataStore.js";
-  import { formatErrors } from "../../../lib/mapErrors.js";
-mapErrors
-  const { onSucces, onCancel, onGoBack, selectedIdea } = $props();
+  import { mapErrors } from "../../../lib/mapErrors.js";
+
+  const { onSucess, onCancel, onGoBack, selectedIdea } = $props();
 
   let isLoading = $state(false);
   let errorMessages = $state([]);
 
   async function handleDelete() {
     isLoading = true;
-    const toastId = toast.loading('Deleting...', { duration: Number.POSITIVE_INFINITY });
+
+    const toastId = toast.loading(
+      'Deleting...', 
+      { duration: Number.POSITIVE_INFINITY }
+    );
 
     const { data, error } = await userData.deleteGiftIdea(selectedIdea.id);
-    
     errorMessages = [];
+
     if (error) {
-      errorMessages = formatErrors(error);
+      errorMessages = mapErrors(error);
       toast.error('couldn\'t delete gift idea', { id: toastId, duration: undefined });
       isLoading = false;
-      return;mapErrors
+      return;
     }
 
     toast.success('Deleted', { id: toastId, duration: undefined });
     isLoading = false;
-    onSucces();
+    onSucess();
   }
 </script>
 
   <Modal onClose={onCancel}>
+
     {#if errorMessages.length > 0}
       <ErrorBox {errorMessages}/>
     {/if}
+
     <div class="delete-confirmation">
+
       <h2>Are you sure you want to delete this idea?</h2>
       <p class="delete-warning-description">
         This action cannot be undone
       </p>
+
       <div class="delete-confirmation-buttons">
         <Button
           disabled={isLoading}
@@ -55,6 +63,7 @@ mapErrors
           {isLoading ? 'Deleting...' : 'Delete'}
         </Button>
       </div>
+      
     </div>
   </Modal>
 

@@ -5,7 +5,7 @@
   import { userData } from "../../../stores/userDataStore.js";
   import { mapErrors } from "../../../lib/mapErrors.js";
 
-  const { onSucces, onDeleteClick, onCancel, recipient, toEdit } = $props();
+  const { onSucess, onDeleteClick, onCancel, recipient, toEdit } = $props();
 
   let isLoading = $state(false);
   let errorMessages = $state([]);
@@ -48,7 +48,7 @@
 
     toast.success('Idea was edited', { id: toastId, duration: undefined });
     isLoading = false;
-    onSucces();
+    onSucess();
   }
 </script>
 
