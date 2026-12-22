@@ -51,7 +51,7 @@
       <div class="delete-confirmation-buttons">
         <Button
           disabled={isLoading}
-          onPress={() => onGoBack()}
+          onPress={onGoBack}
         >
           Back
         </Button>
