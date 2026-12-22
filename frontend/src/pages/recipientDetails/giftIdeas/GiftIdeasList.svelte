@@ -60,7 +60,7 @@
           {/if}
           {#if giftIdea.forOccasions.length > 0}
             <div class="occasions-container">
-              {#each giftIdea.forOccasions as forOccasion}
+              {#each giftIdea.forOccasions as forOccasion (forOccasion.id)}
                 <Pill>
                   <CalendarBlankIcon weight="light" size={16}/>
                   <p class="occasion-name">{forOccasion.name}</p>
