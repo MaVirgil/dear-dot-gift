@@ -21,109 +21,68 @@ function userDataStore() {
     set({ loading: true, error: null, recipients: null });
   }
 
-  // TODO: refactor all of these crud functions to call same helper function
   async function addRecipient(name) {
-    const { data, error } = await userDataFetch.postRecipient({ name: name });
-    
-    if (error) {
-      return { data: null, error }
-    }
-  
-    await load();
-    return { data, error: null }
+    return await runFunction(
+      async () => await userDataFetch.postRecipient({ name: name })
+    );
   }
 
   async function editRecipient(name, id) {
-    const { data, error } = await userDataFetch.patchRecipient(
-      { name },
-      id,
+    return await runFunction(
+      async () => await userDataFetch.patchRecipient({ name }, id),
     );
-
-    if (error) {
-      return { data: null, error };
-    }
-
-    await load();
-    return { data, error: null };
   }
 
   async function deleteRecipient(id) {
-    const { data, error } = await userDataFetch.deleteRecipient(id);
-
-    if (error) {
-      return { data: null, error };
-    }
-
-    await load();
-    return { data, error: null };
+    return await runFunction(
+      async () => await userDataFetch.deleteRecipient(id)
+    );
   }
 
   async function addOccasion(occasion, recipientId) {
-    const { data, error } = await userDataFetch.postOccasion(occasion, recipientId);
-
-    if (error) {
-      return { data: null, error };
-    }
-
-    await load();
-    return { data, error: null };
+    return await runFunction(
+      async () => await userDataFetch.postOccasion(occasion, recipientId)
+    );
   }
 
   async function editOccasion(occasion, id) {
-    const { data, error } = await userDataFetch.patchOccasion(occasion, id);
-
-    if (error) {
-      return { data: null, error };
-    }
-
-    await load();
-    return { data, error: null };
+    return await runFunction(
+      async () => await userDataFetch.patchOccasion(occasion, id)
+    );
   }
 
   async function deleteOccasion(id) {
-    const { data, error } = await userDataFetch.deleteOccasion(id);
-
-    if (error) {
-      return { data: null, error };
-    }
-
-    await load();
-    return { data, error: null };
+    return await runFunction(
+      async () => await userDataFetch.deleteOccasion(id)
+    );
   }
 
   async function addGiftIdea(giftIdea, recipientId) {
-    const { data, error } = await userDataFetch.postGiftIdea(
-      giftIdea,
-      recipientId,
+    return await runFunction(
+      async () => await userDataFetch.postGiftIdea(giftIdea, recipientId),
     );
-
-    if (error) {
-      return { data: null, error };
-    }
-
-    await load();
-    return { data, error: null };
   }
 
   async function editGiftIdea(giftIdea, id) {
-    const { data, error } = await userDataFetch.patchGiftIdea(giftIdea, id);
-
-    if (error) {
-      return { data: null, error };
-    }
-
-    await load();
-    return { data, error: null };
+    return await runFunction(
+      async () => await userDataFetch.patchGiftIdea(giftIdea, id),
+    );
   }
 
   async function deleteGiftIdea(id) {
-    const { data, error } = await userDataFetch.deleteGiftIdea(id);
+    return await runFunction(
+      async () => await userDataFetch.deleteGiftIdea(id),
+    );
+  }
+
+  async function runFunction(func) {
+    const { data, error } = await func();
 
     if (error) {
       return { data: null, error };
     }
 
-    await load();
+    load();
     return { data, error: null };
   }
 
