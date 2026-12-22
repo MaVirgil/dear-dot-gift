@@ -35,37 +35,34 @@
   }
 </script>
 
-  <Modal onClose={onCancel}>
+<Modal onClose={onCancel}>
 
-    {#if errorMessages.length > 0}
-      <ErrorBox {errorMessages}/>
-    {/if}
+  {#if errorMessages.length > 0}
+    <ErrorBox {errorMessages}/>
+  {/if}
 
-    <div class="delete-confirmation">
-
-      <h2>Are you sure you want to delete this idea?</h2>
-      <p class="delete-warning-description">
-        This action cannot be undone
-      </p>
-
-      <div class="delete-confirmation-buttons">
-        <Button
-          disabled={isLoading}
-          onPress={onGoBack}
-        >
-          Back
-        </Button>
-        <Button
-          disabled={isLoading}
-          variant='danger'
-          onPress={handleDelete}
-        >
-          {isLoading ? 'Deleting...' : 'Delete'}
-        </Button>
-      </div>
-      
+  <div class="delete-confirmation">
+    <h2>Are you sure you want to delete this idea?</h2>
+    <p class="delete-warning-description">
+      This action cannot be undone
+    </p>
+    <div class="delete-confirmation-buttons">
+      <Button
+        disabled={isLoading}
+        onPress={onGoBack}
+      >
+        Back
+      </Button>
+      <Button
+        disabled={isLoading}
+        variant='danger'
+        onPress={handleDelete}
+      >
+        {isLoading ? 'Deleting...' : 'Delete'}
+      </Button>
     </div>
-  </Modal>
+  </div>
+</Modal>
 
 <style>
   .delete-warning-description {
