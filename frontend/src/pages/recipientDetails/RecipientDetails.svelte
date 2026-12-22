@@ -1,9 +1,9 @@
 <script>
   import { link } from "svelte-routing";
-  import PageContainer from "../../components/PageContainer.svelte";
   import { userData } from "../../stores/userDataStore.js";
-  import DetailsHeader from "./components/detailsHeader/DetailsHeader.svelte";
+  import PageContainer from "../../components/PageContainer.svelte";
   import Header from "../../components/Header.svelte";
+  import RecipientSection from "./recipient/RecipientSection.svelte";
   import OccasionsSection from "./occasions/OccasionsSection.svelte";
   import GiftIdeasSection from "./giftIdeas/GiftIdeasSection.svelte";
 
@@ -25,7 +25,7 @@
     <p>Not found!</p>
     <a href='/dashboard' use:link>Back to dashboard</a>
   {:else}
-    <DetailsHeader {recipient}/>
+    <RecipientSection {recipient}/>
     <OccasionsSection {recipient}/>
     <GiftIdeasSection {recipient}/>
   {/if}

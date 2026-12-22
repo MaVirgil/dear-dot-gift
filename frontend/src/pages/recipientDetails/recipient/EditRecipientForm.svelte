@@ -1,8 +1,8 @@
 <script>
-  import Button from "../../../../components/Button.svelte";
-  import Form from "../../../../components/form/Form.svelte";
-  import FormInput from "../../../../components/form/FormInput.svelte";
-
+  import Button from "../../../components/Button.svelte";
+  import Form from "../../../components/form/Form.svelte";
+  import FormInput from "../../../components/form/FormInput.svelte";
+  
   const { title, onCancel, initialValue, onSubmit, disabled = false, errors } = $props();
 
 </script>
