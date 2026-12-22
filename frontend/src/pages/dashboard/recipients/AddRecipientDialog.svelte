@@ -30,7 +30,7 @@
   }
 </script>
 
-<Modal onClose={onCancel}>
+<Modal onClose={onCancel} closable={!isLoading}>
   <div class="person-form-container">
     <AddRecipientForm
       title='Add Person'
