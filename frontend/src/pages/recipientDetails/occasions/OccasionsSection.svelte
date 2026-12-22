@@ -26,7 +26,7 @@
 
 {#if openDialog === 'add'}
   <AddOccasionDialog 
-    {recipient}
+    recipientId={recipient.id}
     onCancel={() => openDialog = null}
     onSuccess={() => openDialog = null}
   />

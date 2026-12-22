@@ -5,7 +5,7 @@
   import Modal from "../../../components/Modal.svelte";
   import AddOccasionForm from "./AddOccasionForm.svelte";
 
-  const { onCancel, onSuccess, recipient } = $props();
+  const { onCancel, onSuccess, recipientId } = $props();
   let isLoading = $state(false);
   let errorMessages = $state([]);
 
@@ -23,7 +23,7 @@
         date,
         recurring,
       },
-      recipient.id,
+      recipientId,
     );
 
     errorMessages = [];
