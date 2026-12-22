@@ -42,7 +42,7 @@
     errorMessages=[]
     if (error) {
       errorMessages = mapErrors(error);
-      toast.error('Couldn\'nt register', { id: toastId, duration: undefined });
+      toast.error('couldn\'t register', { id: toastId, duration: undefined });
       loginLoading = false;
       return;
     }

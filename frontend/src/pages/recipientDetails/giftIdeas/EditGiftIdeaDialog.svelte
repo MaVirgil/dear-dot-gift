@@ -41,7 +41,7 @@
     errorMessages = [];
     if (error) {
       errorMessages = mapErrors(error);
-      toast.error('Couldn\'nt edit gift idea', { id: toastId, duration: undefined });
+      toast.error('couldn\'t edit gift idea', { id: toastId, duration: undefined });
       isLoading = false;
       return;
     }

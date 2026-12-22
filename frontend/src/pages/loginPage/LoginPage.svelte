@@ -25,7 +25,7 @@
     errorMessages = [];
     if (error) {
       errorMessages = mapErrors(error);
-      toast.error('Couldn\'nt log in', { id: toastId, duration: undefined });
+      toast.error('couldn\'t log in', { id: toastId, duration: undefined });
       loginLoading = false;
       return;
     }

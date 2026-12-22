@@ -20,7 +20,7 @@ mapErrors
     errorMessages = [];
     if (error) {
       errorMessages = formatErrors(error);
-      toast.error('Couldn\'nt delete gift idea', { id: toastId, duration: undefined });
+      toast.error('couldn\'t delete gift idea', { id: toastId, duration: undefined });
       isLoading = false;
       return;mapErrors
     }
