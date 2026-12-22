@@ -5,7 +5,7 @@
   import DetailsHeader from "./components/detailsHeader/DetailsHeader.svelte";
   import Header from "../../components/Header.svelte";
   import OccasionsSection from "./components/occasionsSection/OccasionsSection.svelte";
-  import GiftIdeasSection from "./components/giftIdeasSection/GiftIdeasSection.svelte";
+  import GiftIdeasSection from "./giftIdeas/GiftIdeasSection.svelte";
 
   const { targetId } = $props();
 
