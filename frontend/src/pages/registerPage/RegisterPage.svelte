@@ -43,7 +43,7 @@
     if (error) {
       errorMessages = mapErrors(error);
       toast.error('couldn\'t register', { id: toastId, duration: undefined });
-      loginLoading = false;
+      registerLoading = false;
       return;
     }
 
