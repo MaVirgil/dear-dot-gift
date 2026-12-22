@@ -57,10 +57,7 @@
     title='Edit gift idea'
     occasions={recipient.occasions}
     giftIdea={toEdit}
-    onDeleteClick={() => {
-      onCancel();
-      onDeleteClick();
-    }}
+    onDeleteClick={onDeleteClick}
     onSubmit={handleEdit}
     onCancel={onCancel}
     disabled={isLoading}

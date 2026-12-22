@@ -8,16 +8,14 @@
   const { recipient } = $props();
 
   let currentTab = $state('open');
-  let showAddDialog = $state(false);
-  let showEditDialog = $state(false);
-  let showDeleteDialog = $state(false);
+  let openDialog = $state(null);
   let selectedIdea = $state(null);
 </script>
 
 <GiftIdeasHeader
   {currentTab}
   onChangeTab={(tab) => currentTab = tab}
-  onAddPress={() => showAddDialog = true}
+  onAddPress={() => openDialog = 'add'}
 />
 
 <GiftIdeasList 
@@ -25,38 +23,35 @@
   tab={currentTab}
   onEditPress={(giftIdea) => {
     selectedIdea = giftIdea;
-    showEditDialog = true;
+    openDialog='edit'
   }}
 
 />
 
-{#if showAddDialog}
+{#if openDialog === 'add'}
   <AddGiftIdeaDialog
     {recipient}
-    onSucces={() => showAddDialog = false}
-    onCancel={() => showAddDialog = false}
+    onSucces={() => openDialog = null}
+    onCancel={() => openDialog = null}
 
   />
 {/if}
 
-{#if showEditDialog}
+{#if openDialog === 'edit'}
   <EditGiftIdeaDialog 
     {recipient}
-    onSucces={() => showEditDialog = false}
-    onCancel={() => showEditDialog = false}
-    onDeleteClick={() => showDeleteDialog = true}
+    onSucces={() => openDialog = null}
+    onCancel={() => openDialog = null}
+    onDeleteClick={() => openDialog = 'delete'}
     toEdit = {selectedIdea}
   />
 {/if}
 
-{#if showDeleteDialog}
+{#if openDialog === 'delete'}
   <DeleteGiftIdeaDialog 
-    onSucces={() => showDeleteDialog = false}
-    onCancel={() => showDeleteDialog = false}
-    onGoBack={() => {
-      showDeleteDialog = false;
-      showEditDialog = true;
-    }}
+    onSucces={() => openDialog = null}
+    onCancel={() => openDialog = null}
+    onGoBack={() => openDialog = 'edit'}
     selectedIdea={selectedIdea}
   />
 {/if}
