@@ -19,8 +19,15 @@ export function mapErrors(error) {
       );
       break;
     }
+    case 'invalid_reference':
+    case 'not_found': {
+      errorMessages = ['That resource was not found. It might have been deleted'];
+      break;
+    }
     case 'network_error': {
-      errorMessages = ['Couldn\'t contact server. Please check your connection or try again later'];
+      errorMessages = [
+        "Couldn't contact server. Please check your connection or try again later",
+      ];
       break;
     }
     default: {
