@@ -6,9 +6,16 @@
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
   import { mapErrors } from "../../lib/mapErrors.js";
+  import { onMount } from "svelte";
 
   let loginLoading = $state(false);
   let errorMessages = $state([]);
+
+  onMount(() => {
+    if ($auth.sessionExpired) {
+      errorMessages = ['Session expired, please log in again'];
+    }
+  });
 
   async function handleLogin(formData) {
     if (loginLoading) {

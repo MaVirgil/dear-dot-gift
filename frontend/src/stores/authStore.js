@@ -2,7 +2,7 @@ import { writable } from 'svelte/store';
 import authFetch from '../lib/authFetch.js';
 
 function authStore() {
-  const { subscribe, set, update } = writable({ loading: true, user: null });
+  const { subscribe, set, update } = writable({ loading: true, user: null, sessionExpired: false });
 
   return {
     subscribe,
@@ -10,12 +10,12 @@ function authStore() {
       const { data, error } = await authFetch.fetchCurrentUser();
 
       if (error) {
-        set({ loading: false, user: null });
+        set({ loading: false, user: null, sessionExpired: false });
         return;
       }
 
       const user = data.user;
-      set({ loading: false, user });
+      set({ loading: false, user, sessionExpired: false });
     },
     login: async (email, password) => {
       const { data, error } = await authFetch.login(email, password);
@@ -25,7 +25,7 @@ function authStore() {
       }
 
       const user = data.user;
-      set({ loading: false, user });
+      set({ loading: false, user, sessionExpired: false });
       return { data, error: null };
     },
     logout: async () => {
@@ -35,9 +35,12 @@ function authStore() {
         return { data: null, error };
       }
 
-      set({ loading: false, user: null });
+      set({ loading: false, user: null, sessionExpired: false });
       return { data: null, error: null };
     },
+    expireSession: () => {
+      set({ loading: false, user: null, sessionExpired: true });
+    }
   };
 }
 

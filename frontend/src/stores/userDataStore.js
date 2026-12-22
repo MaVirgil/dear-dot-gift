@@ -1,5 +1,6 @@
 import { writable } from "svelte/store";
 import userDataFetch from "../lib/userDataFetch.js";
+import { auth } from "./authStore.js";
 
 function userDataStore() {
 
@@ -79,10 +80,13 @@ function userDataStore() {
     const { data, error } = await func();
 
     if (error) {
+      if (error.error === 'unauthorized') {
+        auth.expireSession();
+      }
       return { data: null, error };
     }
 
-    load();
+    await load();
     return { data, error: null };
   }
 
