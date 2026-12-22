@@ -5,7 +5,8 @@
   import { userData } from "../../../stores/userDataStore.js";
 
   let { 
-    currentTab = $bindable(),
+    currentTab,
+    onChangeTab,
     onAddPress
   } = $props();
 
@@ -19,7 +20,7 @@
         role='tab'
         class="tab {currentTab === 'open' ? 'active' : ''}"
         aria-selected={currentTab === 'open' ? 'true' : 'false'}
-        onclick={() => currentTab = 'open'}
+        onclick={() => onChangeTab('open')}
       >
         Open
       </button>
@@ -27,7 +28,7 @@
         role='tab'
         class="tab {currentTab === 'open' ? '' : 'active'}"
         aria-selected={currentTab === 'open' ? 'false' : 'true'}
-        onclick={() => currentTab = 'given'}
+        onclick={() => onChangeTab('given')}
       >
         Given
     </button>
