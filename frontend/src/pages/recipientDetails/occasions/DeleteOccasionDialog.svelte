@@ -2,6 +2,7 @@
   import { toast } from "svelte-sonner";
   import { userData } from "../../../stores/userDataStore.js";
   import { mapErrors } from "../../../lib/mapErrors.js";
+  import ErrorBox from "../../../components/ErrorBox.svelte";
   import Modal from "../../../components/Modal.svelte";
   import Button from "../../../components/Button.svelte";
 
@@ -30,6 +31,11 @@
 </script>
 
 <Modal onClose={onCancel}>
+
+  {#if errorMessages.length > 0}
+    <ErrorBox {errorMessages}/>
+  {/if}
+
   <div class="delete-confirmation">
     <h2>Are you sure you want to delete this occasion?</h2>
     <p class="delete-warning-description">
