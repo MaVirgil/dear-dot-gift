@@ -1,6 +1,5 @@
 <script>
   import { toast } from "svelte-sonner";
-  import AddGiftIdeaForm from "./GiftIdeaForm.svelte";
   import Modal from "../../../components/Modal.svelte";
   import { userData } from "../../../stores/userDataStore.js";
   import { formatErrors } from "../../../lib/errorMapper.js";

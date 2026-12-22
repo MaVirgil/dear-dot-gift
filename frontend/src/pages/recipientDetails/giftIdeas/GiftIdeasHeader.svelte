@@ -1,8 +1,5 @@
 <script>
-  import Modal from "../../../components/Modal.svelte";
   import Button from "../../../components/Button.svelte";
-  import AddGiftIdeaForm from "./GiftIdeaForm.svelte";
-  import { userData } from "../../../stores/userDataStore.js";
 
   let { 
     currentTab,

@@ -2,9 +2,17 @@
   import Form from "../../../components/form/Form.svelte";
   import FormInput from "../../../components/form/FormInput.svelte";
   import Button from "../../../components/Button.svelte";
-  import { onMount } from "svelte";
 
-  const { title, onCancel, occasions, giftIdea, onSubmit, onDeleteClick, disabled = false, errors } = $props();
+  const { 
+    title, 
+    onCancel, 
+    occasions, 
+    giftIdea, 
+    onSubmit, 
+    onDeleteClick, 
+    disabled = false, 
+    errors 
+  } = $props();
 
 </script>
 
