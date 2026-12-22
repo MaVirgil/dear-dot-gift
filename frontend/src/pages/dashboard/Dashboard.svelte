@@ -17,12 +17,11 @@
   <Header />
   {#if loading}
     <p>recipients loading...</p>
+  {:else if error}
+    <div class="error-box-container">
+      <ErrorBox errorMessages={[error.description]}/>
+    </div>
   {:else}
-    {#if error}
-      <div class="error-box-container">
-        <ErrorBox errorMessages={[error.description]}/>
-      </div>
-    {/if}
     <UpcomingOccasionsSection {recipients}/>
     <RecipientsSection {recipients}/>
   {/if}
