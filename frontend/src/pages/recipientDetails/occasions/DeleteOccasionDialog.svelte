@@ -19,7 +19,7 @@
     errorMessages = [];
     if (error) {
       errorMessages = mapErrors(error);      
-      toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+      toast.error('couldn\'t delete occasion', { id: toastId, duration: undefined });
       isLoading = false;
       return;
     }

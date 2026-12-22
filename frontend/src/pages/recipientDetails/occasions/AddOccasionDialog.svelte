@@ -29,13 +29,13 @@
     errorMessages = [];
     if (error) {
       errorMessages = mapErrors(error);
-      toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
+      toast.error('couldn\'t add occasion', { id: toastId, duration: undefined });
       isLoading = false;
       return;
     }
 
     isLoading = false;
-    toast.success('Occasion added', { id: toastId, duration: undefined });
+    toast.success('added', { id: toastId, duration: undefined });
     onSuccess();
   }
 

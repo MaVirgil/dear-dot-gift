@@ -35,7 +35,7 @@
       return;
     }
 
-    toast.success('edited Occasion', { id: toastId, duration: undefined });
+    toast.success('edited', { id: toastId, duration: undefined });
     isLoading = false;
     onSuccess();
   }

@@ -25,6 +25,7 @@
       name='recurring'
       labelText='Recurring?'
       type='checkbox'
+      checked={true}
     />
     <div class="buttons-container">
       <Button
