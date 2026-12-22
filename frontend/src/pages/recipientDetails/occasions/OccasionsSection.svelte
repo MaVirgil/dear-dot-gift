@@ -1,9 +1,9 @@
 <script>
-  import Button from "../../../components/Button.svelte";
   import OccasionsList from './OccasionsList.svelte';
   import EditOccasionDialog from './EditOccasionDialog.svelte';
   import DeleteOccasionDialog from './DeleteOccasionDialog.svelte';
   import AddOccasionDialog from './AddOccasionDialog.svelte';
+  import OccasionsHeader from "./OccasionsHeader.svelte";
 
   const { recipient } = $props();
 
@@ -14,10 +14,7 @@
 </script>
 
 <div class="occasions-container">
-  <div class="occasions-header-container">
-    <h3 class="occasions-header">Occasions</h3>
-    <Button variant='minimal' onPress={() => openDialog = 'add'}>+ Add Occasion</Button>
-  </div>
+  <OccasionsHeader onAddPress={() => openDialog = 'add'}/>
   <OccasionsList
     {occasions}
     onSelect={(occasion) => {
@@ -65,15 +62,5 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-  }
-
-  .occasions-header-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .occasions-header {
-    margin: 0;
   }
 </style>
