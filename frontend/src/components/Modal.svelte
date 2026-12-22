@@ -1,24 +1,18 @@
 <script>
-	let { showModal = $bindable(), children, ...rest } = $props();
+	let { onClose, children, ...rest } = $props();
 
 	let dialog = $state(); // HTMLDialogElement
 
-	$effect(() => {
-		if (showModal) {
-      dialog.showModal();
-    } else {
-      dialog.close();
-    }
-	});
+  $effect(() => dialog.showModal());
 </script>
 
 <dialog
   class="modal-dialog"
   bind:this={dialog}
-  onclose={() => showModal = false}
+  onclose={onClose}
   onclick={(e) => {
     if (e.target === dialog) {
-      dialog.close();
+      onClose();
     }
   }}
 >
