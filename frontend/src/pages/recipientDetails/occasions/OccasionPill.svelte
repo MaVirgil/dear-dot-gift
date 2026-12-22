@@ -1,5 +1,5 @@
 <script>
-  import Pill from "../../../../components/Pill.svelte";
+  import Pill from "../../../components/Pill.svelte";
   import CalendarBlankIcon from "phosphor-svelte/lib/CalendarBlankIcon";
   import ArrowsClockwiseIcon from "phosphor-svelte/lib/ArrowsClockwiseIcon";
   const { occasion, onClick } = $props();
@@ -51,5 +51,6 @@
     font: inherit;
     color: inherit;
     text-align: inherit;
+    border-radius: 20px;
   }
 </style>

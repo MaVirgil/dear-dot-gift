@@ -4,7 +4,7 @@
   import { userData } from "../../stores/userDataStore.js";
   import DetailsHeader from "./components/detailsHeader/DetailsHeader.svelte";
   import Header from "../../components/Header.svelte";
-  import OccasionsSection from "./components/occasionsSection/OccasionsSection.svelte";
+  import OccasionsSection from "./occasions/OccasionsSection.svelte";
   import GiftIdeasSection from "./giftIdeas/GiftIdeasSection.svelte";
 
   const { targetId } = $props();
@@ -26,8 +26,8 @@
     <a href='/dashboard' use:link>Back to dashboard</a>
   {:else}
     <DetailsHeader {recipient}/>
-    <OccasionsSection recipient={recipient}/>
-    <GiftIdeasSection recipient={recipient}/>
+    <OccasionsSection {recipient}/>
+    <GiftIdeasSection {recipient}/>
   {/if}
 </PageContainer>
 
