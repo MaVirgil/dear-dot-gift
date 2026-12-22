@@ -6,7 +6,7 @@
   import { userData } from "../../../stores/userDataStore.js";
   import { mapErrors } from "../../../lib/mapErrors.js";
 
-  const { onSuccess, onCancel, onGoBack, selectedIdea } = $props();
+  const { onSuccess, onCancel, onGoBack, toDelete } = $props();
 
   let isLoading = $state(false);
   let errorMessages = $state([]);
@@ -19,7 +19,7 @@
       { duration: Number.POSITIVE_INFINITY }
     );
 
-    const { data, error } = await userData.deleteGiftIdea(selectedIdea.id);
+    const { data, error } = await userData.deleteGiftIdea(toDelete.id);
     errorMessages = [];
 
     if (error) {

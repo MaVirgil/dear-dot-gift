@@ -52,6 +52,6 @@
     onSuccess={() => openDialog = null}
     onCancel={() => openDialog = null}
     onGoBack={() => openDialog = 'edit'}
-    selectedIdea={selectedIdea}
+    toDelete={selectedIdea}
   />
 {/if}
