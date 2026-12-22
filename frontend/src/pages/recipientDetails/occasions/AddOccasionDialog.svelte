@@ -41,7 +41,7 @@
 
 </script>
 
-<Modal onClose={onCancel}>
+<Modal onClose={onCancel} closable={!isLoading}>
   <AddOccasionForm
     title='Add occasion'
     onSubmit={handleAddOccasion} 

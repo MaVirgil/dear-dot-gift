@@ -1,5 +1,5 @@
 <script>
-	let { onClose, children, ...rest } = $props();
+	let { onClose, children, closable = true, ...rest } = $props();
 
 	let dialog = $state(); // HTMLDialogElement
 
@@ -10,8 +10,12 @@
   class="modal-dialog"
   bind:this={dialog}
   onclose={onClose}
+  closedby='{closable ? 'any' : 'none'}'
   onclick={(e) => {
     if (e.target === dialog) {
+      if (!closable) {
+        return;
+      }
       onClose();
     }
   }}

@@ -46,7 +46,7 @@
   }
 </script>
 
-<Modal onClose={onCancel}>
+<Modal onClose={onCancel} closable={!isLoading}>
   <GiftIdeaForm
     title='Add gift idea'
     {onCancel}

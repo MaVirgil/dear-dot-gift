@@ -52,7 +52,7 @@
   }
 </script>
 
-<Modal onClose={onCancel}>
+<Modal onClose={onCancel} closable={!isLoading}>
   <EditGiftIdeaForm 
     title='Edit gift idea'
     occasions={recipient.occasions}

@@ -30,7 +30,7 @@
   }
 </script>
 
-<Modal onClose={onCancel}>
+<Modal onClose={onCancel} closable={!isLoading}>
 
   {#if errorMessages.length > 0}
     <ErrorBox {errorMessages}/>

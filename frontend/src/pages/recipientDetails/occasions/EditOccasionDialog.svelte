@@ -41,7 +41,7 @@
   }
 </script>
 
-<Modal onClose={onCancel}>
+<Modal onClose={onCancel} closable={!isLoading}>
   <EditOccasionForm
     occasion={toEdit}
     title='Edit occasion'
