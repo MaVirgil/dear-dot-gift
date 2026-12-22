@@ -18,6 +18,10 @@ export function formatErrors(error) {
       );
       break;
     }
+    case 'network_error': {
+      errorMessages = ['Couldn\'t contact server. Please check your connection or try again later'];
+      break;
+    }
     default: {
       errorMessages = ['Something went wrong, please try again later'];
       break;
