@@ -3,7 +3,7 @@
   import EditGiftIdeaForm from "./EditGiftIdeaForm.svelte";
   import Modal from "../../../components/Modal.svelte";
   import { userData } from "../../../stores/userDataStore.js";
-  import { formatErrors } from "../../../lib/errorMapper.js";
+  import { mapErrors } from "../../../lib/mapErrors.js";
 
   const { onSucces, onDeleteClick, onCancel, recipient, toEdit } = $props();
 
@@ -40,7 +40,7 @@
 
     errorMessages = [];
     if (error) {
-      errorMessages = formatErrors(error);
+      errorMessages = mapErrors(error);
       toast.error('Couldn\'nt edit gift idea', { id: toastId, duration: undefined });
       isLoading = false;
       return;

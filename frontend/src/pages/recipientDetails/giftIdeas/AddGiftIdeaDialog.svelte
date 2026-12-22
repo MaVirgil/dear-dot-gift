@@ -2,7 +2,7 @@
   import { toast } from "svelte-sonner";
   import Modal from "../../../components/Modal.svelte";
   import { userData } from "../../../stores/userDataStore.js";
-  import { formatErrors } from "../../../lib/errorMapper.js";
+  import { mapErrors } from "../../../lib/mapErrors.js";
 
   const { onSucces, onCancel, recipient } = $props();
 
@@ -33,7 +33,7 @@
     
     errorMessages = [];
     if (error) {
-      errorMessages = formatErrors(error);
+      errorMessages = mapErrors(error);
       toast.error('Couldn\'nt add gift idea', { id: toastId, duration: undefined });
       isLoading = false;
       return;

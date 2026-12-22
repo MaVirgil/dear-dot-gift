@@ -5,7 +5,7 @@
   import RegisterForm from "./components/RegisterForm.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
-  import { formatErrors } from "../../lib/errorMapper.js";
+  import { mapErrors } from "../../lib/mapErrors.js";
 
   let registerLoading = $state(false);
   let errorMessages = $state([]);
@@ -39,11 +39,11 @@
       lastName,
     );
 
-    errorMessages = [];
+    errorMessages=[]
     if (error) {
-      errorMessages = formatErrors(error);
+      errorMessages = mapErrors(error);
       toast.error('Couldn\'nt register', { id: toastId, duration: undefined });
-      registerLoading = false;
+      loginLoading = false;
       return;
     }
 

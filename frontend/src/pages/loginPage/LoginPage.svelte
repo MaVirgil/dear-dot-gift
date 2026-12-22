@@ -5,7 +5,7 @@
   import { toast } from 'svelte-sonner';
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
-  import { formatErrors } from "../../lib/errorMapper.js";
+  import { mapErrors } from "../../lib/mapErrors.js";
 
   let loginLoading = $state(false);
   let errorMessages = $state([]);
@@ -24,7 +24,7 @@
     
     errorMessages = [];
     if (error) {
-      errorMessages = formatErrors(error);
+      errorMessages = mapErrors(error);
       toast.error('Couldn\'nt log in', { id: toastId, duration: undefined });
       loginLoading = false;
       return;

@@ -1,4 +1,4 @@
-export function formatErrors(error) {
+export function mapErrors(error) {
   let errorMessages = [];
   switch (error.error) {
     case 'too_many_requests': {

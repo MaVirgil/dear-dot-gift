@@ -4,8 +4,8 @@
   import ErrorBox from "../../../components/ErrorBox.svelte";
   import Modal from "../../../components/Modal.svelte";
   import { userData } from "../../../stores/userDataStore.js";
-  import { formatErrors } from "../../../lib/errorMapper.js";
-
+  import { formatErrors } from "../../../lib/mapErrors.js";
+mapErrors
   const { onSucces, onCancel, onGoBack, selectedIdea } = $props();
 
   let isLoading = $state(false);
@@ -22,7 +22,7 @@
       errorMessages = formatErrors(error);
       toast.error('Couldn\'nt delete gift idea', { id: toastId, duration: undefined });
       isLoading = false;
-      return;
+      return;mapErrors
     }
 
     toast.success('Deleted', { id: toastId, duration: undefined });
