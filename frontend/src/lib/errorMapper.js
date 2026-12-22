@@ -1,0 +1,28 @@
+export function formatErrors(error) {
+  let errorMessages = [];
+  switch (error.error) {
+    case 'too_many_requests': {
+      errorMessages = ['Too many requests. Wait a while before trying again'];
+      break;
+    }
+    case 'invalid_credentials': {
+      errorMessages = [error.description];
+      break;
+    }
+    case 'email_taken': {
+      errorMessages = [error.description];
+    }
+    case 'validation_failed': {
+      errorMessages = Object.entries(error.fields).map(
+        ([key, value]) => `${key} ${value}`,
+      );
+      break;
+    }
+    default: {
+      errorMessages = ['Something went wrong, please try again later'];
+      break;
+    }
+  }
+
+  return errorMessages;
+}

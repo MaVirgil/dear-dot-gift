@@ -6,6 +6,7 @@
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
   import { Key } from "phosphor-svelte";
+  import { formatErrors } from "../../lib/errorMapper.js";
 
   let registerLoading = $state(false);
   let errorMessages = $state([]);
@@ -41,18 +42,8 @@
 
     errorMessages = [];
     if (error) {
-      if (error.error === 'validation_failed' || error.error === 'email_taken') {
-        toast.error('Invalid input', { id: toastId, duration: undefined }); 
-        Object.entries(error.fields)
-          .forEach(([key, value]) => errorMessages.push(`${key} ${value}`));
-      } else if(error.description) {
-        toast.error(error.description, { id: toastId, duration: undefined });
-        errorMessages.push(error.description);
-      } else {
-        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
-        errorMessages.push('Something went wrong. Please try again later');
-      }
-
+      errorMessages = formatErrors(error);
+      toast.error('Couldn\'nt register', { id: toastId, duration: undefined });
       registerLoading = false;
       return;
     }

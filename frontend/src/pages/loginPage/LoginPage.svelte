@@ -5,6 +5,7 @@
   import { toast } from 'svelte-sonner';
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
+  import { formatErrors } from "../../lib/errorMapper.js";
 
   let loginLoading = $state(false);
   let errorMessages = $state([]);
@@ -23,14 +24,8 @@
     
     errorMessages = [];
     if (error) {
-      if (error.description) {
-        toast.error(error.description, { id: toastId, duration: undefined });
-        errorMessages.push(error.description);
-      } else {
-        toast.error('Something went wrong, please try again later', { id: toastId, duration: undefined });
-        errorMessages.push('Something went wrong. Please try again later');
-      }
-      
+      errorMessages = formatErrors(error);
+      toast.error('Couldn\'nt log in', { id: toastId, duration: undefined });
       loginLoading = false;
       return;
     }
