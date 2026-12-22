@@ -3,7 +3,16 @@
   import FormInput from "../../../components/form/FormInput.svelte";
   import Button from "../../../components/Button.svelte";
 
-  const { title, onCancel, occasions, giftIdea = {}, onSubmit, disabled = false, errors } = $props();
+  // TODO: merge with EditGiftIdeaForm.svelte
+  const { 
+    title, 
+    onCancel, 
+    occasions, 
+    giftIdea = {}, 
+    onSubmit, 
+    disabled = false, 
+    errors 
+  } = $props();
 
 </script>
 
