@@ -56,7 +56,3 @@
     errors={errorMessages}
   />
 </Modal>
-
-<style>
-
-</style>
