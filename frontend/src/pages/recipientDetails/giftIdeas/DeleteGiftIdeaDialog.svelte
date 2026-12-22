@@ -1,6 +1,7 @@
 <script>
   import { toast } from "svelte-sonner";
   import Button from "../../../components/Button.svelte";
+  import ErrorBox from "../../../components/ErrorBox.svelte";
   import Modal from "../../../components/Modal.svelte";
   import { userData } from "../../../stores/userDataStore.js";
   import { formatErrors } from "../../../lib/errorMapper.js";
