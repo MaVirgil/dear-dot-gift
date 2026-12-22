@@ -14,7 +14,7 @@
 
   const { recipient, tab, onEditPress } = $props();
   
-  const { giftIdeas, occasions } = $derived.by(() => {
+  const giftIdeas = $derived.by(() => {
     const displayGiven = tab === 'given';
 
     const toDisplay = recipient.giftIdeas
@@ -31,7 +31,7 @@
         }
       });
 
-    return { giftIdeas: toDisplay, occasions: recipient.occasions };
+    return toDisplay;
   });
 
 </script>
