@@ -1,10 +1,9 @@
 <script>
   import { toast } from "svelte-sonner";
-  import Button from "../../../components/Button.svelte";
-  import ErrorBox from "../../../components/ErrorBox.svelte";
-  import Modal from "../../../components/Modal.svelte";
   import { userData } from "../../../stores/userDataStore.js";
   import { mapErrors } from "../../../lib/mapErrors.js";
+  import Modal from "../../../components/Modal.svelte";
+  import DeleteConfirmation from "../../../components/DeleteConfirmation.svelte";
 
   const { onSuccess, onCancel, onGoBack, toDelete } = $props();
 
@@ -36,41 +35,12 @@
 </script>
 
 <Modal onClose={onCancel} closable={!isLoading}>
-
-  {#if errorMessages.length > 0}
-    <ErrorBox {errorMessages}/>
-  {/if}
-
-  <div class="delete-confirmation">
-    <h2>Are you sure you want to delete this idea?</h2>
-    <p class="delete-warning-description">
-      This action cannot be undone
-    </p>
-    <div class="delete-confirmation-buttons">
-      <Button
-        disabled={isLoading}
-        onPress={onGoBack}
-      >
-        Back
-      </Button>
-      <Button
-        disabled={isLoading}
-        variant='danger'
-        onPress={handleDelete}
-      >
-        {isLoading ? 'Deleting...' : 'Delete'}
-      </Button>
-    </div>
-  </div>
+  <DeleteConfirmation
+    confirmationMessage={'Are you sure you want to delete this idea?'}
+    confirmationDescription={'This action cannot be undone'}
+    {errorMessages}
+    onConfirm={handleDelete}
+    onCancel={onGoBack}
+    disabled={isLoading}
+  />
 </Modal>
-
-<style>
-  .delete-warning-description {
-    color: var(--text-de-emph);
-  }
-
-  .delete-confirmation-buttons {
-    display: flex;
-    justify-content: space-between;
-  }
-</style>

@@ -10,7 +10,7 @@
   let errorMessages = $state([]);
   let isLoading = $state(false);
 
-  async function handleDeletePress() {
+  async function handleDeleteRecipient() {
     isLoading = true;
 
     const toastId = toast.loading('Deleting...', { duration: Number.POSITIVE_INFINITY });
@@ -35,7 +35,7 @@
     confirmationMessage={'Are you sure you want to delete this person?'}
     confirmationDescription={'this action will delete all gift-ideas and occasions for that person, and cannot be undone'}
     {errorMessages}
-    onConfirm={handleDeletePress}
+    onConfirm={handleDeleteRecipient}
     {onCancel}
     disabled={isLoading}
   />
