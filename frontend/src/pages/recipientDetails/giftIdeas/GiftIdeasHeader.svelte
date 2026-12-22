@@ -1,7 +1,7 @@
 <script>
   import Button from "../../../components/Button.svelte";
 
-  let { 
+  const { 
     currentTab,
     onChangeTab,
     onAddPress
