@@ -5,7 +5,6 @@
   import RegisterForm from "./components/RegisterForm.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
   import GuestHeader from "../../components/GuestHeader.svelte";
-  import { Key } from "phosphor-svelte";
   import { formatErrors } from "../../lib/errorMapper.js";
 
   let registerLoading = $state(false);
