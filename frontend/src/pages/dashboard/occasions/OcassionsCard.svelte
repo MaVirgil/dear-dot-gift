@@ -1,7 +1,7 @@
 <script>
   import { link } from "svelte-routing";
-  import SectionedCard from "../../../../components/sectionedCard/SectionedCard.svelte";
-  import Section from "../../../../components/sectionedCard/Section.svelte";
+  import SectionedCard from "../../../components/sectionedCard/SectionedCard.svelte";
+  import Section from "../../../components/sectionedCard/Section.svelte";
   import CaretRightIcon from "phosphor-svelte/lib/CaretRightIcon";
 
   const { upcomingOccasions } = $props();

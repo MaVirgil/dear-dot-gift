@@ -1,9 +1,9 @@
 <script>
   import ErrorBox from "../../components/ErrorBox.svelte";
-  import People from "./components/people/People.svelte";
-  import UpcomingOccasionsCard from "./components/upcoming/UpcomingOccasions.svelte";
   import Header from "../../components/Header.svelte";
   import PageContainer from "../../components/PageContainer.svelte";
+  import UpcomingOccasionsSection from "./occasions/UpcomingOccasionsSection.svelte";
+  import RecipientsSection from "./recipients/RecipientsSection.svelte";
   import { userData } from "../../stores/userDataStore.js";
 
   const { recipients, error, loading } = $derived($userData);
@@ -23,8 +23,8 @@
         <ErrorBox errorMessages={[error.description]}/>
       </div>
     {/if}
-    <UpcomingOccasionsCard recipients={recipients}/>
-    <People recipients={recipients}/>
+    <UpcomingOccasionsSection {recipients}/>
+    <RecipientsSection {recipients}/>
   {/if}
 </PageContainer>
 

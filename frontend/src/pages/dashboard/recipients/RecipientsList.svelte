@@ -1,6 +1,6 @@
 <script>
-  import Section from "../../../../components/sectionedCard/Section.svelte";
-  import SectionedCard from "../../../../components/sectionedCard/SectionedCard.svelte";
+  import Section from "../../../components/sectionedCard/Section.svelte";
+  import SectionedCard from "../../../components/sectionedCard/SectionedCard.svelte";
   import CaretRightIcon from "phosphor-svelte/lib/CaretRightIcon";
 
   const { recipients } = $props();
