@@ -1,16 +1,9 @@
 <script>
-  import Modal from "../../../components/Modal.svelte";
-  import { toast } from "svelte-sonner";
   import Pill from "../../../components/Pill.svelte";
   import Button from "../../../components/Button.svelte";
   import Section from "../../../components/sectionedCard/Section.svelte";
   import SectionedCard from "../../../components/sectionedCard/SectionedCard.svelte";
-  import CheckIcon from "phosphor-svelte/lib/CheckIcon";
-  import ArrowUDownLeftIcon from "phosphor-svelte/lib/ArrowUDownLeftIcon";
   import CalendarBlankIcon from "phosphor-svelte/lib/CalendarBlankIcon";
-  import { userData } from "../../../stores/userDataStore.js";
-  import EditGiftIdeaForm from "./EditGiftIdeaForm.svelte";
-  import ErrorBox from "../../../components/ErrorBox.svelte";
 
   const { recipient, tab, onEditPress } = $props();
   
